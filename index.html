@@ -42,7 +42,7 @@
   --shadow-lg: 0 4px 24px rgba(0, 0, 0, .12);
   --shadow-accent: 0 4px 24px rgba(255, 190, 0, .45);
 
-  --r-card: 28px;
+  --r-card: 18px;
   --r-img: 20px;
   --r-pill: 9999px;
 
@@ -199,6 +199,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.05em; line-height: 1.1; }
   width: 116px; height: 116px; border-radius: var(--r-img);
   background: var(--tile, #f3dfc4); font-size: 56px; line-height: 1;
 }
+.pcard .tile { border-radius: 10px; }  /* raio interno = 18px do card - 8px de margem */
 .tile > span { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .18)); }
 .tile img { width: 100%; height: 100%; object-fit: cover; }
 .tile--lg { width: 104px; height: 104px; font-size: 52px; }
@@ -598,7 +599,7 @@ textarea.input { height: auto; min-height: 72px; padding: 14px 20px; border-radi
 .sheet--full { left: 0; right: 0; top: 0; bottom: auto; width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; transform: translate(0, 105%); }
 .sheet--full.is-open { transform: translate(0, 0); }
 #sheet .sheet__body { overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
-#sheet #cartFilled { display: flex; flex-direction: column; gap: 0; min-height: 0; flex: 1; }
+#sheet #cartFilled { display: flex; flex-direction: column; gap: 0; min-height: 0; flex: none; }
 #sheet .clist { max-height: 26dvh; overflow-y: auto; overscroll-behavior: contain; }
 #sheet .freebar { margin: 10px 0; }
 #sheet .sum { margin-top: 6px; }
@@ -659,7 +660,7 @@ textarea.input { height: auto; min-height: 72px; padding: 14px 20px; border-radi
 .sanfona[open] summary .chev { transform: rotate(180deg); }
 .sanfona pre { margin: 0; padding: 0 18px 18px; white-space: pre-wrap; font: 13px/1.5 var(--font); color: var(--muted); }
 
-.track-shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.track-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; justify-items: stretch; }
 .track-sc { display: grid; place-items: center; gap: 6px; padding: 12px 6px; border-radius: 20px; background: var(--white); box-shadow: var(--shadow-sm); font-size: 12px; text-align: center; line-height: 1.15; }
 .track-sc svg.ico { width: 26px; height: 26px; }
 .track-sc:hover svg.ico { transform: translateY(-2px); }
@@ -845,6 +846,13 @@ a.track-sc { text-decoration: none; color: inherit; }
 .pedido-acc { margin: 0 0 10px; }
 .pedido-acc > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-radius: var(--r-pill); background: var(--white, #fff); box-shadow: var(--shadow-sm); font-weight: 700; cursor: pointer; }
 .pedido-acc > summary::-webkit-details-marker { display: none; }
+#btnFinishWa[hidden], #btnFinishMsg[hidden] { display: none !important; }
+.pedido-acc, .pedido-acc * { -webkit-tap-highlight-color: transparent; }
+.pedido-acc > summary { background: #fff !important; color: #000 !important; }
+.pedido-acc > summary b { color: #555 !important; }
+.pedido-acc > summary:focus, .pedido-acc > summary:focus-visible { outline: none; }
+#sheetFoot > .btn.light { background: #fff !important; color: #000 !important; border-radius: var(--r-pill); }
+.pedido-acc > summary { position: sticky; top: 0; z-index: 3; margin: 0 -7px; border: 7.2px solid var(--canvas); box-shadow: var(--shadow-sm), 0 -19.2px 0 0 var(--canvas); }
 .pedido-acc > summary::after { content: '▾'; margin-left: 6px; transition: transform .25s; }
 .pedido-acc[open] > summary::after { transform: rotate(180deg); }
 .pedido-acc > summary b { font-weight: 500; color: var(--muted, #666); font-size: 13px; margin-left: auto; }
@@ -1495,7 +1503,220 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
 .cgroup__hd .cgroup__h { margin: 0; }
 .cgroup__hd .sheet-edit { margin: 0; }
 .cx { border: 0 !important; }
+
+/* checkout: campo de observação dentro do card do prato */
+.cobs { list-style: none; background: var(--canvas, #f5f3ee); border-radius: 16px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.cobs span { font-size: 12px; color: var(--muted, #777); }
+.cobs textarea { border: 0; background: transparent; resize: none; font: inherit; font-size: 14px; color: var(--ink); outline: none; width: 100%; padding: 0; min-height: 34px; }
+/* observação ocupa só 1 coluna, mesmo sozinha na linha */
+.cgroup__list > .cobs { grid-column: span 1; min-width: 0; width: auto; }
+.cgroup__list > .cobs--full { grid-column: 1 / -1 !important; }
+.cobs textarea { display: block; box-sizing: border-box; min-width: 0; max-width: 100%; }
+
+/* acompanhamento: cartão 50% mais baixo + mapa da rota quando o pedido sai da loja */
+.ped-card { padding: 12px 14px; gap: 8px; }
+.ped-top small { font-size: 11px; }
+.ped-top strong { font-size: 16px; }
+.ped-ico { width: 38px; height: 38px; border-radius: 14px; }
+.ped-ico .sv { width: 20px; height: 20px; }
+.ped-atual { gap: 10px; }
+.ped-atual h3 { font-size: 16px; }
+.ped-atual p { margin-top: 0; font-size: 12px; }
+.ped-bar { height: 6px; }
+.ped-bar-info { margin-top: 5px; font-size: 11px; }
+.track-map { height: 260px; border-radius: 22px; overflow: hidden; margin-top: 12px; box-shadow: var(--shadow-card); background: var(--canvas); }
+/* ajustes: sem ícones de seção; topo um pouco mais escuro; carrossel 3:2; sem círculo atrás do ícone das abas */
+.sec-ico { display: none !important; }
+.topbar, .topbar.is-scrolled { background: color-mix(in srgb, var(--canvas) 86%, #000 14%) !important; }
+.hcard .htrack, .hcard .hslide { height: auto !important; min-height: 0 !important; aspect-ratio: 3 / 2 !important; }
+.pill i, .pill.is-on i { background: transparent !important; }
+/* ajustes de tema: abas selecionadas legíveis no escuro; stepper do minimizado com fundo; barra do pedido em preto/branco */
+.pill.is-on { background: var(--ink) !important; color: var(--c-on-ink, #fff) !important; }
+.pill.is-on i { background: var(--c-on-ink, #fff) !important; color: var(--ink) !important; }
+.minacc .stepper { background: var(--surface) !important; border: 1px solid rgba(127,127,127,.25); }
+.cartbar__go { background: #fff !important; color: #000 !important; }
+.cartbar__icon b { color: #000 !important; background: #fff !important; }
+/* abas: +10% largura, -25% altura; ícones +7% */
+.stick-nav .pill, .pill { flex: 0 0 calc((100% - 32px) / 4.09) !important; aspect-ratio: 22 / 15 !important; }
+.pill i { width: 36.4px !important; height: 36.4px !important; }
+.pill i svg { width: 23.5px !important; height: 23.5px !important; }
+/* abas: textos não cortam (cabem na altura menor); cantos -7px */
+.pill { border-radius: 9px !important; overflow: visible !important; padding: 2px 3px !important; gap: 2px !important; justify-content: center !important; font-size: 11px !important; line-height: 1 !important; }
+.pill i { margin-top: 0; }
+/* selecionados (entrega/pix/abas/chips): texto escuro quando o fundo do tema é claro, claro quando é escuro */
+.seg__btn.is-on, .chip.is-on, .pill.is-on { color: var(--c-on-ink, #fff) !important; }
+.seg__btn.is-on { background: var(--ink) !important; }
+/* aviso: texto preto; card de opção inteiro clicável */
+.toast { color: #000 !important; }
+.mrow--check { cursor: pointer; }
+/* sem retângulo ao tocar no card de opção */
+.mrow--check, .mrow--check * { -webkit-tap-highlight-color: transparent; }
+.mrow--check:focus, .mrow--check:focus-visible, .mrow--check:active { outline: none; }
+.mrow--check::before, .mrow--check::after { content: none !important; display: none !important; }
+/* espaço entre os botões de pagamento e a observação; card de exibição sem retângulo ao tocar */
+#fObs { margin-top: 14px !important; }
+.pcard, .pcard * { -webkit-tap-highlight-color: transparent; }
+
+/* ===== ajustes: contadores na cor de destaque; preço nas grades; selo de preço na grade de fotos ===== */
+.stepper { background: var(--accent) !important; color: var(--accent-ink) !important; }
+.stepper button { color: var(--accent-ink) !important; }
+.stepper button:hover { background: var(--accent-ink) !important; color: var(--accent) !important; }
+.stepper span { color: var(--accent-ink) !important; }
+.add { background: var(--accent) !important; color: var(--accent-ink) !important; }
+.add:hover { background: var(--accent-ink) !important; color: var(--accent) !important; }
+/* grade 3 colunas: preço à esquerda do contador */
+.grade--3 .gpr-row { justify-content: space-between !important; }
+.grade--3 .gpr-row .gprice { display: inline-block !important; font-size: 12px; font-weight: 600; color: var(--ink); }
+/* grade de fotos (4 colunas): selo redondo com o preço no canto superior direito */
+.grade--4 .gimg { position: relative; }
+.gbadge { position: absolute; top: 6px; right: 6px; padding: 3px 7px; border-radius: 999px; background: var(--white, #fff); color: var(--ink); font-size: 10.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; box-shadow: var(--shadow-card); font-variant-numeric: tabular-nums; }
+.grade--4 .gcell--foto .gname { -webkit-line-clamp: 2; min-height: 0; }
+.grade--4 .gcell--foto { height: auto; align-self: start; }
+.grade--4 .gpr-row { justify-content: stretch !important; }
+.grade--4 .gpr-row .gctl { width: 100%; }
+
+/* ===== ajustes: 1 coluna; 2 colunas com preço ao lado do contador; grade 3 com selo; títulos de 2 linhas ===== */
+.fotos-list.fotos-list--1 { grid-template-columns: minmax(0, 1fr) !important; }
+.fotos-list .fcell__info .gpr-row { justify-content: space-between !important; gap: 6px; }
+.fotos-list .fcell__info .gpr-row .gprice { display: inline-block !important; font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.fotos-list .fcell__info .gpr-row .gctl { width: auto !important; margin-left: auto; display: flex; justify-content: flex-end; }
+.fotos-list .fcell__info .gpr-row .gctl .stepper { width: auto !important; justify-content: center; gap: 2px; padding: 2px; }
+.fotos-list .fcell__info .gpr-row .gctl .stepper button { width: 22px !important; height: 22px !important; font-size: 15px; }
+.fotos-list .fcell__info .gpr-row .gctl .stepper span { font-size: 11.5px; min-width: 14px; }
+.fotos-list .fcell__info .gpr-row .gctl .add { width: 32px; height: 28px; font-size: 16px; }
+.grade--3 .gpr-row { justify-content: stretch !important; }
+.grade--3 .gpr-row .gctl { width: 100%; }
+.grade--3 .gbadge { top: 4px; right: 4px; font-size: 9.5px; padding: 2px 5px; }
+.grade--3 .gimg, .grade--4 .gimg { position: relative; }
+.grade--3 .gcell--foto .gname, .grade--4 .gcell--foto .gname { -webkit-line-clamp: 2; min-height: calc(2.4em + 4px); padding-bottom: 2px; }
+
+/* 1 coluna: foto 1:1; título 2x; preço 1,8x; contador mais largo */
+.fotos-list--1 .fcell__img { aspect-ratio: 1 / 1 !important; height: auto !important; }
+.fotos-list--1 .fcell__info .gname { font-size: 30px !important; line-height: 1.1 !important; }
+.fotos-list--1 .fcell__info .gpr-row .gprice { font-size: 25.6px !important; }
+.fotos-list--1 .fcell__info .gpr-row .gctl { width: 150px !important; }
+.fotos-list--1 .fcell__info .gpr-row .gctl .stepper { width: 100% !important; justify-content: space-between !important; gap: 6px; padding: 3px 4px; }
+.fotos-list--1 .fcell__info .gpr-row .gctl .stepper button { width: 34px !important; height: 34px !important; font-size: 22px; }
+.fotos-list--1 .fcell__info .gpr-row .gctl .stepper span { font-size: 18px; min-width: 24px; }
+.fotos-list--1 .fcell__info .gpr-row .gctl .add { width: 100%; height: 40px; font-size: 22px; }
+
+/* abas: altura -25% (mesma largura, proporção 22 / 11,25) */
+.stick-nav .pill, .pill { aspect-ratio: 22 / 11.25 !important; }
+
+/* abas: altura -25% de verdade (o conteúdo menor deixa a aba mais baixa) */
+.stick-nav .pill, .pill { aspect-ratio: auto !important; height: auto !important; min-height: 0 !important; padding: 1px 3px !important; gap: 1px !important; }
+.pill i { width: 28px !important; height: 28px !important; }
+.pill i svg { width: 18px !important; height: 18px !important; }
+.pill { font-size: 10.5px !important; }
+
+/* 3 colunas: contador da largura do card (como na grade de fotos); título +20% */
+.grade--3 .gpr-row .gctl, .grade--3 .gctl { width: 100% !important; }
+.grade--3 .gctl .stepper { width: 100% !important; justify-content: space-between !important; }
+.grade--3 .gctl .add { width: 100% !important; }
+.grade--3 .gcell--foto .gname { font-size: 14.5px !important; }
+/* 2 colunas: título +30% (14 -> 18,2px); preço +20% (12 -> 14,4px) */
+.fotos-list .fcell__info .gname { font-size: 18.2px !important; }
+.fotos-list .fcell__info .gpr-row .gprice { font-size: 14.4px !important; }
+/* menu hambúrguer: contraste e organização */
+.drawer__nav { gap: 10px; }
+.dlink--bag, .dlink--bag * { color: var(--ink) !important; }
+.dlink--bag i { background: var(--ink) !important; color: var(--accent) !important; }
+.drawer__info { gap: 14px; color: var(--ink); opacity: 1; }
+.drawer__info, .drawer__info p, .drawer__info li, .drawer__info .dcard p, .drawer__info .dcard .dhours li { color: var(--ink) !important; opacity: .9; }
+.drawer__info .dcard { gap: 10px; padding: 14px 16px; background: var(--surface, var(--canvas)); }
+.drawer__info .dcard h4 { font-size: 16px !important; }
+.drawer__info .dcard p { font-size: 15px; line-height: 1.5; }
+.drawer__info .dcard .dhours b { font-weight: 800; }
+.drawer__info .dlink--map { border-color: var(--ink); }
+.drawer__info .dinsta { background: var(--surface, var(--canvas)); color: var(--ink) !important; font-size: 15px; }
+
+/* ===== chat com a loja + ajustes do acompanhamento e do menu ===== */
+.track-sc--chat { background: var(--accent); color: var(--accent-ink); font-weight: 700; box-shadow: var(--shadow-accent); }
+.track-sc--chat svg.ico { color: var(--accent-ink); }
+.chat-sheet { z-index: 300 !important; }
+#chatTitle small { display: block; font-size: 14px; font-weight: 500; margin-top: 2px; opacity: .85; }
+.chat-list { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.chat-msg { display: flex; max-width: 82%; }
+.chat-msg span { padding: 9px 13px; border-radius: 16px; font-size: 15px; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
+.chat-msg--eu { align-self: flex-end; }
+.chat-msg--eu span { background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; }
+.chat-msg--loja { align-self: flex-start; }
+.chat-msg--loja span { background: var(--white); color: var(--ink); border-bottom-left-radius: 4px; box-shadow: var(--shadow-sm); }
+.chat-vazio { margin: auto; text-align: center; color: var(--muted); font-size: 14px; padding: 24px; }
+.chat-form { display: flex; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--white); box-shadow: 0 -6px 18px rgba(0,0,0,.08); }
+.chat-in { flex: 1; min-width: 0; height: 46px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--canvas); color: var(--ink); font-size: 15px; outline: 0; }
+.chat-in:focus { border-color: var(--ink); }
+.chat-send { height: 46px; padding: 0 18px; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+/* acompanhamento: botão do topo só com o ícone, alinhado aos outros; chip do pedido com texto legível */
+.track-top { width: 44px !important; min-width: 44px !important; height: 44px !important; padding: 0 !important; gap: 0 !important; justify-content: center !important; }
+.track-top #trackNum { display: none !important; }
+.ped-chip.on { background: var(--ink); color: var(--c-on-ink, #fff); }
+.ped-chip.on small { color: var(--c-on-ink, #fff); opacity: .75; }
+.ped-chip { font-weight: 700; }
+/* menu: "Minha sacola" legível no fundo claro */
+.dlink--bag, .dlink--bag * { color: var(--c-on-ink, #171719) !important; }
+
+/* ponto piscante no botão do chat quando a loja responde */
+.track-sc--chat { position: relative; }
+.chat-dot { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: #e53935; box-shadow: 0 0 0 2px var(--white, #fff); animation: chatPisca 1s infinite; }
+.chat-dot[hidden] { display: none; }
+@keyframes chatPisca { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .25; transform: scale(.75); } }
+
+.chat-sys { align-self: center; padding: 7px 14px; border-radius: 999px; background: var(--canvas); color: var(--muted); font-size: 12.5px; text-align: center; max-width: 92%; border: 1px dashed var(--border); }
+.chat-in:disabled { opacity: .55; }
+
+/* ajustes: 4 colunas (título +1px); card do acompanhamento menor e com cantos menores; entrada do chat com quebra de linha */
+.grade--4 .gcell--foto .gname { font-size: 12.5px !important; }
+.chat-in { min-height: 46px; max-height: 120px; padding: 12px 16px; line-height: 1.35; resize: none; font: inherit; box-sizing: border-box; }
+.ped-chip { border-radius: 12px !important; padding: 7px 12px !important; font-size: 12px !important; } .ped-chip small { font-size: 10.2px !important; }
+
+/* ícones de status: contorno linear animado em loop */
+.ol-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: olDraw 2.4s ease-in-out infinite; }
+@keyframes olDraw { 0% { stroke-dashoffset: 1; } 45%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.ol-bob { animation: olBob 1.4s ease-in-out infinite; }
+@keyframes olBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+.ol-scan { animation: olScan 1.6s ease-in-out infinite; }
+.ol-rocket { animation: olRocket 1.4s ease-in-out infinite; }
+.ol-flame { transform-box: fill-box; transform-origin: 50% 0%; animation: olFlame .22s ease-in-out infinite alternate; }
+.ol-trail { stroke-dasharray: 2 3; animation: olTrail .6s linear infinite; }
+@keyframes olRocket { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(0, -2px) rotate(-4deg); } }
+@keyframes olFlame { from { transform: scaleY(.6); opacity: .55; } to { transform: scaleY(1.3); opacity: 1; } }
+@keyframes olTrail { to { stroke-dashoffset: -10; } }
+.ava-card { margin-top: 12px; padding: 16px; border-radius: 20px; background: var(--white); box-shadow: var(--shadow-sm); }
+.ava-card h3 { margin: 0 0 12px; font-size: 16px; text-align: center; color: #000; }
+.ava-row { display: flex; justify-content: space-between; gap: 6px; }
+.ava-btn { flex: 1; max-width: 56px; aspect-ratio: 1; padding: 6px; border: 0; border-radius: 50%; background: #f1f1f2; color: #000; display: grid; place-items: center; transition: transform .15s; }
+.ava-btn:active { transform: scale(.9); }
+.ava-btn .ava-face { width: 100%; height: 100%; }
+.ava-motivo { margin-top: 12px; }
+.ava-motivo[hidden] { display: none !important; }
+.ava-motivo p { margin: 0 0 6px; font-size: 14px; color: #000; }
+.ava-motivo textarea { width: 100%; box-sizing: border-box; min-height: 84px; padding: 10px 12px; border-radius: 14px; border: 1px solid #0002; font: inherit; color: #000; background: #fff; resize: vertical; }
+.ava-send { margin-top: 10px; width: 100%; height: 46px; border: 0; border-radius: var(--r-pill); background: #000; color: #fff; font-weight: 700; font-size: 15px; }
+@keyframes olScan { 0%, 100% { transform: translate(-1px, -1px); } 50% { transform: translate(1px, 1px); } }
+.ol-ring { transform-box: view-box; transform-origin: 12px 4px; animation: olRing 1.2s ease-in-out infinite; }
+@keyframes olRing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+.ol-spin { transform-box: fill-box; transform-origin: center; animation: olSpin 1.2s linear infinite; }
+@keyframes olSpin { to { transform: rotate(360deg); } }
+.ol-ride { animation: olBob .9s ease-in-out infinite; }
+.chat-in { height: auto !important; min-height: 50px; max-height: 120px; padding: 13px 16px; line-height: 1.3; }
+.track-shortcuts { display: flex !important; flex-wrap: nowrap; justify-content: center !important; gap: 6px !important; }
+.track-shortcuts > .track-sc--chat { overflow: visible; }
+.track-shortcuts > .track-sc--chat .chat-dot { width: 12px; height: 12px; border: 2px solid var(--white, #fff); }
+.drink-grade .gcell--bump { position: relative; }
+.drink-grade .gcell--bump .gimg { position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; }
+.drink-grade .gb-pill { position: absolute; top: 6px; right: 6px; padding: 4px 9px; border-radius: 999px; background: #000; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.2; }
+.drink-grade .gcell--bump .gname { display: block; margin: 4px 0 0; font-size: 12px; line-height: 1.1; }
+.drink-grade .gcell--bump .gctl { margin-top: 0; }
+.rep-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 50vh; overflow-y: auto; }
+.rep-list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line, #e5e5e5); }
+.rep-list li.rep-h { font-weight: 700; border-bottom: 0; margin-top: 10px; }
+.rep-total { display: flex; justify-content: space-between; font-weight: 700; margin: 12px 0 4px; }
+.track-shortcuts > .track-sc { flex: 1 1 0 !important; width: auto !important; max-width: none !important; min-width: 0; aspect-ratio: 1 / 1; align-content: center; padding: 6px 2px !important; font-size: 10px !important; gap: 4px !important; border-radius: 16px !important; }
+.track-shortcuts > .track-sc svg.ico { width: 20px !important; height: 20px !important; }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 
 <body>
@@ -1630,10 +1851,12 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
       </div>
 
       <div id="cartFilled" hidden>
+        <div class="pedido-fixo">
         <details class="pedido-acc" id="pedidoAcc">
           <summary><span>Pedido</span><b id="pedidoResumo"></b></summary>
           <ul class="clist" id="cartList"></ul>
         </details>
+        </div>
 
         <div class="freebar" id="freebar">
           <p id="freeTxt"></p>
@@ -1662,7 +1885,7 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
           <div class="field" id="bairroWrap"></div>
           <div class="row">
             <div class="field row__grow">
-              <input class="input" id="fRua" type="text" autocomplete="address-line1" placeholder="Rua" aria-label="Rua">
+              <input class="input" id="fRua" type="text" readonly autocomplete="off" placeholder="Escolha a rua" aria-label="Rua" style="cursor:pointer">
             </div>
             <div class="field row__num">
               <input class="input" id="fNum" type="text" inputmode="numeric" placeholder="Nº" aria-label="Número">
@@ -1705,7 +1928,8 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
     <footer class="sheet__foot" id="sheetFoot" hidden>
       <button class="btn light" type="button" data-close-cart>Voltar ao cardápio</button>
       <button class="btn btn--wa btn--block ripple" type="button" id="btnFinish" disabled>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.47 15l-1.5 5.5 5.63-1.47A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.34.87.9-3.25-.2-.33a8.2 8.2 0 1 1 7.14 4.04Zm4.5-6.1c-.25-.12-1.46-.72-1.68-.8-.23-.08-.4-.12-.56.12-.17.25-.64.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.47a.9.9 0 0 0-.65.3c-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.19 3.7 1.56.67 2.17.73 2.95.62.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.47-.28Z"/></svg>
+        <svg id="btnFinishWa" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.47 15l-1.5 5.5 5.63-1.47A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.34.87.9-3.25-.2-.33a8.2 8.2 0 1 1 7.14 4.04Zm4.5-6.1c-.25-.12-1.46-.72-1.68-.8-.23-.08-.4-.12-.56.12-.17.25-.64.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.47a.9.9 0 0 0-.65.3c-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.19 3.7 1.56.67 2.17.73 2.95.62.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.47-.28Z"/></svg>
+        <svg id="btnFinishMsg" hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
         <span id="btnFinishTxt">Finalizar</span>
       </button>
     </footer>
@@ -1729,6 +1953,30 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
     <div class="modal__actions"><button class="btn btn--block ripple" type="button" data-close>Fechar</button></div>
   </section>
 
+  <section class="modal modal--list" id="mRua" role="dialog" aria-modal="true" aria-labelledby="ruaTitle">
+    <h2 id="ruaTitle">Escolha sua rua</h2>
+    <p id="ruaSub"></p>
+    <input class="input" id="ruaBusca" type="search" placeholder="Buscar rua" aria-label="Buscar rua">
+    <div class="bairro-lista" id="ruaLista"></div>
+    <div class="modal__actions"><button class="btn btn--block ripple" type="button" data-close>Fechar</button></div>
+  </section>
+
+  <section class="modal" id="mSalvarPr" role="dialog" aria-modal="true" aria-labelledby="salvarPrTitle">
+    <h2 id="salvarPrTitle">Salvar alterações?</h2>
+    <p>Você mudou as escolhas deste prato.</p>
+    <div class="modal__actions">
+      <button class="btn btn--primary btn--block ripple" type="button" id="salvarPrSim">Sim</button>
+      <button class="btn btn--block ripple" type="button" id="salvarPrNao">Não</button>
+    </div>
+  </section>
+  <section class="modal" id="mRepetir" role="dialog" aria-modal="true" aria-labelledby="repTitle">
+    <h2 id="repTitle">Repetir último pedido</h2>
+    <ul class="rep-list" id="repList"></ul>
+    <p class="rep-total"><span>Total</span><b id="repTotal"></b></p>
+    <div class="modal__actions">
+      <button class="btn btn--primary btn--block ripple" type="button" id="repPedir">Pedir · ir ao check-out</button>
+    </div>
+  </section>
   <section class="modal" id="mDone" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
     <div class="modal__emoji" id="doneIco"></div>
     <h2 id="doneTitle">Pedido pronto</h2>
@@ -1757,6 +2005,17 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
   </section>
 
   <!-- ========== ACOMPANHAR PEDIDO (pós-checkout, tela cheia) ========== -->
+  <section class="sheet sheet--full chat-sheet" id="chatSheet" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+    <header class="sheet__head">
+      <h2 id="chatTitle">Chat com a loja<small id="chatSub"></small></h2>
+      <button class="icon-btn icon-btn--sm ripple" type="button" id="chatClose" aria-label="Fechar chat"><span class="x-ico"></span></button>
+    </header>
+    <div class="chat-list" id="chatList"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <textarea class="chat-in" id="chatIn" rows="1" maxlength="500" placeholder="Digite sua mensagem"></textarea>
+      <button class="chat-send" type="submit">Enviar</button>
+    </form>
+  </section>
   <section class="sheet sheet--full track-sheet" id="postCheckout" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
     <header class="sheet__head">
       <h2 id="trackTitle">Acompanhar pedido<small id="trackSubtitle">Carregando…</small></h2>
@@ -2087,7 +2346,8 @@ function aplicaModos() {
   const ativos = ['entrega', 'retirada', 'mesa'].filter(k => M[k]);
   if (!ativos.length) return;
   $$('[data-mode]').forEach(b => { b.style.display = M[b.dataset.mode] ? '' : 'none'; });
-  const seg = $('.seg'); if (seg) seg.style.gridTemplateColumns = `repeat(${ativos.length}, minmax(0, 1fr))`;
+  const seg = $('.seg');
+  if (seg) { seg.style.gridTemplateColumns = `repeat(${ativos.length}, minmax(0, 1fr))`; seg.style.display = ativos.length < 2 ? 'none' : ''; }   // só aparece com 2 ou 3 tipos ativos
   if (!M[mode]) {
     mode = ativos[0];
     $$('[data-mode]').forEach(b => b.classList.toggle('is-on', b.dataset.mode === mode));
@@ -2108,7 +2368,9 @@ function applyVisual() {
   // fundo escuro -> o que fica por cima (ícone) fica branco; fundo claro -> cor escura
   const escuro = hex => !!hex && lumi(hex) <= .5;
   r.setProperty('--c-tab-circ', escuro(c.tab) ? 'rgba(255,255,255,.14)' : (c.bg || '#f3f1ee'));
-  r.setProperty('--c-tab-ico', escuro(c.tab) ? '#ffffff' : (c.tabInk || '#171719'));
+  r.setProperty('--c-tab-ico', escuro(c.tab) ? '#ffffff' : '#171719');
+  r.setProperty('--c-tab-ink', escuro(c.tab) ? '#ffffff' : '#171719');   // texto da aba: branco no escuro, preto no claro
+  r.setProperty('--c-on-ink', c.ink && lumi(c.ink) > .5 ? '#171719' : '#ffffff');   // texto da aba selecionada (fundo = cor do texto do site)
   r.setProperty('--c-surf-ico', escuro(c.surface) ? '#ffffff' : '#171719');
   if (c.surface) r.setProperty('--white', c.surface);
   if (c.ink) r.setProperty('--ink', c.ink);
@@ -2130,8 +2392,10 @@ function applyVisual() {
 }
 
 /* ===== 6. CARDÁPIO ===== */
-const isBump = c => c.cfg.tipo === 'bump' || c.cfg.tipo === 'ambos';   // aparece na tela de bebidas/brindes
 const isSub = c => c.cfg.tipo === 'item';                              // subcategoria (dentro de outra)
+const isBumpTipo = c => c.cfg.tipo === 'bump' || c.cfg.tipo === 'ambos';
+// aparece na tela de bebidas/brindes: a própria categoria bump/ambos ou uma subcategoria dela
+const isBump = c => isBumpTipo(c) || (isSub(c) && (c.cfg.parents || []).some(pid => { const pc = CATS.find(x => x.id === Number(pid)); return !!pc && isBumpTipo(pc); }));
 const isMenuCat = c => c.cfg.tipo !== 'bump' && !isSub(c);
 const isGrade = c => c.cfg.exibicao === 'grade';                      // grade de fotos (4 colunas): aba com página + feed
 const temFoto = p => !!p.cat.cfg.foto_data && (p.cat.cfg.exibicao === 'prato' || PRODS.filter(x => x.cat.id === p.cat.id).length === 1);
@@ -2152,7 +2416,7 @@ function montaSecoes() {
       // prato: cada categoria vira um cartão (foto 1:1 + "Escolher"); os itens e subcategorias abrem na página do prato
       const nome = c.cfg.secao || c.nome, key = norm(nome);
       if (!porSecao[key]) { porSecao[key] = { nome, itens: [], subs: [], estilo: 'pratos', icone: c.cfg.icone || '' }; secs.push(porSecao[key]); }
-      const pr = { id: c.id, nome: c.nome, desc: c.cfg.substituto || '', foto: c.cfg.foto_data || '', itens, subs: [], estilo: 'prato' };
+      const pr = { id: c.id, nome: c.nome, desc: c.cfg.substituto || '', foto: c.cfg.foto_data || '', itens, subs: [], estilo: 'prato', cfg: c.cfg };
       porSecao[key].itens.push(pr); porCat[c.id] = pr;
     } else {
       const s = { id: c.id, nome: c.nome, itens, subs: [], estilo: c.cfg.exibicao, icone: c.cfg.icone || '', exib: c.cfg.exibicao };
@@ -2169,7 +2433,7 @@ function montaSecoes() {
       const lista = itens.filter(p => p.so_em == null || p.so_em === id);
       if (lista.length) porCat[id].subs.push({ nome: s.nome, itens: lista, exibicao: exib, grupo: (s.cfg.secao || '').trim(), icone: s.cfg.icone || '', max: s.cfg.max_escolha });
     });
-    else secs.push({ nome: s.nome, itens, subs: [], estilo: ['grade', 'fotos', 'colunas3'].includes(exib) ? exib : undefined, icone: s.cfg.icone || '', max: s.cfg.max_escolha });
+    else secs.push({ nome: s.nome, itens, subs: [], estilo: ['grade', 'fotos', 'colunas3', 'colunas1'].includes(exib) ? exib : undefined, icone: s.cfg.icone || '', max: s.cfg.max_escolha });
   });
   return secs;
 }
@@ -2217,7 +2481,7 @@ function checkHTML(p) {
   const desc = ehPrincipal(p) ? (p.cat.cfg.substituto || '') : (p.desc || (p.cat.cfg.exibicao === 'prato' ? '' : p.cat.cfg.substituto) || '');
   const on = !!cart[p.id];
   return `
-    <div class="mrow mrow--check${on ? ' is-on' : ''}" data-id="${p.id}" data-search="${esc(norm(p.nome + ' ' + desc))}">
+    <div class="mrow mrow--check${on ? ' is-on' : ''}" data-id="${p.id}" data-tog="${p.id}" data-search="${esc(norm(p.nome + ' ' + desc))}">
       <div class="info">
         <h3>${esc(nomeItem(p))}</h3>
         ${desc ? `<small>${esc(desc)}</small>` : ''}
@@ -2258,6 +2522,15 @@ function gcellHTML(p, big) {
       <div class="gctl" data-ctrl="${p.id}" data-q="-1"></div>
     </div>`;
 }
+/* order bump em 4 colunas: preço em pílula no canto superior direito da foto, menos altura */
+function gcellBumpHTML(p) {
+  return `
+    <div class="gcell gcell--bump" data-search="${esc(norm(p.nome))}">
+      <div class="gimg">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">` : `<span>${ico('plate')}</span>`}<span class="gb-pill">${brl(p.preco)}</span></div>
+      <b class="gname">${esc(p.nome)}</b>
+      <div class="gctl" data-ctrl="${p.id}" data-q="-1"></div>
+    </div>`;
+}
 /* célula com o contador ao lado direito do preço (grade, 2 e 3 colunas) */
 function gcellRowHTML(p) {
   return `
@@ -2267,14 +2540,23 @@ function gcellRowHTML(p) {
       <div class="gpr-row"><span class="gprice">${brl(p.preco)}</span><div class="gctl" data-ctrl="${p.id}" data-q="-1"></div></div>
     </div>`;
 }
+/* grade de fotos (4 colunas): preço em selo redondo no canto superior direito da foto; sem descrição, card mais baixo */
+function gcellFotoHTML(p) {
+  return `
+    <div class="gcell gcell--foto" data-search="${esc(norm(p.nome))}">
+      <div class="gimg">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">` : `<span>${ico('plate')}</span>`}<span class="gbadge">${brl(p.preco)}</span></div>
+      <b class="gname">${esc(p.nome)}</b>
+      <div class="gpr-row"><div class="gctl" data-ctrl="${p.id}" data-q="-1"></div></div>
+    </div>`;
+}
 function gradeSecHTML(s, idx) {
-  const big = s.estilo === 'fotos';
+  const big = s.estilo === 'fotos' || s.estilo === 'colunas1';
   const cols = s.estilo === 'colunas3' ? 'grade--3' : 'grade--4';
   const cellFn = big ? fcellRowHTML : gcellRowHTML;
   const miolo = big
-    ? `<div class="fotos-list">${s.itens.map(fcellRowHTML).join('')}${subBlocksHTML(s.subs || [])}</div>`
-    : `<div class="grade ${cols} grade--feed">${s.itens.map(gcellRowHTML).join('')}${
-        (s.subs || []).map(b => `<h3 class="sub-h grade-sub">${esc(b.nome)}</h3>` + b.itens.map(gcellRowHTML).join('')).join('')}</div>`;
+    ? `<div class="fotos-list${s.estilo === 'colunas1' ? ' fotos-list--1' : ''}">${s.itens.map(fcellRowHTML).join('')}${subBlocksHTML(s.subs || [])}</div>`
+    : `<div class="grade ${cols} grade--feed">${s.itens.map(gcellFotoHTML).join('')}${
+        (s.subs || []).map(b => `<h3 class="sub-h grade-sub">${esc(b.nome)}</h3>` + b.itens.map(gcellFotoHTML).join('')).join('')}</div>`;
   return `<section class="cat" id="sec-${idx}" data-cat="${idx}">
       <h2 class="cat__title reveal">${secIcone(s.icone)}${esc(s.nome)}</h2>
       <div class="sec-card">${miolo}</div>
@@ -2310,7 +2592,7 @@ function pratoHTML(c) {
     </article>`;
 }
 function secHTML(s, idx) {
-  if (s.estilo === 'grade' || s.estilo === 'fotos' || s.estilo === 'colunas3') return gradeSecHTML(s, idx);
+  if (s.estilo === 'grade' || s.estilo === 'fotos' || s.estilo === 'colunas3' || s.estilo === 'colunas1') return gradeSecHTML(s, idx);
   if (s.estilo === 'pratos') {
     return `<section class="cat" id="sec-${idx}" data-cat="${idx}">
       <h2 class="cat__title reveal">${secIcone(s.icone)}${esc(s.nome)}${ico('chev')}</h2>
@@ -2388,6 +2670,7 @@ function iniciaHeroCarrossel() {
   const dotOn = () => document.querySelectorAll('#heroTitle .hdots i').forEach((d, j) => d.classList.toggle('on', j === i % real));
   const jump = k => { track.style.transition = 'none'; track.style.transform = `translateX(${-k * 100}%)`; track.offsetHeight; track.style.transition = ''; };
   const go = k => {
+    if (k > real) k = real;   // não passa do clone (senão os slides somem após vários toques)
     if (k < 0) { jump(real); i = real; k = real - 1; }   // voltou do primeiro: entra pelo último (clone)
     i = k;
     track.style.transform = `translateX(${-i * 100}%)`;
@@ -2668,6 +2951,7 @@ function change(id, delta) {
   else cart[id] = q;
   lastAdded = delta > 0 ? Number(id) : null;
   if (!count()) drinksSeen = false;
+  pratoSync();
   renderCart();
   renderPratoResumo();
 }
@@ -2704,11 +2988,33 @@ function frete(sub) {
 
 /* resumo do prato (página do prato): pedido inteiro, contador e minimizar */
 let PRATO_ID = null, PR_MIN = false, PR_ABERTO = false;
+/* item pertence ao prato se é do próprio prato ou de uma subcategoria ligada a ele (mesmo que ligada a mais de um prato) */
+function pertencePrato(p, pid) {
+  if (isBump(p.cat)) return false;   // order bump (ex.: refri) não faz parte do prato: não entra na escolha nem no mínimo
+  return p.cat.id === pid || (p.cat.cfg.parents || []).map(Number).includes(Number(pid));
+}
 function pratoItens() {
   if (!PRATO_ID) return [];
-  return PRODS.filter(p => cart[p.id] && (p.cat.id === PRATO_ID || (pratoDoItem(p.id) || {}).id === PRATO_ID));
+  return PRODS.filter(p => cart[p.id] && pertencePrato(p, PRATO_ID));
 }
+let OBS = {};        // observação de cada prato no checkout (id do prato -> texto)
 let PR_SNAP = null;   // estado da sacola antes de abrir o prato (Voltar desfaz a seleção não confirmada)
+let PR_BASE = null;   // estado da página do prato logo ao abrir: comparado ao sair para saber se houve mudança
+function prState() {
+  return JSON.stringify([Object.keys(cart).sort().map(k => [k, cart[k]]),
+    LOTES.map(L => [L.nome, Object.keys(L.itens).sort().map(k => [k, L.itens[k]])])]);
+}
+let PR_VOLTA_SHEET = false;   // prato aberto pelo Editar do checkout
+/* sai da página do prato: volta ao checkout se veio de lá, senão ao cardápio */
+function saiPrato() {
+  closeGrade(); renderCart();
+  if (PR_VOLTA_SHEET) { PR_VOLTA_SHEET = false; openSheet(); }
+}
+function pratoVoltar() {
+  if (PR_SNAP && PR_BASE !== null && prState() !== PR_BASE) { openModal('mSalvarPr'); return; }
+  restauraPrato(); PR_BASE = null;   // sem mudança: volta ao estado de antes de abrir
+  saiPrato();
+}
 function pratoSnapshot(keep) { if (keep && PR_SNAP) return; PR_SNAP = { cart: { ...cart }, lotes: JSON.parse(JSON.stringify(LOTES)) }; }
 function restauraPrato() {
   if (!PR_SNAP) return;
@@ -2717,10 +3023,36 @@ function restauraPrato() {
   LOTES.splice(0, LOTES.length, ...PR_SNAP.lotes);
   PR_SNAP = null;
 }
-function pratoTotal() { return pratoItens().reduce((a, p) => a + p.preco * cart[p.id], 0); }
+/* preço do prato: vale só quando o grupo principal (o 1º card da página) chega no máximo de escolhas.
+   O item de preço do prato entra sozinho na sacola nesse momento e sai se faltar escolha. */
+function pratoCatOf(pid) { return SECS.flatMap(s => s.itens).find(x => x.estilo === 'prato' && x.id === pid); }
+function pratoPrincipal(pid) {
+  const c = pratoCatOf(pid); if (!c) return null;
+  // vários itens direto no prato (ex.: tamanhos) = escolha principal, cada um com seu preço
+  if (c.itens.length > 1) return { ids: c.itens.map(p => p.id), max: Number(c.cfg.max_escolha) || 1, tam: true };
+  if (!c.subs || !c.subs.length) return null;
+  const s = c.subs[0];
+  return { ids: s.itens.map(p => p.id), max: Number(s.max) || 1 };
+}
+function pratoFull(pid) {
+  const pr = pratoPrincipal(pid); if (!pr) return false;
+  return pr.ids.filter(id => cart[id]).length >= pr.max;
+}
+function pratoSync() {
+  if (!PRATO_ID) return;
+  const c = pratoCatOf(PRATO_ID); if (!c || c.itens.length !== 1) return;
+  const preco = c.itens[0];
+  if (pratoFull(PRATO_ID)) { if (!cart[preco.id]) cart[preco.id] = 1; }
+  else if (cart[preco.id]) delete cart[preco.id];
+}
+function pratoTotal() {
+  const pr = PRATO_ID ? pratoPrincipal(PRATO_ID) : null, princ = new Set(pr && !pr.tam ? pr.ids : []);
+  return pratoItens().reduce((a, p) => a + (princ.has(p.id) ? 0 : p.preco * cart[p.id]), 0);
+}
 /* Editar: tira o prato da sacola e devolve as escolhas para o cardápio já marcadas */
 function editarPrato(pid, li) {
   pratoSnapshot(false);
+  PR_VOLTA_SHEET = true;   // veio do checkout: voltar leva de novo ao checkout
   if (li !== null && LOTES[li]) {
     Object.entries(LOTES[li].itens).forEach(([k, q]) => { cart[k] = q; });
     LOTES.splice(li, 1);
@@ -2792,18 +3124,21 @@ function _legacyPratoResumo() {
 }
 /* prato ao qual o item pertence (o próprio prato ou a subcategoria dele) */
 function pratoDoItem(id) {
-  const p = BYID[id]; if (!p || !p.cat) return null;
+  const p = BYID[id]; if (!p || !p.cat || isBump(p.cat)) return null;
   if (p.cat.cfg.exibicao === 'prato') return { id: p.cat.id, nome: p.cat.nome };
   const pai = CATS.find(c => c.cfg.exibicao === 'prato' && (p.cat.cfg.parents || []).map(Number).includes(c.id));
   return pai ? { id: pai.id, nome: pai.nome } : null;
 }
 /* checklist com mínimo obrigatório (painel): devolve a subcategoria que ainda falta escolher */
-function faltaMinimo() {
+function faltaMinimo(pid = PRATO_ID) {
+  if (!pid) return null;
+  const pc = pratoCatOf(pid), minP = pc ? Number(pc.cfg.min_escolha) || 0 : 0;
+  if (pc && pc.itens.length > 1 && minP && pc.itens.filter(p => cart[p.id]).length < minP) return { nome: pc.nome, min: minP };
   for (const s of CATS.filter(isSub)) {
     const min = Number(s.cfg.min_escolha) || 0;
     if (!min || s.cfg.exibicao !== 'checklist') continue;
     const pais = (s.cfg.parents || []).map(Number);
-    if (!PRODS.some(p => cart[p.id] && pais.includes(p.cat.id))) continue;   // só cobra se o prato está na sacola
+    if (!pais.includes(Number(pid))) continue;   // só as subcategorias deste prato
     const itens = PRODS.filter(p => p.cat.id === s.id);
     if (!itens.length) continue;
     if (itens.filter(p => cart[p.id]).length < min) return { nome: s.nome, min };
@@ -2842,7 +3177,7 @@ function renderCart() {
     const xBtn = `<button class="cx ripple${zeroSub ? ' cx--check' : ''}" type="button" ${xA} aria-label="Excluir item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
     return `<li class="citem${tipo}${zeroSub ? ' is-check' : ''}${Number(id) === lastAdded ? ' citem--new' : ''}">
       ${sub ? '' : `<div class="tile" style="--tile:${PAL[p.id % PAL.length]}">${mediaHTML(p)}</div>`}
-      <div class="citem__info"><h4>${esc(nomeItem(p))}</h4>${sub || zeroSub ? '' : `<small>${brl(p.preco)} cada</small>`}</div>
+      <div class="citem__info"><h4>${esc(nomeItem(p))}</h4>${zeroSub && p.preco > 0 ? `<small>${brl(p.preco)}</small>` : (sub || zeroSub ? '' : `<small>${brl(p.preco)} cada</small>`)}</div>
       ${zeroSub ? xBtn : ''}
       ${zeroSub ? '' : `<div class="stepper">
         <button class="ripple" type="button" ${dA} aria-label="Remover um">−</button>
@@ -2861,15 +3196,16 @@ function renderCart() {
     grupos.get(g.id).itens.push(e);
   });
   // ordem: prato principal primeiro, depois as subcategorias na ordem do painel (proteína, salada, lata)
+  const obsHTML = (g, n) => g ? `<li class="${n % 2 === 0 ? 'cobs cobs--full' : 'cobs'}"><span>Observação</span><textarea data-obs="${g.id}" rows="2" placeholder="Ex.: sem cebola, molho à parte">${esc(OBS[g.id] || '')}</textarea></li>` : '';
   const ordemCarrinho = entries => entries.slice().sort((a, b) => {
     const pa = BYID[a[0]], pb = BYID[b[0]];
     const ma = pa.cat.cfg.exibicao === 'prato' ? 0 : 1, mb = pb.cat.cfg.exibicao === 'prato' ? 0 : 1;
     return ma !== mb ? ma - mb : CATS.indexOf(pa.cat) - CATS.indexOf(pb.cat);
   });
   grupos.forEach(g => { g.itens = ordemCarrinho(g.itens); });
-  const lotesHTML = LOTES.map((L, i) => `<li class="cgroup"><div class="cgroup__hd"><h4 class="cgroup__h">${esc(L.nome)}</h4>${(() => { const pid = pratoDoItem(Object.keys(L.itens)[0]); return pid ? `<button class="sheet-edit" type="button" data-edit-prato="${pid.id}" data-edit-li="${i}">Editar</button>` : ''; })()}</div><ul class="cgroup__list">${ordemCarrinho(Object.entries(L.itens)).map(e => itemCarHTML(e, true, i)).join('')}</ul></li>`).join('');
+  const lotesHTML = LOTES.map((L, i) => `<li class="cgroup"><div class="cgroup__hd"><h4 class="cgroup__h">${esc(L.nome)}</h4>${(() => { const pid = pratoDoItem(Object.keys(L.itens)[0]); return pid ? `<button class="sheet-edit" type="button" data-edit-prato="${pid.id}" data-edit-li="${i}">Editar</button>` : ''; })()}</div><ul class="cgroup__list">${ordemCarrinho(Object.entries(L.itens)).map(e => itemCarHTML(e, true, i)).join('')}${obsHTML(pratoDoItem(Object.keys(L.itens)[0]), Object.keys(L.itens).length)}</ul></li>`).join('');
   $('#cartList').innerHTML = lotesHTML + linhas.map(l => l.entry ? itemCarHTML(l.entry)
-    : `<li class="cgroup"><div class="cgroup__hd"><h4 class="cgroup__h">${esc(grupos.get(l.grupo).nome)}</h4><button class="sheet-edit" type="button" data-edit-prato="${l.grupo}" data-edit-li="">Editar</button></div><ul class="cgroup__list">${grupos.get(l.grupo).itens.map(e => itemCarHTML(e, true)).join('')}</ul></li>`).join('');
+    : `<li class="cgroup"><div class="cgroup__hd"><h4 class="cgroup__h">${esc(grupos.get(l.grupo).nome)}</h4><button class="sheet-edit" type="button" data-edit-prato="${l.grupo}" data-edit-li="">Editar</button></div><ul class="cgroup__list">${grupos.get(l.grupo).itens.map(e => itemCarHTML(e, true)).join('')}${obsHTML({ id: l.grupo }, grupos.get(l.grupo).itens.length)}</ul></li>`).join('');
 
   const g = Number((CFG.entrega || {}).gratis_acima) || 0;
   const fb = $('#freebar');
@@ -2925,7 +3261,7 @@ function syncControls() {
     const id = el.dataset.ctrl, q = cart[id] || 0;
     if (el.dataset.q === String(q)) return;
     el.dataset.q = q;
-    el.innerHTML = el.closest('.gpr-row') ? ctrlFullHTML(id, q) : ctrlHTML(id);   // grade/2/3 colunas: sempre no formato completo
+    el.innerHTML = (el.closest('.gpr-row, .gcell--bump') || q > 0) ? ctrlFullHTML(id, q) : ctrlHTML(id);   // grade/2/3 colunas e item já escolhido: formato completo (− n +)
   });
 }
 function ctrlFullHTML(id, q) {
@@ -2972,7 +3308,13 @@ function syncOferta() {
 function openDrinks(from = 'sheet') {
   drinksFrom = from;
   document.body.classList.add('lock');
-  $('#drinksList').innerHTML = DRINKS().map((p, i) => cardHTML(p, i, true)).join('');
+  // cada subcategoria do order bump aparece na exibição que o painel definiu (minimizado, card, checklist...)
+  const grupos = new Map();
+  DRINKS().forEach(p => { if (!grupos.has(p.cat.id)) grupos.set(p.cat.id, { c: p.cat, itens: [] }); grupos.get(p.cat.id).itens.push(p); });
+  $('#drinksList').innerHTML = [...grupos.values()].map(({ c, itens }) => c.cfg.exibicao === 'grade'
+    ? `<div class="chk-card">${isSub(c) ? `<h3 class="sub-h">${esc(c.nome)}</h3>` : ''}<div class="prato-grade drink-grade">${itens.map(gcellBumpHTML).join('')}</div></div>`
+    : subBlockHTML({ nome: isSub(c) ? c.nome : '', itens, exibicao: c.cfg.exibicao, icone: c.cfg.icone || '', max: c.cfg.max_escolha })
+  ).join('');
   syncControls();
   updateDrinksHeader();
   $('#drinksPage').classList.add('is-open');
@@ -3040,8 +3382,716 @@ function openBairroModal() {
 $('#mBairro [data-close]').addEventListener('click', closeModals);
 $('#bairroLista').addEventListener('click', e => {
   const b = e.target.closest('[data-bairro]'); if (!b) return;
+  if (b.dataset.bairro !== bairroVal()) $('#fRua').value = '';
   setBairroSel(b.dataset.bairro);
   closeModals();
+});
+
+
+/* ===== ruas por bairro (mesma lista do site GPS) ===== */
+const RUAS_BAIRRO = {
+  "Água Bela": [
+    "Avenida Gaspar de Lemos", "Avenida Maria da Glória de Jesus", "Rua 6 (Lot M Bela)", "Vila Água Bela"
+  ],
+  "Alagadiço": [
+    "Avenida Doutor Adolfo Viana", "Avenida Mestre Lula", "Avenida Presidente Tancredo Neves", "Avenida Santos Dumont",
+    "Praça da Mônica", "Praça Hermenegildo Brandão", "Praça Monsenhor Nestor", "Praça Pedro Pereira Primo", "Rodovia BR-407",
+    "Rua Antônio Luiz Ferreira", "Rua Arlindo Natalino de Araújo", "Rua Cícero Feitosa", "Rua do Coliseu", "Rua do Socorro",
+    "Rua dos Ingleses", "Rua Elvira Nunes França", "Rua Esperanto", "Rua Hildete Lomanto", "Rua João Oliveira Souza",
+    "Rua Manoel da Paixão", "Rua Nossa Senhora Imaculada do Perpétuo Socorro", "Rua Nova Veneza", "Rua Nova Veneza 1",
+    "Rua Nova Veneza 2", "Rua Oscar Ribeiro", "Rua Raul de Queirós", "Rua Santa Maria Goretti", "Rua Veneza", "Rua Vila Euza",
+    "Travessa Cícero Feitosa", "Travessa Doutor Edson Ribeiro", "Travessa Elvira Nunes França", "Travessa Entre Rios",
+    "Travessa Hildete Lomanto", "Travessa José Guerra de Santana", "Travessa Maria Alves Brandão", "Travessa Matatu 1",
+    "Travessa Nova Veneza"
+  ],
+  "Alto da Aliança": [
+    "Avenida Epitácio Pessoa", "Avenida Fernandes Rios Campelo", "Avenida Irmã Dulce", "Loteamento Alto da Aliança",
+    "Praça da Liberdade", "Praça da República", "Rodovia BA-210", "Rua 8", "Rua Adalto Moraes", "Rua André Rebouças",
+    "Rua Antônio Conselheiro", "Rua Ayrton Senna", "Rua Beija-flor", "Rua Bento Gonçalves", "Rua Eurico Gaspar Dutra",
+    "Rua Felipe Camarão", "Rua Félix Campelo", "Rua Frei Fernandes", "Rua Jacarandá", "Rua José de Anchieta",
+    "Rua Marquês de Barbacena", "Rua Marquês de Sapucaí", "Rua Padre José Carlos", "Rua Pero Vaz de Caminha",
+    "Rua Professora Carmem Costa", "Rua Saul Rosa", "Rua Simeão Bezerra", "Rua Visconde de Cairu", "Rua Visconde de Mauá",
+    "Rua Visconde de Ouro Preto", "Travessa Bento Gonçalves", "Travessa Marquês de Barbacena", "Travessa Visconde do Rio Preto"
+  ],
+  "Alto da Maravilha": [
+    "Avenida Doutor Adolfo Viana", "Avenida Mestre Lula", "Avenida Paulo Afonso", "Avenida Presidente Tancredo Neves",
+    "Avenida Saara", "Avenida Santos Dumont", "Largo da Feira", "Rua 2", "Rua 7", "Rua Adroaldo de Matos", "Rua André Luiz",
+    "Rua Carolina Cesar", "Rua Cinco", "Rua Dois", "Rua Hermenegildo Luiz Brandão", "Rua João Domingos da Silva",
+    "Rua Manoel Cláudio do Nascimento", "Rua Manoel Crisóstomo", "Rua Manoel Gomes", "Rua Maria Célia de Jesus",
+    "Rua Maria José de Matos", "Rua Matatu 2", "Rua Matatu 3", "Rua Melquíades Augusto de Oliveira", "Rua Oito", "Rua Quatro",
+    "Rua Seis", "Rua Sete", "Rua Três", "Rua Um", "Travessa Chafariz", "Travessa Cícero Feitosa", "Travessa da Lavanderia",
+    "Travessa da Sarjeta", "Travessa do Chafariz", "Travessa Matatu 1", "Travessa Mestre Lula", "Travessa Paulo Afonso",
+    "Travessa Presidente Tancredo Neves", "Travessa Sete", "Travessa Zero", "Vila Santana"
+  ],
+  "Alto do Alencar": [
+    "Avenida Américo Tanury", "Avenida das Nações", "Avenida João Durval Carneiro", "Avenida Machado de Assis",
+    "Rodovia Lomanto Júnior", "Rua Antônio Carlos Magalhães", "Rua Bahia", "Rua Belo Jardim", "Rua Boa Esperança",
+    "Rua Califórnia", "Rua D'Ávila", "Rua da Liberdade", "Rua das Lavadeiras", "Rua do Canal", "Rua do Csu", "Rua Dois",
+    "Rua Humberto de Alencar Castelo Branco", "Rua Jerusalém", "Rua Joana Batista Cordeiro", "Rua Mandacaru",
+    "Rua Miguel Silva Souza", "Rua Natal", "Rua Nossa Senhora das Grotas", "Rua Padre Feijó", "Rua Pio XI",
+    "Rua Presidente Juscelino Kubitschek de Oliveira", "Rua Professora Helena Araújo Pinheiro", "Rua Santo Antônio",
+    "Rua São Francisco", "Rua São João", "Rua São José", "Rua Três", "Rua Um",
+    "Travessa Humberto de Alencar Castelo Branco", "Travessa Machado de Assis", "Travessa Padre Marcos"
+  ],
+  "Alto do Cruzeiro": [
+    "2ª Travessa João Antônio da Silva", "Avenida João Durval Carneiro", "Praça Antônio Matias", "Rodovia Lomanto Júnior",
+    "Rua 6", "Rua A (Lot C Pinto)", "Rua B (Lot C Pinto)", "Rua da Liberdade", "Rua das Lavadeiras", "Rua do Canal",
+    "Rua do Rotary", "Rua Dois", "Rua Ilha de Maré", "Rua João Antônio da Silva", "Rua Nazilda Silva Fonseca",
+    "Rua Nossa Senhora de Fátima", "Rua Nova Jerusalém", "Rua Nove", "Rua Oito", "Rua Padre Feijó", "Rua Quatro",
+    "Rua Rodovia Lomanto Júnior", "Rua Santa Helena", "Rua Santa Isabel", "Rua Santa Luzia", "Rua Sebastião Vital",
+    "Rua Seis", "Rua Sete", "Rua Tancredo Neves", "Rua Três", "Rua Um", "Rua Zero", "Travessa 1º de Maio",
+    "Travessa Dom José Rodrigues", "Travessa Nossa Senhora de Fátima", "Travessa Padre Marcos", "Travessa Santa Helena"
+  ],
+  "Angari": [
+    "1ª Travessa do Angari", "2ª Travessa do Angari", "Avenida Carmela Dutra", "Orla Fluvial", "Rua Angari",
+    "Rua do Angari", "Travessa do Angari", "Travessa Padre Flávio"
+  ],
+  "Antônio Conselheiro": [
+    "Avenida Brasil", "Avenida Cristalina", "Avenida Giuseppe Muccini", "Avenida Guanabara", "Avenida Ludgero Alves de Souza",
+    "Avenida Rio Branco", "Avenida Salvador", "Rodovia BA-210", "Rua 1", "Rua 1º de Maio", "Rua 2", "Rua 3 (Lot V Solaris)",
+    "Rua 4 (Lot V Solaris)", "Rua 5 (Lot V Solaris)", "Rua 6 (Lot V Solaris)", "Rua 7 (Lot V Solaris)", "Rua 15 (Lot Paulo VI)",
+    "Rua 19 (Lot Paulo VI)", "Rua 20 (Lot Paulo VI)", "Rua A (Res Mairi)", "Rua Alvorada", "Rua Américo Tanury",
+    "Rua Armando de Jesus", "Rua Asa Branca", "Rua B (Res Mairi)", "Rua Beija-flor", "Rua Brasil", "Rua C (Res Mairi)",
+    "Rua Canaã", "Rua Capibaribe", "Rua Carnaíba", "Rua D (Res Mairi)", "Rua Dália Amarela", "Rua das Algarobas",
+    "Rua das Flores", "Rua das Jaqueiras", "Rua das Laranjeiras", "Rua das Mangueiras", "Rua das Palmeiras", "Rua do Império",
+    "Rua do Porto", "Rua Dom Lucas Moreira Neves", "Rua dos Cajueiros", "Rua dos Jangadeiros", "Rua dos Limoeiros",
+    "Rua dos Umbuzeiros", "Rua dos Veleiros", "Rua Durval Barbosa", "Rua E (Res Mairi)", "Rua Esmeralda", "Rua F (Res Mairi)",
+    "Rua Flamengo", "Rua Flor de Laranjeira", "Rua Flor-de-Lis", "Rua Formosa", "Rua G (Res Mairi)", "Rua Getúlio Vargas",
+    "Rua Guanabara", "Rua H (Res Mairi)", "Rua I (Res Mairi)", "Rua Imperatriz", "Rua J (Res Mairi)", "Rua Jabuticaba",
+    "Rua José Firmino", "Rua K (Res Mairi)", "Rua L (Res Mairi)", "Rua Leonilda Maria dos Prazeres", "Rua M (Res Mairi)",
+    "Rua Manoel Amâncio dos Santos", "Rua Maria Amora Silva", "Rua N (Res Mairi)", "Rua Nossa Senhora das Graças",
+    "Rua O (Res Mairi)", "Rua Orquídea", "Rua P (Res Mairi)", "Rua Petrolina", "Rua Primavera", "Rua Projetada 13",
+    "Rua Projetada 21", "Rua Q (Res Mairi)", "Rua R (Res Mairi)", "Rua Rosa Dália", "Rua S (Res Mairi)", "Rua Salitre",
+    "Rua Santa Inês", "Rua São Francisco", "Rua São Luiz", "Rua São Sebastião", "Rua Senhor do Bonfim", "Rua T (Res Mairi)",
+    "Rua Tancredo Neves", "Rua Turmalina", "Rua U (Res Mairi)", "Rua Universal", "Rua Vila Nova", "Rua Visconde",
+    "Rua Vitória", "Travessa 1 (Lot V Solaris)", "Travessa 2 (Lot V Solaris)", "Travessa 3 (Lot V Solaris)",
+    "Travessa 4 (Lot V Solaris)", "Travessa 5 (Lot V Solaris)", "Travessa Paraná", "Travessa Universal"
+  ],
+  "Antônio Guilhermino": [
+    "Avenida Cheffy Khoury", "Avenida dos Evangélicos", "Avenida Misael Aguilar da Silva", "Avenida Raimundo Rodrigues",
+    "Rua Alicio Figueiredo", "Rua Alsus Sangalo", "Rua Américo Tanury", "Rua Arnaldo Vieira Nascimento", "Rua Arthur Brandão",
+    "Rua Bartolomeu Ribeiro Granja", "Rua do Esplendor", "Rua do Líbano", "Rua Esperança", "Rua Everton Bandeira",
+    "Rua Genival Conceição", "Rua Iasmine Polliane Duarte Ramos", "Rua Irmã Arcanja", "Rua Otácio Evangelista Pereira",
+    "Rua São José", "Rua São Pedro", "Rua Tancredo Neves", "Travessa do Líbano"
+  ],
+  "Argemiro": [
+    "Avenida Brasil", "Avenida Brilho do Sol", "Avenida Cristalina", "Avenida do Cruzeiro", "Avenida Girassol",
+    "Avenida Giuseppe Muccini", "Avenida Ludgero Alves de Souza", "Avenida Porto Alegre", "Avenida Salvador",
+    "Avenida São Francisco", "Loteamento Argemiro", "Praça do Cruzeiro", "Praça Dom Lucas Moreira Neves", "Rua 1",
+    "Rua 6 (Lot Jd Brasil)", "Rua 7 (Lot Paulo VI)", "Rua 11 (Lot Jd Brasil)", "Rua 12 (Lot Jd Brasil)",
+    "Rua 14 (Lot Paulo VI)", "Rua 16 (Lot Paulo VI)", "Rua 19 (Lot Paulo VI)", "Rua A (Lot Argemiro)", "Rua A3 (Lot Paulo VI)",
+    "Rua Alecrim", "Rua B (Lot Jd Alvorada)", "Rua Baraúna", "Rua Bom Sucesso", "Rua Conceição", "Rua da Paz", "Rua da União",
+    "Rua do Cruzeiro", "Rua José Firmino", "Rua Padre Cícero", "Rua Santa Inês", "Rua Santo Agostinho", "Rua São Francisco",
+    "Rua São Pedro", "Rua Universal", "Travessa 3 (Lot Argemiro)", "Travessa 4 (Lot Argemiro)", "Travessa do Cruzeiro",
+    "Travessa Padre Cícero", "Travessa Universal"
+  ],
+  "Cajueiro": [
+    "Avenida Carmela Dutra", "Avenida Engenheiro Jaime Martins de Souza", "Avenida Flaviano Guimarães", "Avenida Paulo VI",
+    "Loteamento Cajueiro", "Loteamento Nossa Senhora das Graças", "Praça Simões Filho", "Rua Aroeira", "Rua Cajueiro",
+    "Rua Canta Galo", "Rua Caraibeira", "Rua Cezário da Silva", "Rua Coronel Henrique Rocha", "Rua das Acácias",
+    "Rua das Esmeraldas", "Rua das Flores", "Rua do Alecrim", "Rua do Cajueiro", "Rua do Umbuzeiro", "Rua Fernando Santana",
+    "Rua Girassol", "Rua Jacarandá", "Rua Jaqueiras", "Rua Jasmim", "Rua Jequitibá", "Rua Joana Lopes", "Rua Manoel Mesquita",
+    "Rua Moisés Ramos", "Rua Pau Brasil", "Rua Paulo Lopes", "Rua Pompílio Mendes", "Rua Ramiro Ribeiro", "Rua Raul Nunes",
+    "Rua Simões Filho", "Rua Tamarineiro", "Rua Ville de Roma", "Rua XV de Novembro", "Travessa Cajueiro",
+    "Travessa Carmela Dutra", "Travessa do Cajueiro", "Travessa do Umbuzeiro", "Travessa Mário Vicente dos Santos",
+    "Travessa Padre Flávio"
+  ],
+  "Castelo Branco": [
+    "Avenida Bahia", "Avenida das Nações", "Avenida João Durval Carneiro", "Avenida Machado de Assis", "Praça Américo Tanury",
+    "Quadra A (Cj Hab C Branco)", "Quadra B", "Quadra C", "Quadra D", "Quadra E", "Quadra F", "Quadra G", "Quadra H",
+    "Rodovia BR-407", "Rodovia Lomanto Júnior", "Rua 1 (Cj Hab C Branco)", "Rua 2 (Cj Hab C Branco)", "Rua 3 (Cj Hab C Branco)",
+    "Rua 6 (Cj Hab C Branco)", "Rua 7 (Cj Hab C Branco)", "Rua A", "Rua Alan Carino", "Rua da Conquista", "Rua da Rodoviária",
+    "Rua do Modelo", "Rua Porto Seguro"
+  ],
+  "Centenário": [
+    "Alameda Buguenvile", "Avenida Luiz Inácio Lula da Silva", "Praça Américo Tanury", "Praça Durval Barbosa da Cunha",
+    "Rua Alameda Burguenville", "Rua Américo Tanury", "Rua Canafístola", "Rua Canafistula", "Rua Coqueiros",
+    "Rua das Acácias", "Rua das Algarobas", "Rua das Palmeiras", "Rua dos Coqueiros", "Rua Durval Barbosa",
+    "Rua Humberto Dias", "Rua Irmã Dulce", "Rua Palmeira", "Rua Pedro Silva e Santana", "Travessa Buguenvile",
+    "Travessa C (Lot Sta Mª Gorete)", "Travessa das Acácias", "Travessa das Algarobas"
+  ],
+  "Centro": [
+    "Avenida Adolfo Viana", "Avenida Carmela Dutra", "Avenida Doutor Adolfo Viana", "Avenida Lauro de Freitas",
+    "Avenida Mestre Lula", "Avenida Paulo VI", "Avenida Presidente Tancredo Neves", "Avenida Santos Dumont",
+    "Largo Constantini Nascimento", "Largo Constantino Nascimento", "Largo Dois de Julho", "Praça 2 de Julho",
+    "Praça Aprígio Duarte Filho", "Praça Cordeiro de Miranda", "Praça da Bandeira", "Praça Doutor José Inácio da Silva",
+    "Praça Imaculada Conceição", "Praça Ivo Braga", "Praça Simões Filho", "Rodovia BR-407", "Rua 15 de Julho",
+    "Rua 7 de Setembro", "Rua Américo Alves", "Rua Angari", "Rua Antônio Cursino", "Rua Antônio Luiz Ferreira",
+    "Rua Antônio Pedro", "Rua Barão de Cotegipe", "Rua Barão do Rio Branco", "Rua Canta Galo", "Rua Castro Alves",
+    "Rua Cesário da Silva", "Rua Cezário da Silva", "Rua Cícero Feitosa", "Rua Conselheiro Luiz Viana",
+    "Rua Conselheiro Saraiva", "Rua Constantino Nascimento", "Rua Coronel Aprígio Duarte", "Rua Coronel Henrique Rocha",
+    "Rua Coronel João Evangelista", "Rua das Flores", "Rua do Colizeu", "Rua do Socorro", "Rua dos Ingleses",
+    "Rua Doutor Cunha Melo", "Rua Doutor José Gonçalves", "Rua Eduardo Brito", "Rua Esmeraldo Aragão",
+    "Rua Fernandes da Cunha", "Rua Francisco Martins Duarte", "Rua Goes Calmon", "Rua Henrique Rocha", "Rua Hildete Lomanto",
+    "Rua Joaquim de Queiroz", "Rua José Joaquim Seabra", "Rua Juvêncio Alves", "Rua Luiz Cursino",
+    "Rua Marechal Deodoro da Fonseca", "Rua Marechal Floriano Peixoto", "Rua Melo", "Rua Mestre Lula", "Rua Nova Veneza",
+    "Rua Oscar Ribeiro", "Rua Osvaldo Cruz", "Rua Pedro Pereira Primo", "Rua Perpétua", "Rua Professor Luiz Curcino",
+    "Rua Quintino Bocaiúva", "Rua Quinze de Novembro", "Rua Ramiro Ribeiro", "Rua Raul de Queiroz", "Rua Rui Barbosa",
+    "Rua Santa Maria Goretti", "Rua Santos Dumont", "Rua Veneza", "Rua Visconde do Rio Branco", "Rua XV de Novembro",
+    "Travessa Antônio Luiz Ferreira", "Travessa Benjamin Constant", "Travessa da Rosa", "Travessa das Rosas",
+    "Travessa Doutor Edson Ribeiro", "Travessa Duque de Caxias", "Travessa Josino Ribeiro", "Travessa Lauro de Freitas",
+    "Travessa Maravilha", "Travessa Ribeiro", "Travessa Tiro de Guerra"
+  ],
+  "Codevasf": [
+    "Avenida Benedito de Almeida Moraes", "Avenida Comissão do Vale", "Avenida Cristalina", "Avenida Fernandes Rios Campelo",
+    "Avenida Giuseppe Muccini", "Avenida Irmã Dulce", "Praça Comandante Wilson Pereira", "Praça Professor Costa Pinto",
+    "Rua 1", "Rua 3", "Rua Águas Correntes", "Rua Antônio Tanury", "Rua Bacharel José de Souza Filho", "Rua Canaã",
+    "Rua Comissão do Vale", "Rua do Riso", "Rua Domingos Martins Duarte", "Rua Durval Barbosa da Cunha", "Rua Flórida",
+    "Rua Lafaiete Coutinho", "Rua Paulo Bispo de Carvalho", "Rua Pedro Pacheco de Castro",
+    "Rua Professor Divaldo Pereira Franco", "Rua Santa Inês", "Rua Santo Agostinho", "Rua São Pedro", "Rua Tobias Barreto",
+    "Travessa Antônio Tanury", "Travessa CODEVASF", "Travessa Comissão do Vale"
+  ],
+  "Coreia": [
+    "Avenida Doutor Adolfo Viana", "Avenida Elizeu Santos", "Avenida Flaviano Guimarães", "Avenida Luiz Inácio Lula da Silva",
+    "Avenida Paulo VI", "Praça Doutor Dewilson", "Rua 1", "Rua 4", "Rua Adolfo Viana", "Rua Alfredo Nunes de Oliveira",
+    "Rua Argentina", "Rua Canadá", "Rua Chile", "Rua D (Lot N S Graças)", "Rua da Síria", "Rua das Algarobas",
+    "Rua das Flores", "Rua do Canal", "Rua do Cisne", "Rua dos Ingleses", "Rua Doutor Dewilson", "Rua Elizabete Safira",
+    "Rua Equador", "Rua Esperanto", "Rua Francisco Martins Duarte", "Rua Grécia", "Rua Japão", "Rua Joalina",
+    "Rua João Bernadino da Silva", "Rua Juliana", "Rua Monsenhor Gilberto Luna", "Rua Novo Mundo", "Rua Oscar Feitosa Passos",
+    "Rua Pedro Arnaldo da Silva", "Rua Pedro Soares", "Rua Professor Agostinho José Muniz", "Rua Quatro", "Rua Ramiro Ribeiro",
+    "Travessa Alfredo Nunes de Oliveira", "Travessa da Síria", "Travessa do Cajueiro", "Travessa do Canal",
+    "Travessa do Canal 02", "Travessa Esperanto", "Travessa Francisco Martins Duarte", "Travessa Santa Terezinha"
+  ],
+  "Country Club": [
+    "Avenida Antônio Carlos Magalhães", "Avenida Comandante Manoel Severo", "Avenida Gaspar de Lemos",
+    "Avenida Papa João Paulo I", "Loteamento Beira Rio", "Loteamento São Francisco", "Praça Alfredo Nunes da Silva",
+    "Praça Alsus Sangalo", "Rua 13 de Itaparica", "Rua Alameda das Rosas", "Rua Alameda dos Ventos", "Rua Almirante Barroso",
+    "Rua Almirante Crochrane", "Rua Almirante Custódio de Mello", "Rua Almirante Custódio de Melo", "Rua Almirante Inhaúma",
+    "Rua Almirante Marques de Leão", "Rua Almirante Paulo de Frontin", "Rua Almirante Saldanha da Gama",
+    "Rua Almirante Tamandaré", "Rua Almirante Taylor", "Rua Antônio Joaquim de Oliveira", "Rua Campo Clube",
+    "Rua Doutor Elizeu Santos", "Rua Engenheiro Geraldo Viana", "Rua Francisco das Chagas Lima", "Rua Jorge Amado",
+    "Rua José Pereira Bispo", "Rua José Rodrigues Lima", "Rua Marcílio Dias", "Rua Princesa Leopoldina", "Rua São Francisco",
+    "Rua Sheila Manuela da Silva Nobre Mota", "Rua Treze de Itaparica", "Rua Walter Dourado", "Rua Wilson Martins da Silva",
+    "Travessa Walter Dourado"
+  ],
+  "Distrito Industrial": [
+    "Avenida 1", "Avenida 2", "Avenida 3", "Avenida 4", "Avenida Antônio Conselheiro", "Avenida Cheffy Khoury",
+    "Rodovia BA-210", "Rodovia BR-235", "Rodovia BR-407", "Rua A", "Rua Arnaldo Vieira Nascimento", "Rua B", "Rua C",
+    "Rua D", "Rua do Cabo Verde", "Rua F", "Travessa 2", "Travessa A", "Travessa da Rodovia"
+  ],
+  "Dom José Rodrigues": [
+    "Avenida Alfa", "Avenida Antônio Conselheiro", "Avenida Beta", "Avenida Edésio Santos", "Rodovia BA-210",
+    "Caminho 1 (Cj Hab Juazeiro IV)", "Caminho 2 (Cj Hab Juazeiro IV)", "Caminho 3 (Cj Hab Juazeiro IV)",
+    "Caminho 4 (Cj Hab Juazeiro IV)", "Caminho 5 (Cj Hab Juazeiro IV)", "Caminho 6 (Cj Hab Juazeiro IV)",
+    "Caminho 7 (Cj Hab Juazeiro IV)", "Caminho 8 (Cj Hab Juazeiro IV)", "Caminho 9 (Cj Hab Juazeiro IV)",
+    "Caminho 10 (Cj Hab Juazeiro IV)", "Caminho 11 (Cj Hab Juazeiro IV)", "Caminho 12 (Cj Hab Juazeiro IV)",
+    "Caminho 13 (Cj Hab Juazeiro IV)", "Caminho 14 (Cj Hab Juazeiro IV)", "Caminho 15 (Cj Hab Juazeiro IV)",
+    "Caminho 16 (Cj Hab Juazeiro IV)", "Caminho 17 (Cj Hab Juazeiro IV)", "Caminho 18 (Cj Hab Juazeiro IV)",
+    "Caminho 19 (Cj Hab Juazeiro IV)", "Caminho 20 (Cj Hab Juazeiro IV)", "Caminho 21 (Cj Hab Juazeiro IV)",
+    "Caminho 22 (Cj Hab Juazeiro IV)", "Caminho 23 (Cj Hab Juazeiro IV)", "Caminho 24 (Cj Hab Juazeiro IV)",
+    "Caminho 25 (Cj Hab Juazeiro IV)", "Caminho 26 (Cj Hab Juazeiro IV)", "Caminho 27 (Cj Hab Juazeiro IV)",
+    "Caminho 28 (Cj Hab Juazeiro IV)", "Caminho 28-A (Cj Hab Juazeiro IV)", "Caminho 29 (Cj Hab Juazeiro IV)",
+    "Caminho 30 (Cj Hab Juazeiro IV)", "Caminho 31 (Cj Hab Juazeiro IV)", "Caminho 32 (Cj Hab Juazeiro IV)",
+    "Caminho 33 (Cj Hab Juazeiro IV)", "Caminho 34 (Cj Hab Juazeiro IV)", "Caminho 35 (Cj Hab Juazeiro IV)",
+    "Caminho 36 (Cj Hab Juazeiro IV)", "Caminho 37 (Cj Hab Juazeiro IV)", "Caminho 38 (Cj Hab Juazeiro IV)",
+    "Caminho 39 (Cj Hab Juazeiro IV)", "Caminho 40 (Cj Hab Juazeiro IV)", "Caminho 41 (Cj Hab Juazeiro IV)",
+    "Caminho 42 (Cj Hab Juazeiro IV)", "Caminho 43 (Cj Hab Juazeiro IV)", "Caminho 44 (Cj Hab Juazeiro IV)",
+    "Caminho 45 (Cj Hab Juazeiro IV)", "Caminho 46 (Cj Hab Juazeiro IV)", "Caminho 47 (Cj Hab Juazeiro IV)",
+    "Caminho 48 (Cj Hab Juazeiro IV)", "Caminho 48A (Cj Hab Juazeiro IV)", "Caminho 49 (Cj Hab Juazeiro IV)",
+    "Caminho 50 (Cj Hab Juazeiro IV)", "Caminho 51 (Cj Hab Juazeiro IV)", "Caminho 52 (Cj Hab Juazeiro IV)",
+    "Caminho 53 (Cj Hab Juazeiro IV)", "Caminho 54 (Cj Hab Juazeiro IV)", "Caminho 55 (Cj Hab Juazeiro IV)",
+    "Caminho 56 (Cj Hab Juazeiro IV)", "Caminho 57 (Cj Hab Juazeiro IV)", "Caminho 58 (Cj Hab Juazeiro IV)",
+    "Caminho 59 (Cj Hab Juazeiro IV)", "Caminho 60 (Cj Hab Juazeiro IV)", "Caminho 61 (Cj Hab Juazeiro IV)",
+    "Caminho 62 (Cj Hab Juazeiro IV)", "Caminho 63 (Cj Hab Juazeiro IV)", "Caminho 64 (Cj Hab Juazeiro IV)",
+    "Caminho 65 (Cj Hab Juazeiro IV)", "Caminho 66 (Cj Hab Juazeiro IV)", "Caminho 67 (Cj Hab Juazeiro IV)",
+    "Caminho 68 (Cj Hab Juazeiro IV)", "Caminho 69 (Cj Hab Juazeiro IV)", "Caminho 70 (Cj Hab Juazeiro IV)",
+    "Caminho 71 (Cj Hab Juazeiro IV)", "Caminho Um", "Caminho Dois", "Caminho Três", "Caminho Quatro", "Caminho Cinco",
+    "Caminho Seis", "Caminho Sete", "Caminho Oito", "Caminho Nove", "Caminho Dez", "Caminho Onze", "Caminho Doze",
+    "Caminho Treze", "Caminho Quatorze", "Caminho Quinze", "Caminho Dezesseis", "Caminho Dezessete", "Caminho Dezoito",
+    "Caminho Dezenove", "Caminho Vinte", "Caminho Vinte e Um", "Caminho Vinte e Dois", "Caminho Vinte e Três",
+    "Caminho Vinte e Quatro", "Caminho Vinte e Cinco", "Caminho Vinte e Seis", "Caminho Vinte e Sete",
+    "Caminho Vinte e Oito", "Caminho Vinte e Nove", "Caminho Trinta", "Caminho Trinta e Um", "Caminho Trinta e Dois",
+    "Caminho Trinta e Três", "Caminho Trinta e Quatro", "Caminho Trinta e Cinco", "Caminho Trinta e Seis",
+    "Caminho Trinta e Sete", "Caminho Trinta e Oito", "Caminho Trinta e Nove", "Caminho Quarenta", "Caminho Quarenta e Um",
+    "Caminho Quarenta e Dois", "Caminho Quarenta e Três", "Caminho Quarenta e Quatro", "Caminho Quarenta e Cinco",
+    "Caminho Quarenta e Seis", "Caminho Quarenta e Sete", "Caminho Quarenta e Oito", "Caminho Quarenta e Nove",
+    "Caminho Cinquenta", "Caminho Cinquenta e Um", "Caminho Cinquenta e Dois", "Caminho Cinquenta e Três",
+    "Caminho Cinquenta e Quatro", "Caminho Cinquenta e Cinco", "Caminho Cinquenta e Seis", "Caminho Cinquenta e Sete",
+    "Caminho Cinquenta e Oito", "Caminho Cinquenta e Nove", "Caminho Sessenta", "Caminho Sessenta e Um",
+    "Caminho Sessenta e Dois", "Caminho Sessenta e Três", "Caminho Sessenta e Quatro", "Caminho Sessenta e Cinco",
+    "Caminho Sessenta e Seis", "Caminho Sessenta e Sete", "Caminho Sessenta e Oito", "Caminho Sessenta e Nove",
+    "Caminho Setenta", "Rua A (Cj Hab Juazeiro IV)", "Rua B", "Rua C", "Rua D", "Rua E (Cj Hab Juazeiro IV)",
+    "Rua F (Cj Hab Juazeiro IV)", "Rua G", "Rua H", "Rua I", "Rua J", "Rua K (Cj Hab Juazeiro IV)", "Rua L", "Rua M",
+    "Rua N (Cj Hab Juazeiro IV)", "Travessa 1 (Cj Hab Juazeiro IV)", "Travessa 16 (Cj Hab Juazeiro IV)",
+    "Travessa 18 (Cj Hab Juazeiro IV)", "Travessa A (Cj Hab Juazeiro IV)", "Travessa Edésio dos Santos"
+  ],
+  "Dom Thomaz": [
+    "Avenida 3 (Lot Canudos)", "Avenida Bahia", "Avenida das Nações", "Avenida Machado de Assis", "Avenida Propriá",
+    "Avenida Rio Preto", "Avenida Sobradinho", "Avenida Vale dos Mulungus", "Praça da República", "Quadra B", "Rodovia BA-210",
+    "Rua 1 (Lot Canudos)", "Rua 2 (Lot Canudos)", "Rua 3 (Lot Canudos)", "Rua 4 (Lot Canudos)", "Rua 5 (Lot Canudos)",
+    "Rua 6 (Lot Canudos)", "Rua Abaré", "Rua Amir Klynk", "Rua Aracaju", "Rua Bahia", "Rua Belém", "Rua Belo Horizonte",
+    "Rua Brasília", "Rua Campo Alegre de Lourdes", "Rua Canaã", "Rua Canudos", "Rua Casa Nova", "Rua Chile", "Rua Chorrochó",
+    "Rua Curaçá", "Rua D", "Rua D'Ávila", "Rua da Amizade", "Rua da Independência", "Rua da Liberdade", "Rua dos Voluntários",
+    "Rua Formosa", "Rua Fortaleza", "Rua Glória", "Rua Imperatriz", "Rua Jeremoabo", "Rua Joana D'Arc",
+    "Rua João Antônio da Silva", "Rua L (Lot Canudos)", "Rua Maceió", "Rua Macururé", "Rua Manoel Faustino da Silva",
+    "Rua Mundo Novo", "Rua Natal", "Rua Olavo Bilac", "Rua Paulicéia", "Rua Paulo Afonso", "Rua Pilão Arcado", "Rua Recife",
+    "Rua Remanso", "Rua Rodelas", "Rua Salvador", "Rua São Luiz", "Rua São Paulo", "Rua Sento Sé", "Rua Ulysses Guimarães",
+    "Rua Zumbi dos Palmares", "Travessa 1 (Lot Vle Mulungus)", "Travessa 2 (Lot Vle Mulungus)",
+    "Travessa 3 (Lot Vle Mulungus)", "Travessa 4 (Lot Vle Mulungus)", "Travessa 5 (Lot Vle Mulungus)",
+    "Travessa 6 (Lot Vle Mulungus)", "Travessa 7 (Lot Vle Mulungus)", "Travessa 8 (Lot Vle Mulungus)",
+    "Travessa 9 (Lot Vle Mulungus)", "Travessa 10 (Lot Vle Mulungus)", "Travessa 11 (Lot Vle Mulungus)",
+    "Travessa 12 (Lot Vle Mulungus)", "Travessa 13 (Lot Vle Mulungus)", "Travessa 14 (Lot Vle Mulungus)",
+    "Travessa E (Lot Canudos)", "Travessa F (Lot Canudos)", "Travessa G (Lot Canudos)", "Travessa H (Lot Canudos)"
+  ],
+  "Expedito Nascimento": [
+    "Avenida Américo Tanury", "Avenida Gaspar de Lemos", "Avenida Manoel Novaes", "Avenida Miguel Silva Souza",
+    "Avenida Nossa Senhora de Nazaré", "Rua A", "Rua B", "Rua C", "Rua D", "Rua E", "Rua F", "Rua Henrique Gomes",
+    "Rua I", "Rua J", "Rua K", "Rua L", "Rua M", "Rua N"
+  ],
+  "Itaberaba": [
+    "1ª Travessa da Liberdade", "2ª Travessa da Liberdade", "3ª Travessa da Liberdade", "Avenida Misael Aguilar Silva Júnior",
+    "Avenida São Francisco", "Rodovia BA-210", "Rodovia BR-235", "Rua 1º de Maio", "Rua 7", "Rua 8", "Rua A", "Rua Alegria",
+    "Rua Américo Dourado", "Rua Ayrton Senna", "Rua B", "Rua C", "Rua Caminho das Árvores", "Rua Cinco", "Rua D",
+    "Rua da Amizade", "Rua da Felicidade", "Rua da Independência", "Rua da Liberdade", "Rua da Prosperidade",
+    "Rua das Algarobas", "Rua das Esmeraldas", "Rua das Graças", "Rua das Orquídeas", "Rua Deputado Ulysses Guimarães",
+    "Rua Dez", "Rua do Paraíso", "Rua Dois", "Rua Dom José Rodrigues de Souza", "Rua dos Cajueiros", "Rua Duque de Caxias",
+    "Rua E", "Rua F", "Rua Flor de Açucena", "Rua Flor do Nilo", "Rua G", "Rua H", "Rua I", "Rua Irmã Alcina",
+    "Rua Irmã Dulce", "Rua J", "Rua Jardim das Margaridas", "Rua João Gilberto", "Rua K", "Rua L", "Rua M (Res Juazeiro II)",
+    "Rua Maranhão", "Rua Marquesa", "Rua Nova Esperança", "Rua Nova Iguaçú", "Rua Nove", "Rua Novo México", "Rua Oito",
+    "Rua Petronílio B dos Santos", "Rua Prefeito Arnaldo Vieira do Nascimento", "Rua Presidente Abraão Lincoln",
+    "Rua Presidente Getúlio Vargas", "Rua Princesa Isabel", "Rua Quatro", "Rua Secretário Herbet Mouze Rodrigues",
+    "Rua Seis", "Rua Sete", "Rua Shalon", "Rua Três", "Rua Um", "Rua Vitória", "Travessa Caminho das Árvores",
+    "Travessa da Rua 13", "Travessa do Paraíso", "Travessa Dom José Rodrigues de Souza", "Travessa Flor de Açucena",
+    "Travessa Presidente Abraão Lincoln", "Travessa Projetada 11", "Travessa São Francisco"
+  ],
+  "Jardim Flórida": [
+    "Avenida Cristalina", "Avenida Giuseppe Muccini", "Avenida São João", "Rua 9", "Rua 10", "Rua Américo Tanury",
+    "Rua Arnaldo Vieira do Nascimento", "Rua Ayrton Senna", "Rua da Lagoa", "Rua Durval Barbosa da Cunha",
+    "Rua Floriano Peixoto", "Rua Nossa Senhora das Candeias", "Rua Paulo Bispo de Carvalho", "Rua Raimundo Dias de Miranda",
+    "Rua Tito Nunes de Souza", "Travessa Durval Barbosa da Cunha", "Travessa Julio Luiz de Carvalho",
+    "Travessa Raimundo Dias da Silva"
+  ],
+  "Jardim Primavera": [
+    "Avenida das Acácias", "Avenida do Sossego", "Avenida Girassol", "Avenida Mandacaru", "Rua Antônio Avelino Neto",
+    "Rua Assembléia", "Rua Bahia", "Rua da Alegria", "Rua da Inglaterra", "Rua da Palmeira", "Rua da Paz", "Rua das Flores",
+    "Rua das Orquídeas", "Rua das Rosas", "Rua do Cajueiro", "Rua do Sossego", "Rua dos Eucaliptos", "Rua Jasmim",
+    "Rua Nova Esperança", "Rua Novo Horizonte", "Rua Novo Mundo", "Rua Primavera", "Rua São João", "Rua São José",
+    "Rua São Paulo", "Rua São Pedro", "Rua São Rafael", "Rua São Sebastião", "Rua São Vicente"
+  ],
+  "Jardim São Paulo": [
+    "Avenida Benedito de Almeida Moraes", "Avenida Epitácio Pessoa", "Caminho A", "Jardim São Paulo",
+    "Praça Jardim São Paulo", "Rodovia BR-407", "Rua 1º de Maio", "Rua 7 de Setembro", "Rua 8", "Rua Boa Vista",
+    "Rua Cardeal Arcoverde", "Rua da Linha", "Rua da Praça", "Rua Presidente Tancredo Neves", "Rua São Cristóvão",
+    "Rua São Francisco", "Rua Tiradentes"
+  ],
+  "Jardim Universitário": [
+    "Avenida Flaviano Guimarães", "Avenida Papa João Paulo II", "Praça Jardim dos Universitários", "Rua das Algarobas",
+    "Rua das Castanholas", "Rua dos Eucaliptos", "Rua dos Pinheiros", "Rua Edgard Chastinet", "Travessa Ararinha-Azul",
+    "Travessa Asa Branca", "Travessa Beija-flor", "Travessa Cardeal"
+  ],
+  "Jardim Vitória": [
+    "Avenida Armando Pereira de Almeida", "Avenida Laudilino dos Santos", "Avenida Maria da Glória de Jesus",
+    "Avenida Raul Alves", "Avenida São João", "Avenida Valdete Costa Brito", "Avenida Vitória Régia", "Largo da Chaminé",
+    "Praça Augusto Fernandes", "Rua 1 (Res Vitória I)", "Rua 6 (Lot M Bela)", "Rua Adão Pereira", "Rua Agrísio de Brito",
+    "Rua Alameda Almeida", "Rua Anisio José da Silva", "Rua Antônio Oliveira Martins", "Rua Augusto Fernandes de Souza",
+    "Rua Campo Sales", "Rua Cerâmica", "Rua Conselheiro Dantas", "Rua Custódio Nunes da Silva", "Rua da Lagoa",
+    "Rua das Bromélias (Res Vitória II)", "Rua das Margaridas", "Rua das Orquídeas", "Rua das Rosas",
+    "Rua das Violetas (Res Vitória I)", "Rua do Jasmim", "Rua dos Lírios", "Rua Floriano Peixoto",
+    "Rua Gerson Leopoldino de Assis", "Rua Gilvan Alexandre de Sá", "Rua Girassol", "Rua Itajubá",
+    "Rua Jardim de São Vicente", "Rua Juazeiro", "Rua Manoel Lopes", "Rua Maria Delzuita Leite", "Rua Mariano Ventura",
+    "Rua Paraíso", "Rua Santo Antônio (Cond S Antônio)", "Rua Vitória Régia (Res Vitória I)", "Travessa 1 (Res Vitória II)",
+    "Travessa das Bromélias (Res Vitória II)", "Travessa das Margaridas (Res Vitória II)",
+    "Travessa das Orquídeas (Res Vitória I)", "Travessa das Violetas (Res Vitória I)", "Travessa do Paraíso",
+    "Travessa Idália de Mello", "Travessa João Ferreira", "Vila Água Bela"
+  ],
+  "João Paulo II": [
+    "Avenida Antônio Conselheiro", "Avenida Durval Vicente de Lima", "Avenida Ebenezer", "Avenida Engenheiro Manoel Borges",
+    "Loteamento Centro Industrial São Francisco", "Loteamento Parque Residencial Juazeiro",
+    "Quadra 1", "Quadra 2", "Quadra 3", "Quadra 4", "Quadra 5", "Quadra 6", "Quadra 7", "Quadra 8", "Quadra 9", "Quadra 10",
+    "Quadra 11", "Quadra 12", "Quadra 12 A", "Quadra 13", "Quadra 14", "Quadra 15", "Quadra 16", "Quadra 17", "Quadra 18",
+    "Quadra 19", "Quadra 20", "Quadra 21", "Quadra 22", "Quadra 23", "Quadra 24", "Quadra 25", "Quadra 26", "Quadra 27",
+    "Quadra 28", "Quadra 29", "Quadra 30", "Quadra 31", "Quadra 32", "Quadra 33", "Quadra 34", "Quadra 35", "Quadra 36",
+    "Quadra Um", "Quadra Dois", "Quadra Três", "Quadra Quatro", "Quadra Cinco", "Quadra Cinco A", "Quadra Seis",
+    "Quadra Sete", "Quadra Oito", "Quadra Nove", "Quadra Dez", "Quadra Onze", "Quadra Doze", "Quadra Doze A", "Quadra Treze",
+    "Quadra Quatorze", "Quadra Quinze", "Quadra Dezesseis", "Quadra Dezessete", "Quadra Dezoito", "Quadra Dezenove",
+    "Quadra Vinte", "Quadra Vinte e Um", "Quadra Vinte e Dois", "Quadra Vinte e Três", "Quadra Vinte e Quatro",
+    "Quadra Vinte e Cinco", "Quadra Vinte e Seis", "Quadra Vinte e Sete", "Quadra Vinte e Oito", "Quadra Vinte e Nove",
+    "Quadra Trinta", "Quadra Trinta e Um", "Quadra Trinta e Dois", "Quadra Trinta e Três", "Quadra Trinta e Quatro",
+    "Quadra Trinta e Cinco", "Quadra Trinta e Seis", "Rua 4", "Rua 5", "Rua A (Lot B Serra)", "Rua A1 (Lot B Serra)",
+    "Rua B (Lot B Serra)", "Rua B1 (Lot B Serra)", "Rua C (Lot B Serra)", "Rua D (Lot B Serra)", "Rua E (Lot B Serra)",
+    "Rua F (Lot B Serra)", "Rua G (Lot B Serra)", "Rua H (Lot B Serra)", "Rua I (Lot B Serra)", "Rua J (Lot B Serra)",
+    "Rua K (Lot B Serra)", "Rua L (Lot B Serra)", "Rua M (Lot B Serra)", "Rua N (Lot B Serra)", "Rua O (Lot B Serra)",
+    "Rua P (Lot B Serra)", "Rua Q (Lot B Serra)", "Rua R (Lot B Serra)", "Rua S (Lot B Serra)", "Rua T (Lot B Serra)",
+    "Rua U (Lot B Serra)", "Rua V (Lot B Serra)", "Travessa da Quadra 36", "Travessa dos Estudantes"
+  ],
+  "João XXIII": [
+    "2ª Travessa da Caixa", "Avenida Gaudêncio Barros", "Avenida João Durval Carneiro", "Avenida Sul", "Rodovia BR-407",
+    "Rodovia Lomanto Júnior", "Rua Alan Karine", "Rua Alvorada", "Rua Chile", "Rua da Caixa", "Rua da Escócia",
+    "Rua da Lagoa", "Rua Democrata", "Rua do Abrigo", "Rua do Viradouro", "Rua Dom João VI", "Rua Dom Pedro I",
+    "Rua dos Bandeirantes", "Rua Doutor Loreto", "Rua Eurico Gaspar Dutra", "Rua Formosa", "Rua Jasmim", "Rua Largo Alegre",
+    "Rua Luiz Tarquínio", "Rua Mário Borges", "Rua Pedro Calmon", "Rua Riachuelo", "Rua Rio de Janeiro", "Rua Santa Isabel",
+    "Rua São Paulo", "Travessa Alan Karine", "Travessa da Caixa", "Travessa da Escócia", "Travessa do SENAI",
+    "Travessa Dom João VI", "Travessa dos Bandeirantes", "Travessa Doutor Loureto", "Travessa Eurico Gaspar Dutra",
+    "Travessa Riachuelo"
+  ],
+  "Lomanto Júnior": [
+    "Avenida Doutor Adolfo Viana", "Avenida João Durval Carneiro", "Avenida Luiz Inácio Lula da Silva",
+    "Avenida Ulysses Guimarães", "Beco Luiz Inácio Lula da Silva", "Praça Santa Terezinha", "Rua Agostinha Vieira Gondim",
+    "Rua Cinco", "Rua das Flores", "Rua do Sol", "Rua Dois", "Rua Miguel Neponuceno de Souza", "Rua Ozelina Dias da Silva",
+    "Rua Quatro", "Rua Santa Terezinha", "Rua São João Batista", "Rua São Jorge", "Travessa da Igreja", "Travessa Eldorado",
+    "Travessa Lomanto Júnior", "Travessa Santa Luzia", "Travessa São Jorge"
+  ],
+  "Malhada da Areia": [
+    "Avenida Benedito de Almeida Moraes", "Avenida D (Lot Jd V Cruz)", "Avenida da Bandeira", "Avenida Fernandes Rios Campelo",
+    "Avenida Irmã Dulce", "Avenida Pedro Raimundo Rodrigues Rego", "Loteamento Malhada da Areia", "Rodovia BA-210",
+    "Rua 1", "Rua 2", "Rua 3", "Rua 4 (Lot Da Jacy)", "Rua 5 (Lot Da Jacy)", "Rua 13", "Rua 25 de Março", "Rua A",
+    "Rua Abaré", "Rua Amapá", "Rua Amargosa", "Rua Ayrton Senna", "Rua B", "Rua Bento Gonçalves", "Rua C", "Rua Camamu",
+    "Rua D (Lot 13 Maio)", "Rua da Bandeira", "Rua da Olaria", "Rua da Paz", "Rua da Verdade", "Rua E (Lot 13 Maio)",
+    "Rua F", "Rua G", "Rua H", "Rua Henrique Dias", "Rua L", "Rua M", "Rua Maurício de Nassau", "Rua N", "Rua Novo Horizonte",
+    "Rua Pará", "Rua Pedro Pacheco de Castro", "Rua Pedro Raimundo Rodrigues Rego", "Rua Pierre de Souza Ramos",
+    "Rua Professor Divaldo Pereira Franco", "Rua S", "Rua Visconde de Mauá", "Travessa 2 (Lot Da Jacy)",
+    "Travessa 3 (Lot Jd Facilar)", "Travessa A (Lot 13 Maio)", "Travessa Bento Gonçalves", "Travessa G"
+  ],
+  "Maria Goretti": [
+    "Avenida Doutor Adolfo Viana", "Avenida Luiz Inácio Lula da Silva", "Avenida Paulo VI", "Rua 3 (Cond Paulo VI)",
+    "Rua 3-A (Cond Paulo VI)", "Rua A (Cond Paulo VI)", "Rua Argentina", "Rua B (Cond Paulo VI)", "Rua C (Cond Paulo VI)",
+    "Rua Canadá", "Rua Chile", "Rua da Grécia", "Rua E (Cond Paulo VI)", "Rua Eldorado", "Rua Elizabete Safira",
+    "Rua Equador", "Rua Joalina", "Rua Monsenhor José Gilberto Luna", "Rua O (Cond Paulo VI)", "Rua Ozelina Dias da Silva",
+    "Rua Portugal", "Rua Tamarindo", "Rua Venezuela", "Travessa Eldorado", "Travessa Luiz Inácio Lula da Silva",
+    "Travessa Paulo VI"
+  ],
+  "Maringá": [
+    "1ª Travessa José Messias Martins da Silva", "2ª Travessa José Mathias de Moraes", "Avenida Antônio Carlos Magalhães",
+    "Avenida Gaspar de Lemos", "Avenida Papa João Paulo I", "Avenida Senador Teotônio Vilela", "Conjunto Rio Dourado",
+    "Rua 19 de Março", "Rua Araújo Sampaio", "Rua Ayrton Senna", "Rua Batativa do Assare", "Rua Bráulio Sampaio",
+    "Rua Carlos Drummond de Andrade", "Rua Carlos Drumond de Andrade", "Rua Deputado Bolivar Santana",
+    "Rua Dom José Rodrigues", "Rua Emília de Mattos Caje", "Rua Ermir Ferraz Magalhães", "Rua João Cabral de Melo Neto",
+    "Rua Joaquim Bispo dos Santos", "Rua Jorge Amado", "Rua José Anísio Rodrigues", "Rua José Messias de Souza",
+    "Rua José Messias Martins da Silva", "Rua Leopoldo Celso da Cunha", "Rua Maria Romana", "Rua Morãozinho",
+    "Rua Nova Amazonas", "Rua Oito", "Rua Patativa do Assaré", "Rua Paulo Souto", "Rua Paulo Souza",
+    "Rua Porto Seguro (Cond P Seguro)", "Rua Santo Antônio", "Rua São Francisco", "Travessa José Mathias de Moraes",
+    "Travessa Pedro Bandeira"
+  ],
+  "Matatu": [
+    "Rua Dois", "Rua Matatu 2", "Rua Matatu 3", "Rua Três", "Rua Um", "Travessa Matatu", "Travessa Matatu 1"
+  ],
+  "Monte Castelo": [
+    "Avenida Jardim de Alah", "Avenida Monte Castelo", "Avenida Norte", "Avenida Oeste", "Avenida Vale do Canela",
+    "Rua Amaralina", "Rua Barbalho", "Rua Barra", "Rua Barris", "Rua Boca do Rio", "Rua Brotas", "Rua Cabula",
+    "Rua Cajazeiras", "Rua Calabar", "Rua Caminho das Árvores", "Rua Campo Grande", "Rua Costa Azul", "Rua da Federação",
+    "Rua Garcia", "Rua Graça", "Rua Iguatemi", "Rua Ilha de Maré", "Rua Imbuí", "Rua Itaigara", "Rua Itapoã",
+    "Rua Jardim das Margaridas", "Rua Nazaré", "Rua Ondina", "Rua Paripe", "Rua Patamares", "Rua Periperi", "Rua Pernambués",
+    "Rua Piatã", "Rua Pirajá", "Rua Pituba", "Rua Plataforma", "Rua Praça da Sé", "Rua Ribeira", "Rua Rio Vermelho",
+    "Rua São Caetano", "Rua Saramandaia", "Rua Stella Maris", "Rua Vitória", "Travessa 1 (Lot Mte Castelo)"
+  ],
+  "Mussambê": [
+    "Avenida Armando Pereira de Almeida", "Avenida Laudilino dos Santos", "Avenida Maria da Glória de Jesus",
+    "Avenida Raul Alves", "Praça Augusto Bernardino Lopes", "Praça Raymundo Martins Braz", "Rodovia BR-407",
+    "Rua 10 de Julho", "Rua Agenor", "Rua Amazonas", "Rua Augusto Fernandes de Souza", "Rua Austricliano Dias de Souza",
+    "Rua das Emboabas", "Rua do Violão", "Rua do Violino", "Rua Inácio de Brito", "Rua Jesus Cristo de Nazaré",
+    "Rua José Messias Martins da Silva", "Rua Luiz Antônio dos Santos", "Rua Maria Delzuita Leite", "Rua Nova Amazonas",
+    "Rua Oséias Bezerra dos Santos", "Rua Osvaldo Ferreira Gomes", "Rua Raymundo Martins Braz", "Rua Rui Barbosa",
+    "Rua São Jorge", "Rua São Vicente", "Rua Souza Barros", "Rua Waldemar Alves dos Santos", "Travessa das Emboabas",
+    "Travessa Inácio de Brito", "Travessa Oséias Bezerra dos Santos", "Travessa São Miguel"
+  ],
+  "Nossa Senhora das Grotas": [
+    "Avenida 1 (Lot N S Grotas)", "Avenida 2 (Lot N S Grotas)", "Avenida 4 (Lot N S Grotas)", "Avenida 5 (Lot N S Grotas)",
+    "Avenida 6 (Lot N S Grotas)", "Avenida 7", "Avenida 8 (Lot N S Grotas)", "Avenida Cristalina", "Avenida da Urca",
+    "Avenida Giuseppe Muccini", "Avenida José Pereira Lima", "Avenida Maria da Glória de Jesus", "Rua 3 (Lot N S Grotas)",
+    "Rua 5 (Lot N S Grotas)", "Rua 7 (Lot N S Grotas)", "Rua 8 (Lot N S Grotas)", "Rua 9 (Lot N S Grotas)",
+    "Rua 10 (Lot N S Grotas)", "Rua 11 (Lot N S Grotas)", "Rua 12 (Lot N S Grotas)", "Rua 13 (Lot Dular)",
+    "Rua 14 (Lot Dular)", "Rua 15 (Lot Dular)", "Rua Arnaldo Vieira", "Rua da Liberdade", "Rua dos Lírios",
+    "Rua J (Lot Dular)", "Rua L", "Rua M (Lot N S Grotas)", "Rua Maria de Lourdes Lopes da Silva", "Rua N",
+    "Rua Roberto Ângelo", "Rua Santa Maria", "Rua São Gabriel", "Rua São Jorge (Lot N S Grotas)", "Travessa 2 (Lot N S Grotas)"
+  ],
+  "Nova Esperança": [
+    "Avenida Brasil", "Avenida Girassol", "Avenida Giuseppe Muccini", "Avenida Rio Branco", "Avenida São Francisco",
+    "Praça Argemiro José da Cruz", "Rua 7 (Lot Paulo VI)", "Rua 7 de Setembro", "Rua 15 (Lot Paulo VI)", "Rua Bela Vista",
+    "Rua Belo Jardim", "Rua Bom Sucesso", "Rua J (Lot Paulo VI)", "Rua Novo Alvorecer", "Rua Novo Horizonte",
+    "Rua Pôr do Sol", "Rua São Paulo", "Travessa Belo Jardim", "Travessa Girassol"
+  ],
+  "Nova Juazeiro": [
+    "Avenida Central A (Cond R S Francisco)", "Avenida Central B (Cond R S Francisco)", "Avenida Giuseppe Muccini",
+    "Avenida Marginal A (Cond R S Francisco)", "Rodovia BA-210", "Rua A (Cond R S Francisco)", "Rua B (Cond R S Francisco)",
+    "Rua C (Cond R S Francisco)", "Rua D (Cond R S Francisco)", "Rua E (Cond R S Francisco)", "Rua F (Cond R S Francisco)",
+    "Rua G (Cond R S Francisco)", "Rua H (Cond R S Francisco)", "Rua I (Cond R S Francisco)", "Rua J (Cond R S Francisco)",
+    "Rua K (Cond R S Francisco)", "Rua Projetada A (Cond Dr H Pereira)", "Rua Projetada A1 (Cond Dr H Pereira III)",
+    "Rua Projetada B (Cond Dr H Pereira)", "Rua Projetada B1 (Cond Dr H Pereira III)", "Rua Projetada C (Cond Dr H Pereira)",
+    "Rua Projetada C1 (Cond Dr H Pereira III)", "Rua Projetada D (Cond Dr H Pereira)", "Rua Projetada D1 (Cond Dr H Pereira III)",
+    "Rua Projetada E (Cond Dr H Pereira)", "Rua Projetada E1 (Cond Dr H Pereira III)", "Rua Projetada F (Cond Dr H Pereira)",
+    "Rua Projetada F1 (Cond Dr H Pereira III)", "Rua Projetada G (Cond Dr H Pereira)", "Rua Projetada G1 (Cond Dr H Pereira III)",
+    "Rua Projetada H (Cond Dr H Pereira)", "Rua Projetada H1 (Cond Dr H Pereira III)", "Rua Projetada I (Cond Dr H Pereira)",
+    "Rua Projetada I1 (Cond Dr H Pereira III)", "Rua Projetada J (Cond Dr H Pereira)", "Rua Projetada L (Cond Dr H Pereira)",
+    "Rua Projetada M (Cond Dr H Pereira)", "Rua Projetada N (Cond Dr H Pereira)", "Rua Projetada O (Cond Dr H Pereira)",
+    "Rua Projetada P (Cond Dr H Pereira)", "Rua Projetada Q (Cond Dr H Pereira)", "Rua Projetada R (Cond Dr H Pereira)",
+    "Rua Projetada T (Cond Dr H Pereira III)", "Rua Projetada U (Cond Dr H Pereira III)", "Rua Projetada X (Cond Dr H Pereira III)",
+    "Rua Projetada Z (Cond Dr H Pereira III)", "Travessa A (Cond R S Francisco)"
+  ],
+  "Novo Encontro": [
+    "Avenida Brasil", "Avenida Eliseu Martins do Nascimento", "Avenida Luiz Inácio Lula da Silva", "Praça Maravilha",
+    "Rua Agapanto", "Rua Alecrim Dourado", "Rua Américo Tanury", "Rua B (Lot N Juazeiro II)", "Rua Bahia", "Rua Bela Vista",
+    "Rua C (Lot N Juazeiro II)", "Rua Calêndula", "Rua Colibri", "Rua D (Lot N Juazeiro II)", "Rua das Algarobas",
+    "Rua das Bromélias", "Rua das Oliveiras", "Rua E (Lot N Juazeiro II)", "Rua Eliete Costa", "Rua Espírito Santo",
+    "Rua Evilázio Gonçalves dos Santos", "Rua Irmã Dulce", "Rua Jardim Novo Encontro", "Rua João Ferreira",
+    "Rua João Ferreira de Santana", "Rua Job Marques da Silva", "Rua Job Martins", "Rua Lírio da Paz", "Rua Madressilva",
+    "Rua Novo Juazeiro", "Rua Padre Cícero", "Rua Paraíba", "Rua Pernambuco", "Rua Petronília de Jesus",
+    "Rua Petronília Maria de Jesus", "Rua Piauí", "Rua Projetada 8 (Lot Jd N Encontro)", "Rua Raul Seixas",
+    "Rua Senhor do Bonfim", "Rua Terezinha Dantas de Souza", "Rua Terezinha de Jesus", "Travessa Alecrim",
+    "Travessa Brasil", "Travessa C (Lot Sta Mª Gorete)", "Travessa Maranhão", "Travessa Novo Juazeiro",
+    "Travessa Terezinha Dantas"
+  ],
+  "Padre Vicente": [
+    "Avenida Comissão do Vale", "Avenida Cristalina", "Avenida da Bandeira", "Avenida da Esperança", "Avenida da Paz",
+    "Avenida da União", "Avenida Girassol", "Loteamento Padre Vicente", "Rua 1 (Lot Jd Pe Vicente)", "Rua 1º de Maio",
+    "Rua 2", "Rua 25 de Março", "Rua 3", "Rua 9", "Rua A (Lot D João)", "Rua Água Verde", "Rua Águas Belas", "Rua Alecrim",
+    "Rua Amazonas", "Rua Ametista", "Rua Apocalipse", "Rua Arco Íris", "Rua C (Lot D João)", "Rua da Alegria",
+    "Rua da Amizade", "Rua da Beleza", "Rua da Felicidade", "Rua da Fraternidade", "Rua da Juventude", "Rua da Poesia",
+    "Rua da Saudade", "Rua da Vegetação", "Rua da Verdade", "Rua das Palmeiras", "Rua do Estudante", "Rua do Progresso",
+    "Rua do Sorriso", "Rua do Sossego", "Rua do Trabalho", "Rua do Verde", "Rua dos Namorados", "Rua dos Prazeres",
+    "Rua E (Lot D João)", "Rua F (Lot D João)", "Rua Imperatriz", "Rua Jasmim", "Rua Jovem Guarda", "Rua Novo Horizonte",
+    "Rua Padre Clemente", "Rua Pedro Pacheco de Castro", "Rua Pingo de Ouro", "Rua Planalto", "Rua Raio do Sol",
+    "Rua São Miguel", "Rua Verde Mar", "Rua Verdes Mares", "Rua Vicente Gomes", "Travessa 1º de Maio",
+    "Travessa Comissão do Vale", "Travessa da Liberdade", "Travessa da União", "Travessa do Alecrim", "Travessa do Império",
+    "Travessa do Verde", "Travessa dos Estudantes", "Travessa Nossa Senhora da Aparecida"
+  ],
+  "Palmares": [
+    "Avenida 1", "Avenida 2 (Cond A Maria)", "Avenida 3 (Cond A Maria)", "Avenida Américo Tanury",
+    "Avenida Comandante Manoel Severo", "Avenida Irmã Dulce", "Avenida Miguel Silva Souza", "Avenida Orla (Cond T Sonhos)",
+    "Avenida Principal", "Avenida Saul Rosa", "Avenida Sebastião Almeida Branco", "Praça do Barão", "Rua 1", "Rua 2",
+    "Rua 3", "Rua 4", "Rua 5", "Rua 6", "Rua 7", "Rua 8", "Rua 9", "Rua 10", "Rua 11", "Rua 12 (Cond A Maria)", "Rua 13",
+    "Rua 14 (Cond T Sonhos)", "Rua 17 de Setembro", "Rua 20 de Novembro", "Rua A (Lot T Barão)", "Rua Ana Cristina Santos",
+    "Rua Aurenildes Gonçalves da Cunha", "Rua Ayrton Senna", "Rua B", "Rua Beira Rio (Cond Res C Club)", "Rua Boa Esperança",
+    "Rua C", "Rua Cícera Rodrigues da Silva", "Rua D", "Rua da Liberdade", "Rua da Maravilha", "Rua dos Coqueiros", "Rua E",
+    "Rua F", "Rua G", "Rua H", "Rua I (Cond Res C Club)", "Rua J", "Rua João Batista", "Rua Miguel Silva Souza",
+    "Rua Nossa Senhora de Nazaré", "Rua Novo Horizonte", "Rua Padre Cícero", "Rua Padre José Carlos Oliveira",
+    "Rua Quilombo", "Rua Roseane Calisto Evangelista", "Rua Santa Clara", "Rua São Francisco de Assis", "Rua São Joaquim",
+    "Rua São Jorge", "Rua Sempre Verde", "Travessa da Maravilha", "Travessa José Luís"
+  ],
+  "Parque Centenário": [
+    "Avenida Novo Juazeiro", "Rua 1 (Cond P Centenário)", "Rua 2 (Cond P Centenário)", "Rua 9 (Cond P Centenário)",
+    "Rua Agapanto", "Rua Albatroz", "Rua Gardênia", "Rua Madrepérola", "Rua Madressilva", "Rua Primavera", "Rua Santa Sofia",
+    "Rua Sempreviva", "Travessa 1 (Cond P Centenário)", "Travessa 2 (Cond P Centenário)", "Travessa 3 (Cond P Centenário)",
+    "Travessa 4 (Cond P Centenário)"
+  ],
+  "Parque Residencial": [
+    "Avenida Antônio Conselheiro", "Avenida das Árvores", "Avenida Engenheiro Manoel Borges", "Avenida Leste",
+    "Avenida Oeste", "Avenida Transversal", "Quadra 5A", "Rua 1 (Lot Prq Residencial)", "Rua 2 (Lot P Jatobá)",
+    "Rua Aroeira", "Rua Baraúna", "Rua do Comércio", "Rua do Umbuzeiro", "Rua Engenheiro Manoel Borges",
+    "Rua Ilha da Amélia", "Rua Ilha da Cachoeirinha", "Rua Ilha da Caxeta", "Rua Ilha da Correnteza", "Rua Ilha da Lagoa",
+    "Rua Ilha de Nossa Senhora", "Rua Ilha do Coqueiro", "Rua Ilha do Country", "Rua Ilha do Fogo", "Rua Ilha do Jatobá",
+    "Rua Ilha do Mandacaru", "Rua Ilha do Maroto", "Rua Ilha do Massangano", "Rua Ilha do Rodeadouro",
+    "Rua Ilha Serrote do Urubu", "Rua Jatobá", "Rua Juazeiro", "Rua Mandacaru", "Rua Palmeiras", "Rua São Francisco",
+    "Rua Umburuçú", "Rua Xique-Xique", "Travessa 6 (Lot Prq Residencial)", "Travessa das Árvores", "Travessa do Angico",
+    "Travessa dos Estudantes", "Via Local 7 (Lot Prq Residencial)"
+  ],
+  "Pedra do Lord": [
+    "Alameda dos Ventos (Cond Clna Rio)", "Avenida Principal (Cond V Premium)", "Avenida Saul Rosa",
+    "Avenida Sebastião Almeida Branco", "Rua A (Cond V Premium)", "Rua Anísio José da Costa",
+    "Rua Anísio Rodrigues dos Santos", "Rua Arco Íris (Cond Clna Rio)", "Rua Artur Pereira dos Santos",
+    "Rua Augusto Pereira Rocha", "Rua B (Cond V Premium)", "Rua Bartolomeu de Souza", "Rua C (Cond V Premium)",
+    "Rua Cecílio Matos", "Rua Chicão", "Rua D (Cond V Premium)", "Rua da Aurora (Cond Clna Rio)", "Rua Damião Serafim",
+    "Rua das Estrelas (Cond Clna Rio)", "Rua do Luar (Cond Clna Rio)", "Rua do Sol (Cond Clna Rio)",
+    "Rua do Solar (Cond Clna Rio)", "Rua dos Caris (Cond V Chico)", "Rua dos Dourados (Cond V Chico)",
+    "Rua dos Mandis (Cond V Chico)", "Rua dos Surubins (Cond V Chico)", "Rua dos Tambaquis (Cond V Chico)",
+    "Rua E (Cond V Premium)", "Rua Edgar Bandeira", "Rua F (Cond V Premium)", "Rua Francisco Cabano",
+    "Rua G (Cond V Premium)", "Rua Gabriel Castro", "Rua H (Cond V Premium)", "Rua Hermínio Pereira",
+    "Rua I (Cond V Premium)", "Rua J (Cond V Premium)", "Rua João Domingos", "Rua José Cirilo da Silva",
+    "Rua José Félix Veras", "Rua José Horácio dos Santos", "Rua José Sabino dos Santos", "Rua José Severo Lins",
+    "Rua L (Cond V Premium)", "Rua Leopoldo Celso da Cunha", "Rua Leopoldo Pereira", "Rua M (Cond V Premium)",
+    "Rua Marciano Gomes de Paula", "Rua Mestre Gil", "Rua N (Cond V Premium)", "Rua O (Cond V Premium)",
+    "Rua Pedro Paulo Consenza", "Rua Pedro Severo Lins", "Rua Rachosa", "Rua Teodoro Santos Farias"
+  ],
+  "Pedro Raimundo": [
+    "Avenida Antônio Conselheiro", "Avenida Edésio Santos", "Avenida Luiz Gonzaga", "Avenida Pau Brasil", "Rodovia BA-210",
+    "Rua Arueira", "Rua da Palmeira", "Rua das Flores", "Rua das Pitangueiras", "Rua do Limoeiro", "Rua dos Sargentos",
+    "Rua Faxeiro", "Rua Goiabeira", "Rua Jatobá", "Rua Juazeiro", "Rua Laranjeira", "Rua Pau Brasil", "Rua Sambambaia",
+    "Rua Tamareira", "Rua Tamarineira"
+  ],
+  "Penha": [
+    "Avenida Gaspar de Lemos", "Avenida Maria da Glória de Jesus", "Praça Gaspar de Lemos", "Rua Armando José de Oliveira",
+    "Rua Ayrton Senna", "Rua da Paz", "Rua Damasceno", "Rua das Esmeraldas", "Rua das Figueiras",
+    "Rua Francisco Ricardo Dias", "Rua Frei Gaspar de Lemos", "Rua Gaspar de Lemos", "Rua José Martins Damasceno",
+    "Rua Josino Marcolino Santos", "Rua Mouranzinho", "Rua Pantanal", "Travessa Domingos Severino Costa",
+    "Travessa Frei Gaspar de Lemos"
+  ],
+  "Piranga": [
+    "1ª Travessa do Riso", "2ª Travessa Santa Clara", "Avenida Benedito de Almeida Moraes", "Avenida Comissão do Vale",
+    "Avenida Cristalina", "Avenida Giuseppe Muccini", "Avenida São João", "Praça Antônio Tanury",
+    "Praça Comandante Wilson Pereira", "Praça do Chafariz", "Praça do Riso", "Praça Professor Costa Pinto",
+    "Praça Santa Terezinha", "Rodovia BR-407", "Rodovia do Salitre", "Rua 1", "Rua 3 (Lot Prolar)", "Rua A (Lot Juá)",
+    "Rua Águas Correntes", "Rua Alto da Favela", "Rua Antônio Tanury", "Rua B (Lot Juá)", "Rua Bacharel José de Souza Filho",
+    "Rua Canaã", "Rua Comissão do Vale", "Rua da Estação", "Rua do Curral", "Rua do Riso", "Rua Domingos Martins Duarte",
+    "Rua Durval Barbosa", "Rua Durval Barbosa da Cunha", "Rua Flora Gadelha", "Rua Flórida", "Rua Gravatá",
+    "Rua Imaculada Conceição", "Rua Juca Sento Sé", "Rua Lafaiete Coutinho", "Rua Pacheco de Castro",
+    "Rua Paulo Bispo de Carvalho", "Rua Pedro Pacheco de Castro", "Rua Professor Divaldo Pereira Franco", "Rua Projetada 4",
+    "Rua Santa Clara", "Rua Santa Inês", "Rua Santa Madalena", "Rua Santo Agostinho", "Rua São Gerônimo", "Rua São João",
+    "Rua São Pedro", "Rua Tobias Barreto", "Rua Valdemar Leopoldo", "Travessa Antônio Tanury", "Travessa CODEVASF",
+    "Travessa Comissão do Vale", "Travessa da Esperança", "Travessa da Igreja", "Travessa do Jorrinho",
+    "Travessa do Mercado", "Travessa do Riso", "Travessa Imaculada Conceição", "Travessa José Borges",
+    "Travessa Juca Sento Sé", "Travessa Lafayete Coutinho", "Travessa Maria Onória Medrado", "Travessa Santa Clara",
+    "Travessa Santa Terezinha", "Travessa São Gerônimo", "Travessa São João", "Travessa São Pedro", "Vila do Riso"
+  ],
+  "Piranga I": [
+    "Acesso 4 (Cj Hab Piranga I)", "Avenida Brilho do Sol", "Avenida Campo Formoso", "Avenida Porto Alegre",
+    "Avenida São Francisco", "Rua Alfavile", "Rua Belo Horizonte", "Rua Campos do Jordão", "Rua Conceição",
+    "Rua das Palmeiras", "Rua Diamantina", "Rua Encontro das Águas", "Rua Esmeralda", "Rua Fortaleza", "Rua Imperatriz",
+    "Rua Minas Gerais", "Rua Moisés Rodrigues", "Rua Monte Carmelo", "Rua Moriá", "Rua Santa Isabel", "Rua São Jorge",
+    "Rua Tropical", "Travessa Laje"
+  ],
+  "Piranga II": [
+    "Avenida A (Cj Hab Piranga II)", "Avenida B (Cj Hab Piranga II)", "Avenida Brasil", "Avenida Rio Branco",
+    "Caminho 1 (Cj Hab Piranga II)", "Caminho 2 (Cj Hab Piranga II)", "Caminho 3 (Cj Hab Piranga II)",
+    "Caminho 4 (Cj Hab Piranga II)", "Caminho 5 (Cj Hab Piranga II)", "Caminho 6 (Cj Hab Piranga II)",
+    "Caminho 7 (Cj Hab Piranga II)", "Caminho 8 (Cj Hab Piranga II)", "Caminho 9 (Cj Hab Piranga II)",
+    "Caminho 10 (Cj Hab Piranga II)", "Caminho 11 (Cj Hab Piranga II)", "Caminho 12 (Cj Hab Piranga II)",
+    "Caminho 13 (Cj Hab Piranga II)", "Caminho 14 (Cj Hab Piranga II)", "Caminho 16 (Cj Hab Piranga II)",
+    "Caminho 17 (Cj Hab Piranga II)", "Caminho 18 (Cj Hab Piranga II)", "Caminho 19 (Cj Hab Piranga II)",
+    "Loteamento Piranga II", "Rua Brasil", "Rua São Paulo", "Travessa 1 (Cj Hab Piranga II)"
+  ],
+  "Quidé": [
+    "Avenida 7", "Avenida Américo Tanury", "Avenida Dom José Rodrigues", "Avenida Giuseppe Muccini", "Avenida Irmã Dulce",
+    "Avenida José Pereira Lima", "Avenida Nossa Senhora de Nazaré", "Loteamento Vila do Morro", "Rua 20 de Novembro",
+    "Rua Antônio Conselheiro", "Rua Arnaldo Vieira", "Rua Asa Branca", "Rua Ayrton Senna", "Rua Beija-flor",
+    "Rua Boa Esperança", "Rua Caminho das Estrelas", "Rua Castanholas", "Rua da Alegria", "Rua da Maravilha", "Rua da Paz",
+    "Rua das Algarobas", "Rua das Flores", "Rua das Pérolas", "Rua do Cajueiro", "Rua dos Coqueiros", "Rua dos Pássaros",
+    "Rua Esperança", "Rua Girassol", "Rua Henrique Gomes", "Rua Jasmim", "Rua José Roberto", "Rua Jurema",
+    "Rua Nova Maravilha", "Rua Pingo de Ouro", "Rua Primavera", "Rua Umbuzeiro", "Travessa Antônio Conselheiro",
+    "Travessa Boa Esperança", "Travessa das Rosas", "Travessa Dom José Rodrigues", "Travessa Jorge Khoury"
+  ],
+  "Santa Maria Goretti": [
+    "Avenida Doutor Adolfo Viana", "Avenida Luiz Inácio Lula da Silva", "Avenida Paulo VI", "Rua 3 (Cond Paulo VI)",
+    "Rua 3-A (Cond Paulo VI)", "Rua A (Cond Paulo VI)", "Rua Argentina", "Rua B (Cond Paulo VI)", "Rua C (Cond Paulo VI)",
+    "Rua Canadá", "Rua Chile", "Rua da Grécia", "Rua E (Cond Paulo VI)", "Rua Eldorado", "Rua Elizabete Safira",
+    "Rua Equador", "Rua Joalina", "Rua Monsenhor José Gilberto Luna", "Rua O (Cond Paulo VI)", "Rua Ozelina Dias da Silva",
+    "Rua Portugal", "Rua Tamarindo", "Rua Venezuela", "Travessa Eldorado", "Travessa Luiz Inácio Lula da Silva",
+    "Travessa Paulo VI"
+  ],
+  "Santo Antônio": [
+    "Avenida Antônio Carlos Magalhães", "Avenida Raul Alves", "Jardim Europa", "Loteamento Antônio Vitorino",
+    "Loteamento Maria", "Orla Fluvial Manoel Novaes", "Praça 1º de Maio", "Praça Dom Tomaz", "Rua Aabb",
+    "Rua Agenor Cavalcante", "Rua Allan Kardeck", "Rua Almirante Alexandrino de Alencar", "Rua Almirante João Prado Maia",
+    "Rua Amazonas", "Rua Austricliano Dias De Souza", "Rua Dez De Julho", "Rua Dezoito A", "Rua Dezoito B", "Rua do Paraíso",
+    "Rua Doutor Bezerra de Menezes", "Rua Doutor José Araújo", "Rua Floriano José da Silva", "Rua Getúlio Vargas",
+    "Rua Inácio Brito", "Rua Inês Lúcia", "Rua Jamil Hedayoglu", "Rua Jesus Cristo De Nazaré", "Rua Joana Angélica",
+    "Rua José Petitinga", "Rua Luiz Gonzaga", "Rua Minas Gerais", "Rua Mucambé", "Rua Napoleão Laureano",
+    "Rua Nova Amazonas", "Rua Osvaldo Ferreira Gomes", "Rua Princesa Isabel", "Rua Professor Olavo Balbino",
+    "Rua Raymundo Martins Braz", "Rua Santa Luzia", "Rua São Vicente", "Rua Sebastião Pereira Paulo", "Rua Tiradentes",
+    "Rua Toufic Nicola Khoury", "Rua Vila Do Carmo", "Rua Yorguy Nicola Khoury", "Rua Zumbi dos Palmares",
+    "Travessa do Hospital", "Travessa do Sanatório", "Travessa João Moreno", "Travessa José Mathias De Moraes Filho",
+    "Travessa Princesa Isabel", "Travessa Santo Antônio", "Travessa São José", "Travessa São Miguel"
+  ],
+  "São Geraldo": [
+    "Avenida das Flores", "Avenida Edson Bezerra", "Avenida Papa João Paulo II", "Avenida Paulo Rios Campelo",
+    "Loteamento Universitário", "Praça Antônio Marcelino Reis", "Praça das Algarobas", "Rua 1 (Lot H Florestal)",
+    "Rua 3 (Cond M Árvores)", "Rua 4 (Cond M Árvores)", "Rua 5 (Cond M Árvores)", "Rua 6 (Cond M Árvores)",
+    "Rua 7 (Cond M Árvores)", "Rua 10 (Cond M Árvores)", "Rua 27 de Agosto", "Rua Agostinho Muniz", "Rua Copacabana",
+    "Rua da Síria", "Rua do Aveloz", "Rua do Pajeú", "Rua Dom Thomaz", "Rua Edgard Chastinet", "Rua Flor de Gardênia",
+    "Rua Flor de Juá", "Rua Flor de Maracujá", "Rua Ipanema", "Rua João Paulo II", "Rua Leblon", "Rua Madressilva",
+    "Rua Padre Flávio", "Rua Pajeú", "Rua Samuel Ayres do Nascimento", "Rua São Francisco", "Rua São Geraldo", "Rua Tijuca",
+    "Travessa 4 (Cond M Árvores)", "Travessa Algarobas", "Travessa do Aveloz", "Travessa Dom Tomáz", "Travessa Flor de Juá",
+    "Travessa Horto", "Travessa Pajeú", "Travessa São Geraldo"
+  ],
+  "Sol Levante": [
+    "Avenida 2", "Avenida da Primavera", "Avenida Edson Bezerra", "Rodovia BA-210", "Rua 6", "Rua 7", "Rua 8", "Rua 9",
+    "Rua 10", "Rua 12", "Rua 13", "Rua 15", "Rua 16", "Rua 17", "Rua 25", "Rua 26", "Rua 30", "Rua 31", "Rua 32", "Rua 33",
+    "Rua 34", "Rua 35", "Rua 36", "Rua 37", "Rua 38", "Rua 39", "Rua 40", "Rua 41", "Rua 42", "Rua 43", "Rua 44", "Rua 45",
+    "Rua 46", "Rua 47", "Rua 48", "Rua 49", "Rua Edvaldo Evangelista", "Rua São Jorge", "Travessa 9", "Travessa 10",
+    "Travessa 11", "Travessa Bom Jesus"
+  ],
+  "Tabuleiro": [
+    "Avenida da Primavera", "Avenida Edson Bezerra", "Avenida Frei Roberto", "Avenida Maria Madalena",
+    "Avenida Nossa Senhora das Grotas", "Avenida Projetada 3", "Avenida Santa Luzia", "Avenida São José",
+    "Loteamento Tabuleiro", "Praça do Tabuleiro", "Praça Geraldo Martins Cruz", "Praça São Benedito", "Rodovia BA-210",
+    "Rua Ângelo Faustino", "Rua Baraúna", "Rua Bela Vista", "Rua Bom Jesus", "Rua da Conceição", "Rua da Independência",
+    "Rua da Paz", "Rua da Vitória", "Rua das Flores", "Rua das Laranjeiras", "Rua do Juazeiro", "Rua do Umbuzeiro",
+    "Rua Edvaldo Evangelista", "Rua Ernesto Dias", "Rua Otime de Oliveira", "Rua Padre Cícero",
+    "Rua Padre Reinivaldo Braga da Silva", "Rua Paraíso", "Rua Pedro I", "Rua Perivaldo de Alencar",
+    "Rua Professor Paulo Freire", "Rua Santo André", "Rua São Gabriel", "Rua São Gonçalo", "Rua São João Batista",
+    "Rua São Jorge", "Rua São José", "Rua São Lourenço", "Rua São Sebastião", "Rua Veneza", "Rua Vinícius de Moraes",
+    "Travessa Ângelo Faustino", "Travessa Bom Jesus", "Travessa do Canal", "Travessa do Paraíso", "Travessa Padre Cícero",
+    "Travessa São Jorge"
+  ],
+  "Usina Aliança": [
+    "Avenida Epitácio Pessoa", "Rodovia BA-210", "Rodovia BR-407", "Rua 10", "Rua Boa Vista"
+  ],
+  "Tancredo Neves": [
+    "Avenida das Nações", "Caminho 1", "Caminho 2", "Caminho 3", "Caminho 4", "Caminho 5", "Caminho 6", "Caminho 7",
+    "Caminho 8", "Caminho 9", "Caminho 10", "Caminho 11", "Caminho 12", "Caminho 13", "Caminho 14", "Caminho 15",
+    "Caminho 16", "Caminho 17", "Caminho 18", "Caminho 19", "Caminho 20", "Caminho 21", "Caminho 22", "Caminho 23",
+    "Caminho 24", "Caminho 25", "Caminho 26", "Caminho 27", "Caminho Um", "Caminho Dois", "Caminho Três", "Caminho Quatro",
+    "Caminho Cinco", "Caminho Seis", "Caminho Sete", "Caminho Oito", "Caminho Nove", "Caminho Dez", "Caminho Onze",
+    "Caminho Doze", "Caminho Treze", "Caminho Quatorze", "Caminho Quinze", "Caminho Dezesseis", "Caminho Dezessete",
+    "Caminho Dezoito", "Caminho Dezenove", "Caminho Vinte", "Caminho Vinte e Um", "Caminho Vinte e Dois",
+    "Caminho Vinte e Três", "Caminho Vinte e Quatro", "Praça Arnulfo Cândido Alves", "Rodovia BA-210", "Rodovia BR-235",
+    "Rodovia BR-407", "Rua 1 (Lot S Jorge Independência)", "Rua A", "Rua B", "Rua C", "Rua D", "Rua da Banana",
+    "Rua da Manga", "Rua da Melancia", "Rua do Melão", "Rua E", "Rua F", "Rua H", "Rua Mundo Novo", "Rua Talismã"
+  ],
+  "Vila Jacaré": [
+    "Avenida Doutor Adolfo Viana", "Avenida Flaviano Guimarães", "Avenida Luiz Inácio Lula da Silva", "Rua 1", "Rua 4",
+    "Rua Alfredo Nunes de Oliveira", "Rua da Síria", "Rua das Algarobas", "Rua das Flores", "Rua do Canal",
+    "Rua Francisco Martins Duarte", "Rua João Bernadino da Silva", "Rua Oscar Feitosa Passos", "Rua Pedro Arnaldo da Silva",
+    "Rua Professor Agostinho José Muniz", "Rua Quatro", "Travessa Alfredo Nunes de Oliveira", "Travessa da Síria",
+    "Travessa do Cajueiro", "Travessa do Canal", "Travessa do Canal 02"
+  ],
+  "Vila Nova Fé": [
+    "Avenida Antônio Conselheiro", "Avenida Cheffy Khoury", "Avenida Vila Nova Fé", "Rua Brasil", "Rua do Cabo Verde",
+    "Rua do Líbano", "Rua Israel", "Rua Porto Rico", "Travessa Brasil", "Travessa Nova Fé"
+  ],
+  "Vila Tiradentes": [
+    "Avenida Epitácio Pessoa", "Avenida Irmã Dulce", "Praça Tiradentes", "Rodovia BA-210", "Rua 1", "Rua 2", "Rua 3",
+    "Rua 4", "Rua 5", "Rua 6", "Rua 7", "Rua 8", "Rua Cinco", "Rua Dois", "Rua Epitácio Pessoa", "Rua Oito", "Rua Quatro",
+    "Rua Seis", "Rua Sete", "Rua Três", "Rua Um", "Travessa 1", "Travessa 2"
+  ]
+};
+const ALIAS_BAIRRO = {
+  "angary": "Angari",
+  "coreia": "Coreia",
+  "dom tomaz": "Dom Thomaz",
+  "dom thomaz": "Dom Thomaz",
+  "expedito de almeida nascimento": "Expedito Nascimento",
+  "expedito nascimento": "Expedito Nascimento",
+  "jardim novo encontro": "Novo Encontro",
+  "novo encontro": "Novo Encontro",
+  "maria gorete": "Maria Goretti",
+  "maria goretti": "Maria Goretti",
+  "santa maria gorete": "Santa Maria Goretti",
+  "santa maria goretti": "Santa Maria Goretti",
+  "nossa senhora da penha": "Penha",
+  "penha": "Penha",
+  "mucambe": "Mussambê",
+  "mussambe": "Mussambê",
+  "pedra do lorde": "Pedra do Lord",
+  "pedra do lord": "Pedra do Lord"
+};
+const ruasDoBairro = () => {
+  const k = semAcento(bairroVal());
+  if (!k) return [];
+  const alvo = semAcento((ALIAS_BAIRRO[k] || ''));
+  const chave = Object.keys(RUAS_BAIRRO).find(x => semAcento(x) === k) || (alvo && Object.keys(RUAS_BAIRRO).find(x => semAcento(x) === alvo));
+  return chave ? [...new Set(RUAS_BAIRRO[chave])].sort((a, b) => a.localeCompare(b, 'pt-BR')) : [];
+};
+function openRuaModal() {
+  const b = bairroVal();
+  if (!b) { toast('Escolha o bairro primeiro'); return; }
+  const L = ruasDoBairro();
+  const busca = $('#ruaBusca');
+  busca.value = '';
+  $('#ruaSub').textContent = 'Bairro: ' + b;
+  const desenha = () => {
+    const txt = busca.value.trim();
+    const q = semAcento(txt);
+    let lista = L;
+    if (q) {
+      const ini = L.filter(n => semAcento(n).startsWith(q));
+      const meio = L.filter(n => !semAcento(n).startsWith(q) && semAcento(n).includes(q));
+      lista = [...ini, ...meio];
+    }
+    const exato = L.some(n => semAcento(n) === q);
+    const custom = txt && !exato ? `<button type="button" class="bairro-op" data-rua-custom="1"><span>Usar “${esc(txt)}”</span><small>digitada</small></button>` : '';
+    $('#ruaLista').innerHTML = (lista.map(n => `<button type="button" class="bairro-op" data-rua="${esc(n)}"><span>${esc(n)}</span></button>`).join('') + custom)
+      || '<p class="bairro-vazio">Nenhuma rua com esse nome.</p>';
+  };
+  desenha();
+  busca.oninput = desenha;
+  openModal('mRua');
+}
+$('#fRua').addEventListener('click', openRuaModal);
+$('#mRua [data-close]').addEventListener('click', closeModals);
+$('#ruaLista').addEventListener('click', e => {
+  const c = e.target.closest('[data-rua-custom]');
+  if (c) { $('#fRua').value = $('#ruaBusca').value.trim(); closeModals(); return; }
+  const r = e.target.closest('[data-rua]');
+  if (r) { $('#fRua').value = r.dataset.rua; closeModals(); }
 });
 
 function formOk() {
@@ -3059,6 +4109,9 @@ function formOk() {
 function updateFinishBtn() {
   const b = $('#btnFinish');
   b.disabled = FECHADA;   // sempre clicável; campos faltando são indicados ao clicar
+  const zap = zapAtivo();
+  $('#btnFinishWa').toggleAttribute('hidden', !zap);
+  $('#btnFinishMsg').toggleAttribute('hidden', zap);
   $('#btnFinishTxt').textContent = FECHADA ? 'Loja fechada agora'
     : 'Finalizar';
 }
@@ -3133,8 +4186,9 @@ const invalid = (sel, msg) => {
 async function finalizar() {
   if (!count()) return toast('Sua sacola está vazia');
   if (FECHADA) return toast('A loja está fechada agora');
-  const fm = faltaMinimo();
-  if (fm) { buzz(30); return toast(`Escolha pelo menos ${fm.min} em ${fm.nome}`); }
+  // mínimo só dos pratos que têm itens na sacola (não usa o último prato aberto)
+  const pend = pratoPendente();
+  if (pend) { buzz(30); return toast(`Escolha pelo menos ${pend.fm.min} em ${pend.fm.nome}`); }
   if (DRINKS().length && !drinksSeen && !hasDrink()) return openDrinks('sheet');
 
   const v = id => ($('#' + id)?.value || '').trim();
@@ -3157,7 +4211,7 @@ async function finalizar() {
   const d = {
     nome: v('fNome'), wpp: v('fWpp').replace(/\D/g, ''), tipo: mode === 'entrega' ? 'entrega' : 'retirada',
     bairro: mode === 'entrega' ? bairroVal() : '', rua: mode === 'entrega' ? v('fRua') : '', num: mode === 'entrega' ? v('fNum') : '',
-    pag: pay, troco: pay === 'Dinheiro' ? (troco === 'sim' ? v('fTroco') : 'sem troco') : '', obs: (mode === 'mesa' ? `MESA ${v('fMesa')}. ` : '') + v('fObs')
+    pag: pay, troco: pay === 'Dinheiro' ? (troco === 'sim' ? v('fTroco') : 'sem troco') : '', obs: (mode === 'mesa' ? `MESA ${v('fMesa')}. ` : '') + v('fObs') + Object.entries(OBS).filter(([k, t]) => t && t.trim()).map(([k, t]) => ` | ${(CATS.find(c => String(c.id) === k) || {}).nome || 'Prato'}: ${t.trim()}`).join('')
   };
 
   const b = $('#btnFinish');
@@ -3184,7 +4238,8 @@ async function finalizar() {
   }
 
   if (ref) {
-    pedidos.unshift({ ref, criado: Date.now(), nome: d.nome.split(' ')[0], entrega: d.tipo === 'entrega', total: server.total,
+    pedidos.unshift({ ref, criado: Date.now(), nome: d.nome.split(' ')[0], entrega: d.tipo === 'entrega', total: server.total, end: d.tipo === 'entrega' ? `${d.rua}, ${d.num} - ${d.bairro}` : '',
+      itens: { ...cart }, lotes: JSON.parse(JSON.stringify(LOTES)),   // para "Repetir último pedido"
       st: { status: 'novo', impresso: false, entrega: d.tipo === 'entrega' } });
     rtConecta(); rtJoin(ref);
     pedidos = pedidos.slice(0, 10);
@@ -3193,16 +4248,20 @@ async function finalizar() {
     renderTrackBtn();
   }
   const texto = montaTexto(d, c, fr, server, ref);
-  const numero = String(LOJA.whatsapp || (CFG.site_visual || {}).whatsapp || '').replace(/\D/g, '');
-  const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
-  const w = window.open(url, '_blank');
-  if (!w) location.href = url;
+  if (ref) { const pd = pedidos.find(x => x.ref === ref); if (pd) { pd.det = texto; gravaPedidos(); } }
+  if (zapAtivo()) {
+    const numero = String(LOJA.whatsapp || (CFG.site_visual || {}).whatsapp || '').replace(/\D/g, '');
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+    const w = window.open(url, '_blank');
+    if (!w) location.href = url;
+  }
 
   cart = {}; LOTES = []; drinksSeen = false; lastAdded = null; troco = null;
   renderCart();
   closeDrinks();
   closeSheet();
   closeModals();
+  if (!zapAtivo() && ref) { openTrack(ref); return; }
   $('#doneMsg').textContent = ref
     ? 'Pedido registrado. Confirme o envio no WhatsApp. Você pode acompanhar pelo botão do topo.'
     : 'Abrimos o WhatsApp com seu pedido. É só tocar em enviar para confirmar.';
@@ -3305,7 +4364,21 @@ function startTimer() {
 const unlockIfIdle = () => {
   if (!$('.sheet.is-open') && !$('.modal.is-open') && !$('.drawer.is-open') && !$('.page.is-open')) document.body.classList.remove('lock');
 };
-function openSheet() { $('#ovCart').classList.add('is-open'); $('#sheet').classList.add('is-open'); document.body.classList.add('lock'); }
+/* prato em montagem que ainda não cumpre o mínimo do painel: não deixa ir ao checkout */
+function pratoPendente() {
+  const ids = [...new Set(Object.keys(cart).map(k => (pratoDoItem(k) || {}).id).filter(Boolean))];
+  for (const pid of ids) { const fm = faltaMinimo(pid); if (fm) return { id: pid, fm }; }
+  return null;
+}
+function openSheet() {
+  const pend = pratoPendente();
+  if (pend) {
+    toast(`Escolha pelo menos ${pend.fm.min} em ${pend.fm.nome}`); buzz(30);
+    openPrato(pend.id, true);
+    return;
+  }
+  updateFinishBtn();
+  $('#ovCart').classList.add('is-open'); $('#sheet').classList.add('is-open'); document.body.classList.add('lock'); }
 function closeSheet() { $('#ovCart').classList.remove('is-open'); $('#sheet').classList.remove('is-open'); closeDrinks(); unlockIfIdle(); }
 function openMenu() { $('#ovMenu').classList.add('is-open'); $('#drawer').classList.add('is-open'); $('#menuBtn').setAttribute('aria-expanded', 'true'); document.body.classList.add('lock'); }
 function closeMenu() { $('#ovMenu').classList.remove('is-open'); $('#drawer').classList.remove('is-open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); unlockIfIdle(); }
@@ -3350,6 +4423,9 @@ function bindEvents() {
   document.addEventListener('click', e => {
     const hit = sel => e.target.closest(sel);
     let el;
+    // card de exibição 'card' inteiro clicável: toque fora dos botões adiciona 1 (mais um só pelo +)
+    const pcEl = e.target.closest('.pcard');
+    if (pcEl && !hit('button, .stepper, input, textarea, select, a')) { const ad = pcEl.querySelector('[data-add]'); if (ad) { ad.click(); return; } }
     if (hit('[data-close-menu]')) closeMenu();
 
     if ((el = hit('.minacc__head'))) {
@@ -3379,15 +4455,16 @@ function bindEvents() {
     }
 
     if ((el = hit('[data-add]'))) {
+      const card = el.closest('.pcard, .offer, .fcard, .gcell, .fcell, .plate, .minrow, .mrow');
       const src = el.closest('#drinksPage') ? null
         : el.dataset.from ? $(el.dataset.from)
-        : el.closest('.pcard, .offer, .fcard')?.querySelector('.tile');
+        : card ? (card.querySelector('.tile, .gimg, .fcell__img, img') || card) : null;
       addToCart(el.dataset.add, src);
       return;
     }
     if ((el = hit('[data-inc]'))) {
-      const card = el.closest('.pcard');
-      if (card && !el.closest('#drinksPage')) addToCart(el.dataset.inc, card.querySelector('.tile'));
+      const card = el.closest('.pcard, .gcell, .fcell, .plate, .minrow, .mrow');
+      if (card && !el.closest('#drinksPage')) addToCart(el.dataset.inc, card.querySelector('.tile, .gimg, .fcell__img, img') || card);
       else { change(Number(el.dataset.inc), 1); buzz(10); }
       return;
     }
@@ -3411,9 +4488,12 @@ function bindEvents() {
     if ((el = hit('[data-track-sel]'))) { trackSel = el.dataset.trackSel; trkListMode = false; renderTrack(); return; }
     if ((el = hit('[data-track-act]'))) {
       if (el.dataset.trackAct === 'menu') { closeTrack(); scrollToId('cardapio'); }
+      else if (el.dataset.trackAct === 'repetir') openRepetir();
+      else if (el.dataset.trackAct === 'comprovante') enviaComprovante();
       else { el.classList.add('is-busy'); sincronizaPedidos().finally(() => el.classList.remove('is-busy')); }
       return;
     }
+    if (hit('#repPedir')) { repetirPedido(); return; }
     if (hit('[data-open-cart]')) { if (count() && DRINKS().length && !hasDrink()) openDrinks('bar'); else openSheet(); return; }
     if (hit('[data-grade-cart]')) { if (!fechaPrato()) return; closeGrade(); openSheet(); return; }
     if ((el = hit('[data-xdel]'))) { change(Number(el.dataset.xdel), -999); return; }
@@ -3429,7 +4509,7 @@ function bindEvents() {
       if (aberto) syncControls();
       return;
     }
-    if (hit('[data-close-grade]')) { restauraPrato(); closeGrade(); renderCart(); return; }
+    if (hit('[data-close-grade]')) { $('#gradeBack').click(); return; }
     if (hit('[data-close-cart]')) { closeSheet(); return; }
     if ((el = hit('[data-mode]'))) {
       mode = el.dataset.mode;
@@ -3457,6 +4537,7 @@ function bindEvents() {
 
   $('#btnFinish').addEventListener('click', finalizar);
   $('#cartFilled').addEventListener('input', updateFinishBtn);
+  $('#cartList').addEventListener('input', e => { if (e.target.dataset && e.target.dataset.obs) OBS[e.target.dataset.obs] = e.target.value; });
   $('#cartFilled').addEventListener('change', renderCart);
   $('#drinksBack').addEventListener('click', closeDrinks);
   $('#drinksGo').addEventListener('click', () => {
@@ -3464,7 +4545,12 @@ function bindEvents() {
     closeDrinks();
     if (drinksFrom === 'bar') openSheet(); else finalizar();
   });
-  $('#gradeBack').addEventListener('click', () => { restauraPrato(); closeGrade(); renderCart(); });
+  $('#gradeBack').addEventListener('click', () => {
+    if (!$('#gradeList').classList.contains('prato-page') || !PR_SNAP) { PR_SNAP = null; PR_BASE = null; saiPrato(); return; }
+    pratoVoltar();
+  });
+  $('#salvarPrSim').addEventListener('click', () => { PR_SNAP = null; PR_BASE = null; closeModals(); saiPrato(); });
+  $('#salvarPrNao').addEventListener('click', () => { restauraPrato(); PR_BASE = null; closeModals(); saiPrato(); });
   $('#btnApp').addEventListener('click', () => { if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; } else openModal('mApp'); });
   $('#appOk').addEventListener('click', closeModals);
   $('#doneOk').addEventListener('click', fechaDone);
@@ -3513,14 +4599,14 @@ function hydrate() {
 const FINAIS = ['entregue', 'cancelado'];
 const svI = (paths, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const TRK = {
-  burgerBob: '<g class="burger-bob"><path d="M5 9.5C5 6.6 8.1 4.8 12 4.8s7 1.8 7 4.7z"/><path d="M4 12.6c1.3.9 2.6.9 4 0s2.6-.9 4 0 2.6.9 4 0 2.6-.9 4 0"/><rect x="4.5" y="14.2" width="15" height="2.2" rx="1.1"/><path d="M5 18.2h14a1 1 0 0 1 1 1c-.1.9-.8 1.3-1.6 1.3H5.6c-.8 0-1.5-.4-1.6-1.3a1 1 0 0 1 1-1z"/></g>',
-  analisando: '<g class="sv-pulse"><circle cx="11" cy="11" r="6.5"/></g><path d="M16 16l4.5 4.5"/><path class="sv-draw" d="M8 11h6"/>',
-  aceito: '<circle cx="12" cy="12" r="9"/><path class="sv-draw" d="M8 12.5l2.7 2.7L16 9.5"/>',
-  preparando: '<g class="sv-pop"><path d="M4.5 10.5C4.5 7 8 5 12 5s7.5 2 7.5 5.5z"/></g><path class="sv-bounce" d="M3.5 13.2h17"/><rect class="sv-pulse" x="4.5" y="14.6" width="15" height="2.4" rx="1.2"/><path d="M4.5 18.5h15a1 1 0 0 1 1 1.2c-.2 1-1 1.3-1.8 1.3H5.3c-.8 0-1.6-.3-1.8-1.3a1 1 0 0 1 1-1.2z"/>',
-  pronto: '<g class="sv-pop"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></g>',
-  saiu: '<g class="sv-ride"><circle cx="6" cy="16" r="2.5"/><circle cx="18" cy="16" r="2.5"/><path d="M6 16l3-6h6l3 6M9 10l2-3h2"/></g><path class="sv-speed" d="M2 11h2M2 14h2"/>',
-  entregue: '<g class="sv-pulse"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8Z"/></g><path class="sv-draw" d="M9 14l2 2 4-4"/>',
-  cancelado: '<circle cx="12" cy="12" r="9"/><path class="sv-draw" d="M9 9l6 6M15 9l-6 6"/>',
+  burgerBob: '<g class="ol-bob"><path d="M5 9.5C5 6.6 8.1 4.8 12 4.8s7 1.8 7 4.7z"/><path d="M4 13.2h16"/><path d="M5 16.2h14"/><path d="M5 19h14a1 1 0 0 1 1 1H4a1 1 0 0 1 1-1z"/></g>',
+  analisando: '<path d="M5 2.5h9l4.5 4.5v14.5H5z"/><path d="M8.5 11h5.5M8.5 14h4"/><g class="ol-scan"><path d="M18.5 18.5l2.8 2.8" stroke="var(--white,#fff)" stroke-width="5.2"/><circle cx="15" cy="15" r="5" stroke="var(--white,#fff)" stroke-width="3.6" fill="var(--white,#fff)"/><circle cx="15" cy="15" r="5"/><path d="M18.5 18.5l2.8 2.8"/></g>',
+  aceito: '<circle cx="12" cy="12" r="9"/><path class="ol-draw" pathLength="1" d="M7.5 12.5l3 3 6-6.5"/>',
+  preparando: '<path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M3.5 11h17"/><path class="ol-draw" pathLength="1" d="M9 3.5c-1 1.2 1 2.3 0 3.5M13 3.5c-1 1.2 1 2.3 0 3.5"/>',
+  pronto: '<circle cx="12" cy="12" r="9"/><path class="ol-draw" pathLength="1" d="M7.5 12.5l3 3 6-6.5"/>',
+  saiu: '<g transform="rotate(45 12 12)"><g class="ol-rocket"><path d="M12 2.8c2.9 2.4 4.2 5.5 4.2 9.2v3.2H7.8V12c0-3.7 1.3-6.8 4.2-9.2z"/><circle cx="12" cy="10" r="1.7"/><path d="M7.8 11.5L5 14v3.5l2.8-1.8"/><path d="M16.2 11.5L19 14v3.5l-2.8-1.8"/><path d="M10 15.2v1.8h4v-1.8"/><path class="ol-flame" d="M10.3 19.6L12 23.2l1.7-3.6"/><path class="ol-trail" d="M4.5 18.5l-1.5 2.5M19.5 18.5l1.5 2.5"/></g></g>',
+  entregue: '<path d="M7 11v9H4v-9z"/><path d="M7 11l3.8-6.5c1.5 0 2.6 1 2.4 2.7L13 10.5h5.5a2 2 0 0 1 2 2.3l-1.2 6.5a2 2 0 0 1-2 1.7H7"/>',
+  cancelado: '<circle cx="12" cy="12" r="9"/><path class="ol-draw" pathLength="1" d="M9 9l6 6M15 9l-6 6"/>',
   wa: '<path class="sv-bounce" d="M4 5h16v11H9l-5 4V5Z"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h10"/>',
   refresh: '<g class="sv-hand"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></g>'
@@ -3552,8 +4638,15 @@ function lerPedidos() {
 }
 function gravaPedidos() { store.set(PED_KEY(), pedidos); }
 
+/* tipo do pedido pelo texto do pedido: comer aqui e retirada nunca têm a etapa de entrega */
+function tipoPedido(p) {
+  const s = p.st || {}, det = String(s.detalhes || p.det || '').toUpperCase();
+  if (/\bMESA\b|RETIRADA/.test(det)) return 'retirada';
+  if (/ENTREGA/.test(det)) return 'entrega';
+  return (s.entrega ?? !!p.entrega) ? 'entrega' : 'retirada';
+}
 function trackInfo(p) {
-  const s = p.st || {}, ent = s.entrega ?? !!p.entrega, steps = ent ? TRK_ENT : TRK_RET;
+  const s = p.st || {}, tipo = tipoPedido(p), ent = tipo === 'entrega', steps = ent ? TRK_ENT : TRK_RET;
   const st = s.status || 'novo';
   if (st === 'cancelado') return { cancel: true, ent, steps, idx: 0, step: { t: 'Cancelado', d: 'Pedido cancelado', ic: 'cancelado' } };
   let idx = 0;
@@ -3572,17 +4665,55 @@ function renderTrackBtn() {
   if (!pedidos.length) return;
   const ativo = pedidos.find(p => !FINAIS.includes((p.st || {}).status)) || pedidos[0];
   const stt = (ativo.st || {}).status;
-  const icStatus = { novo: 'analisando', aceito: 'aceito', preparando: 'burgerBob', pronto: 'pronto', saiu: 'saiu', entregue: 'entregue', cancelado: 'cancelado' }[stt] || 'analisando';
-  $('#trackIco').innerHTML = svI(TRK[icStatus], 'sv');   // ícone do status atual
+  const icStatus = trackInfo(ativo).step.ic || 'analisando';   // mesmo ícone da etapa no pós-checkout
+  $('#trackIco').innerHTML = svI(TRK[icStatus], 'sv');
   $('#trackNum').textContent = ativo.nome || ('#' + codigo(ativo.ref));
 }
 
 function renderTrackShortcuts() {
   const numero = String(LOJA.whatsapp || (CFG.site_visual || {}).whatsapp || '').replace(/\D/g, '');
+  const ico2 = d => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   $('#trackShortcuts').innerHTML =
-    (numero ? `<a class="track-sc" href="https://wa.me/${numero}" target="_blank" rel="noopener">${svI(TRK.wa)}<span>Falar com a loja</span></a>` : '') +
     `<button class="track-sc" type="button" data-track-act="menu">${svI(TRK.menu)}<span>Ver cardápio</span></button>` +
-    `<button class="track-sc" type="button" data-track-act="refresh">${svI(TRK.refresh)}<span>Atualizar</span></button>`;
+    `<button class="track-sc" type="button" data-track-act="repetir">${ico2('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>')}<span>Repetir último pedido</span></button>` +
+    `<button class="track-sc" type="button" data-track-act="comprovante">${ico2('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>')}<span>Enviar comprovante Pix</span></button>` +
+    `<button class="track-sc track-sc--chat" type="button" data-chat-open>${svI(TRK.wa)}<span>Chat com a loja</span><i class="chat-dot" id="chatDotCli" hidden></i></button>`;
+  atualizaDotChat();
+}
+
+/* repetir último pedido: mostra o pedido igual ao do check-out e leva ao check-out */
+const ultimoPedido = () => pedidos.find(p => p.itens && Object.keys(p.itens).length) || null;
+function openRepetir() {
+  const p = ultimoPedido();
+  if (!p) return toast('Você ainda não tem um pedido para repetir');
+  const linha = (id, q) => { const pr = BYID[id]; return pr ? { txt: `<li><span>${q}x ${esc(pr.nome)}</span><b>${brl(pr.preco * q)}</b></li>`, v: pr.preco * q } : { txt: '', v: 0 }; };
+  let html = '', tot = 0;
+  Object.entries(p.itens).forEach(([id, q]) => { const l = linha(id, q); html += l.txt; tot += l.v; });
+  (p.lotes || []).forEach(L => {
+    html += `<li class="rep-h"><span>${esc(L.nome || 'Prato')}</span></li>`;
+    Object.entries(L.itens || {}).forEach(([id, q]) => { const l = linha(id, q); html += l.txt; tot += l.v; });
+  });
+  $('#repList').innerHTML = html;
+  $('#repTotal').textContent = brl(tot);
+  openModal('mRepetir');
+}
+function repetirPedido() {
+  const p = ultimoPedido(); if (!p) return;
+  Object.keys(cart).forEach(k => delete cart[k]);
+  Object.entries(p.itens).forEach(([id, q]) => { if (BYID[id]) cart[id] = q; });
+  LOTES.splice(0, LOTES.length, ...JSON.parse(JSON.stringify(p.lotes || [])));
+  drinksSeen = true;   // já passou pelo order bump
+  closeModals(); closeTrack();
+  renderCart(); syncControls();
+  openSheet();
+}
+/* comprovante do Pix: por enquanto pelo WhatsApp da loja (o cliente anexa a foto na conversa) */
+function enviaComprovante() {
+  const numero = String(LOJA.whatsapp || (CFG.site_visual || {}).whatsapp || '').replace(/\D/g, '');
+  if (!numero) return toast('WhatsApp da loja não cadastrado');
+  const ativo = pedidos.find(p => !FINAIS.includes((p.st || {}).status)) || pedidos[0];
+  const txt = 'Olá! Segue o comprovante do Pix' + (ativo ? ' do pedido #' + codigo(ativo.ref) : '') + '.';
+  window.open('https://wa.me/' + numero + '?text=' + encodeURIComponent(txt), '_blank');
 }
 
 let trkListMode = false;
@@ -3610,6 +4741,7 @@ function renderPedidosList() {
 function renderTrack() {
   const body = $('#trackBody');
   if (trkListMode && pedidos.length) { renderPedidosList(); return; }
+  if (document.activeElement && document.activeElement.id === 'avaTxt') return;   // não apaga o motivo que o cliente está digitando
   renderTrackShortcuts();
   if (!pedidos.length) {
     $('#trackSubtitle').textContent = 'Nenhum pedido';
@@ -3625,11 +4757,11 @@ function renderTrack() {
   $('#trackSubtitle').textContent = 'Pedido #' + codigo(p.ref);
   body.innerHTML = `
     <div class="track-wrap">
-      <div class="ped-chips">${pedidos.map(x => `<button type="button" class="ped-chip${x.ref === trackSel ? ' on' : ''}" data-track-sel="${esc(x.ref)}">#${codigo(x.ref)}<small>${esc(rotulo(x))}</small></button>`).join('')}</div>
+      <div class="ped-chips">${pedidos.map(x => `<button type="button" class="ped-chip${x.ref === trackSel ? ' on' : ''}" data-track-sel="${esc(x.ref)}">${esc(x.nome || '#' + codigo(x.ref))}<small>${esc(rotulo(x))}</small></button>`).join('')}</div>
       <div class="ped-card ${cls}">
         <div class="ped-top">
           <div><small>Hoje · ${hora}</small><strong>${brl(p.total)}</strong></div>
-          <span class="track-note">${t.ent ? 'Entrega' : 'Retirada'}</span>
+          <span class="track-note">${t.ent ? 'Entrega' : (/\bMESA\b/.test(String(p.st && p.st.detalhes || p.det || '').toUpperCase()) ? 'Comer aqui' : 'Retirada')}</span>
         </div>
         <div class="ped-atual">
           <div class="ped-ico">${svI(TRK[t.step.ic], 'sv')}</div>
@@ -3638,14 +4770,103 @@ function renderTrack() {
         ${t.cancel ? '' : `<div><div class="ped-bar"><i style="width:${pct}%"></i></div>
           <div class="ped-bar-info"><span>Etapa ${t.idx + 1} de ${t.steps.length}</span><span>${esc(t.step.t)}</span></div></div>`}
       </div>
+      ${s.status === 'entregue' && !t.cancel ? avaliaHTML(p) : ''}
+      ${t.ent && !t.cancel && s.status === 'saiu' ? '<div class="track-map" id="trackMap"></div>' : ''}
       <details class="sanfona">
         <summary>Comprovante ${svI('<path d="M6 9l6 6 6-6"/>', 'ico chev')}</summary>
         <pre>${esc(s.detalhes || 'Aparece aqui assim que o pedido for confirmado.')}</pre>
       </details>
       <p class="track-note">${FINAIS.includes(s.status) ? 'Pedido finalizado.' : 'Atualiza sozinho a cada 15 segundos.'}</p>
     </div>`;
+  if (t.ent && !t.cancel && s.status === 'saiu') initTrackMap(s);
 }
 
+/* avaliação do pedido entregue: notas 4 e 5 vão direto ao Google; 1 a 3 pedem o motivo antes */
+const AVAL_URL = 'https://www.google.com/';   // trocar pelo link do Google Meu Negócio
+const AVAL_FACES = [
+  '<path d="M8.5 16.2c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/>',
+  '<path d="M8.6 15.6c1-.7 2.1-1 3.4-1s2.4.3 3.4 1"/>',
+  '<path d="M8.6 15.2h6.8"/>',
+  '<path d="M8.5 14.4c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/>',
+  '<path d="M8 13.4c1.2 2.2 2.6 3.2 4 3.2s2.8-1 4-3.2"/>'
+];
+const avalFace = i => `<svg class="ava-face" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/>${AVAL_FACES[i]}</svg>`;
+function avaliaHTML(p) {
+  if (p.avaliado) return '<div class="ava-card"><h3>Obrigado pela avaliação!</h3></div>';
+  const btns = [1, 2, 3, 4, 5].map(n => `<button type="button" class="ava-btn" data-nota="${n}" aria-label="Nota ${n}">${avalFace(n - 1)}</button>`).join('');
+  return `<div class="ava-card"><h3>Como foi seu pedido?</h3><div class="ava-row">${btns}</div>
+    <div class="ava-motivo" id="avaMotivo" hidden><p>O que aconteceu?</p>
+    <textarea id="avaTxt" maxlength="300" placeholder="Conte pra loja o motivo"></textarea>
+    <button type="button" class="ava-send" id="avaEnviar">Enviar</button></div></div>`;
+}
+function avaliaEnvia(p, nota, motivo) {
+  window.open(AVAL_URL, '_blank', 'noopener');   // abre antes de qualquer await, senão o navegador bloqueia
+  p.avaliado = true; gravaPedidos();
+  chatRpc('avaliar_pedido', { p_loja: LOJA.id, p_ref: p.ref, p_nota: nota, p_motivo: motivo }).catch(() => {});
+  renderTrack();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ava-btn');
+  const p = pedidos.find(x => x.ref === trackSel);
+  if (b && p) {
+    const n = +b.dataset.nota;
+    if (n >= 4) return avaliaEnvia(p, n, '');
+    const box = document.getElementById('avaMotivo');
+    if (box) { box.hidden = false; box.dataset.nota = n; }
+    return;
+  }
+  if (e.target.closest('#avaEnviar') && p) {
+    const box = document.getElementById('avaMotivo'), txt = document.getElementById('avaTxt').value.trim();
+    if (!txt) return toast('Conte o motivo para a loja');
+    avaliaEnvia(p, +box.dataset.nota, txt);
+  }
+});
+const geoCache = {}, rotaCache = {};
+async function geocodeEnd(q) {
+  if (geoCache[q] !== undefined) return geoCache[q];
+  // tenta com bairro e, se não achar, só com a rua (o " - bairro" confunde a busca)
+  const partes = String(q).split(/\s+-\s+/);
+  const tentativas = [[partes[0], partes[1], 'Juazeiro, BA, Brasil'].filter(Boolean).join(', '), partes[0] + ', Juazeiro, BA, Brasil'];
+  for (const t of tentativas) {
+    try {
+      const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=' + encodeURIComponent(t));
+      const j = await r.json();
+      if (j[0]) { geoCache[q] = { lat: +j[0].lat, lon: +j[0].lon }; return geoCache[q]; }
+    } catch (e) { return null; }
+  }
+  geoCache[q] = null;
+  return null;
+}
+async function initTrackMap(s) {
+  const el = document.getElementById('trackMap');
+  if (!el || typeof L === 'undefined') return;
+  const m = /ENDERE[ÇC]O:?\*?\s*([^\n*]+)/i.exec(s.detalhes || '');
+  const cliente = (s.end || (m ? m[1].trim() : '')).trim();
+  const loja = (CFG.site || {}).endereco || '';
+  if (!cliente || !loja) {
+    const falta = [!cliente ? 'endereço do cliente no pedido' : '', !loja ? 'endereço da loja no site (menu do site)' : ''].filter(Boolean).join(' e ');
+    el.innerHTML = `<p class="track-note" style="padding:16px">Mapa indisponível: falta ${falta}.</p>`; return;
+  }
+  const [pc, pl] = await Promise.all([geocodeEnd(cliente), geocodeEnd(loja)]);
+  if (document.getElementById('trackMap') !== el) return;   // a tela foi redesenhada enquanto buscava
+  if (!pc || !pl) { el.innerHTML = '<p class="track-note" style="padding:16px">Não encontrei o endereço no mapa.</p>'; return; }
+  const map = L.map(el, { zoomControl: false, attributionControl: false }).setView([pc.lat, pc.lon], 14);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd' }).addTo(map);
+  L.circleMarker([pl.lat, pl.lon], { radius: 7, color: '#000', weight: 2, fillColor: '#ffcc00', fillOpacity: 1 }).addTo(map);
+  L.circleMarker([pc.lat, pc.lon], { radius: 7, color: '#000', weight: 2, fillColor: '#000', fillOpacity: 1 }).addTo(map);
+  const key = pl.lat + ',' + pl.lon + ';' + pc.lat + ',' + pc.lon;
+  try {
+    if (rotaCache[key] === undefined) {
+      const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${pl.lon},${pl.lat};${pc.lon},${pc.lat}?overview=full&geometries=geojson`);
+      const j = await r.json();
+      rotaCache[key] = j.routes && j.routes[0] ? j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]) : null;
+    }
+    if (rotaCache[key] && document.getElementById('trackMap') === el) L.polyline(rotaCache[key], { color: '#111', weight: 5, opacity: .85 }).addTo(map);
+  } catch (e) {}
+  map.fitBounds([[pc.lat, pc.lon], [pl.lat, pl.lon]], { padding: [30, 30] });
+}
+/* o painel pode desligar o envio ao WhatsApp: aí o pedido só fica no site */
+function zapAtivo() { return !(CFG.site_visual && CFG.site_visual.whatsapp_ativo === false); }
 function openTrack(ref) {
   if (!pedidos.length) return;
   trkListMode = false;
@@ -3701,6 +4922,114 @@ function rtRecebe(topic, st) {
   if (isTrackOpen()) renderTrack();
 }
 
+/* ===== CHAT COM A LOJA (cliente): mensagens guardadas no Supabase por poucas horas ===== */
+const CHAT = { timer: null, ref: null };
+let CHAT_NOVO = false;
+const CHAT_AVISADO = {};
+const chatVisto = ref => { try { return +localStorage.getItem('chatv:' + ref) || 0; } catch (e) { return 0; } };
+const marcaVisto = (ref, t) => { try { localStorage.setItem('chatv:' + ref, String(t)); } catch (e) {} };
+function atualizaDotChat() {
+  const d = $('#chatDotCli');
+  if (d) d.hidden = !CHAT_NOVO;
+}
+async function chatRpc(fn, body) {
+  const r = await fetch(`${BACKEND.url}/rest/v1/rpc/${fn}`, { method: 'POST', body: JSON.stringify(body),
+    headers: { apikey: BACKEND.key, Authorization: 'Bearer ' + BACKEND.key, 'Content-Type': 'application/json' } });
+  if (!r.ok) throw new Error(String(r.status));
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+function chatFechadoCli(msgs) {
+  return msgs.some(m => m.de === 'sistema' && (m.texto.startsWith('Chat encerrado') || m.texto.startsWith('Obrigado pela preferência')))
+    || msgs.some(m => m.de === 'sistema' && m.texto.startsWith('O chat será encerrado') && Date.now() > new Date(m.criado).getTime() + 120000);
+}
+function renderChat(lista) {
+  const el = $('#chatList');
+  const perto = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
+  const topo = el.scrollTop;
+  const html = lista.length
+    ? lista.map(m => m.de === 'sistema'
+        ? (m.texto.startsWith('Obrigado pela preferência')
+            ? `<div class="chat-sys chat-sys--fim">${esc(m.texto)}</div>`
+            : `<div class="chat-sys">Aviso automático: ${esc(m.texto)}</div>`)
+        : `<div class="chat-msg chat-msg--${m.de === 'cliente' ? 'eu' : 'loja'}"><span>${esc(m.texto)}</span></div>`).join('')
+    : '<p class="chat-vazio">Tire sua dúvida sobre o pedido, o endereço ou a entrega.</p>';
+  if (el.dataset.html !== html) el.innerHTML = html;
+  el.dataset.html = html;
+  const fechado = chatFechadoCli(lista);
+  const inp = $('#chatIn');
+  if (inp) { inp.disabled = fechado; inp.placeholder = fechado ? 'Chat encerrado' : 'Digite sua mensagem'; }
+  el.scrollTop = perto ? el.scrollHeight : topo;
+}
+async function chatCarrega() {
+  if (!CHAT.ref || !LOJA.id) return;
+  try {
+    const msgs = (await chatRpc('chat_listar', { p_loja: LOJA.id, p_ref: CHAT.ref })) || [];
+    renderChat(msgs);
+    const lojaMsgs = msgs.filter(m => m.de !== 'cliente');
+    if (lojaMsgs.length) marcaVisto(CHAT.ref, new Date(lojaMsgs[lojaMsgs.length - 1].criado).getTime());
+  } catch (e) {}
+}
+function abreChat() {
+  const p = pedidos.find(x => x.ref === trackSel) || pedidos[0];
+  if (!p) return toast('Faça um pedido para usar o chat');
+  if (!LOJA.id) return toast('Chat indisponível agora');
+  if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+  CHAT.ref = p.ref;
+  $('#chatSub').textContent = (p.nome ? p.nome + ' · ' : '') + '#' + codigo(p.ref);
+  $('#chatSheet').classList.add('is-open');
+  document.body.classList.add('lock');
+  CHAT_NOVO = false; atualizaDotChat();
+  chatCarrega();
+  clearInterval(CHAT.timer);
+  CHAT.timer = setInterval(chatCarrega, 4000);
+}
+function fechaChat() {
+  $('#chatSheet').classList.remove('is-open');
+  clearInterval(CHAT.timer); CHAT.timer = null;
+}
+/* verifica, em segundo plano, se a loja respondeu algum pedido recente */
+async function chatVerNovas() {
+  if (!LOJA.id || !pedidos.length) return;
+  const chatAberto = $('#chatSheet').classList.contains('is-open');
+  for (const p of pedidos.slice(0, 5)) {
+    let msgs;
+    try { msgs = (await chatRpc('chat_listar', { p_loja: LOJA.id, p_ref: p.ref })) || []; } catch (e) { continue; }
+    const lojaMsgs = msgs.filter(m => m.de !== 'cliente' && m.de !== 'sistema');   // aviso automático de status não conta como mensagem da loja
+    if (!lojaMsgs.length) continue;
+    const ult = lojaMsgs[lojaMsgs.length - 1], t = new Date(ult.criado).getTime();
+    if (!chatVisto(p.ref)) { marcaVisto(p.ref, t); continue; }          // primeira vez: não avisa mensagens antigas
+    if (t <= chatVisto(p.ref)) continue;
+    if (chatAberto && CHAT.ref === p.ref) { marcaVisto(p.ref, t); continue; }
+    CHAT_NOVO = true; atualizaDotChat();
+    if (CHAT_AVISADO[p.ref] !== t) {
+      CHAT_AVISADO[p.ref] = t;
+      toast('Nova mensagem da loja no pedido #' + codigo(p.ref));
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('Pedido #' + codigo(p.ref), { body: ult.texto, tag: 'chat-' + p.ref });
+        }
+      } catch (e) {}
+    }
+  }
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-chat-open]')) abreChat(); });
+document.addEventListener('DOMContentLoaded', () => {
+  document.body.appendChild($('#chatSheet'));   // fica por cima do acompanhamento
+  $('#chatClose').addEventListener('click', fechaChat);
+  $('#chatForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const inp = $('#chatIn'), t = inp.value.trim();
+    if (!t || !CHAT.ref || inp.disabled) return;
+    inp.value = ''; inp.style.height = '';
+    try { await chatRpc('chat_enviar', { p_loja: LOJA.id, p_ref: CHAT.ref, p_de: 'cliente', p_texto: t }); chatCarrega(); }
+    catch (err) { toast('Não foi possível enviar. Seu texto continua aqui, toque em enviar de novo.'); inp.value = t; inp.style.height = ''; inp.style.height = Math.min(inp.scrollHeight, 120) + 'px'; }
+  });
+  $('#chatIn').addEventListener('input', e => { e.target.style.height = ''; e.target.style.height = Math.min(e.target.scrollHeight, 120) + 'px'; });
+  setTimeout(chatVerNovas, 3000);
+  setInterval(chatVerNovas, 15000);
+});
+
 async function sincronizaPedidos() {
   if (!REMOTO || trkBusy) return;
   const ativos = pedidos.filter(p => !FINAIS.includes((p.st || {}).status));
@@ -3712,7 +5041,7 @@ async function sincronizaPedidos() {
         const s = await rpc('status_pedido', { p_ref: p.ref });
         if (!s) return;
         const antes = (p.st || {}).status;
-        p.st = s;
+        p.st = { ...s, end: p.end || '', detalhes: s.detalhes || p.det || '' };
         if (antes && antes !== s.status) toast(`Pedido #${codigo(p.ref)}: ${rotulo(p)}`);
       } catch { /* sem conexão: tenta de novo no próximo ciclo */ }
     }));
@@ -3825,26 +5154,32 @@ const secSvg = s => {
   return i ? `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i.p}</svg>` : ico('plate');
 };
 /* página do prato: itens (cards) e subcategorias */
+function tamanhosHTML(c) {
+  return `<div class="chk-card"><h3 class="sub-h">Escolha uma opção</h3><div class="cat__list checklist-grid" data-max="${Number(c.cfg.max_escolha) || 1}">${c.itens.map(checkHTML).join('')}</div></div>`;
+}
 function openPrato(id, keep) {
   pratoSnapshot(keep);
   PRATO_ID = id; PR_MIN = false; PR_ABERTO = false;
+  if (!keep) PR_VOLTA_SHEET = false;
   const c = SECS.flatMap(s => s.itens).find(x => x.estilo === 'prato' && x.id === id);
   if (!c) return;
+  // Escolher começa zerado; só o Editar do checkout reabre as escolhas já feitas
+  if (!keep) PRODS.forEach(p => { if (cart[p.id] && pertencePrato(p, id)) delete cart[p.id]; });
   if ($('#drawer').classList.contains('is-open')) closeMenu();
   const n = c.itens.length + c.subs.reduce((a, b) => a + b.itens.length, 0);
   $('#gradeTitle').textContent = c.nome;
   $('#gradeSub').textContent = (c.desc ? c.desc + ' · ' : '') + n + (n === 1 ? ' item' : ' itens');
   // prato com um único item: já entra na sacola escolhido, sem card no topo
-  const auto = c.itens.length === 1 ? c.itens[0] : null;
-  if (auto && !cart[auto.id]) change(auto.id, 1);
-  let h = (auto || !c.itens.length) ? '' : `<div class="chk-card"><div class="cat__list checklist-grid prato-checks">${c.itens.map(p => checkHTML(p)).join('')}</div></div>`;
-  h += subBlocksHTML(c.subs);
+  pratoSync();
+  PR_BASE = prState();
+  // o item de preço do prato não aparece como card: entra sozinho quando o grupo principal fica cheio
+  let h = (c.itens.length > 1 ? tamanhosHTML(c) : '') + subBlocksHTML(c.subs);
   $('#gradeList').className = 'cat__list prato-page';   // lista de 1 coluna (não a grade de 4)
   $('#gradeList').innerHTML = h;
   syncControls();
   document.body.classList.add('lock');
   $('#gradePage').classList.add('is-open'); requestAnimationFrame(() => ajustaGnames($('#gradeList')));
-  renderPratoResumo();
+  renderPratoResumo(); renderCart();
 }
 function openGrade(catId) {
   const g = GRADES.find(x => x.id === catId);
