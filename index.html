@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>try{var __bgc=localStorage.getItem('bo_canvas');if(__bgc)document.documentElement.style.setProperty('--canvas',__bgc);}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cardápio</title>
@@ -50,6 +51,13 @@
   --topbar-h: 64px;
   --ctrl-h: 35px;      /* altura do botão "+" = altura do contador */
   --stick: 150px; /* atualizado pelo JS (altura topo + busca) */
+
+  /* motion: uma curva para entrar/sair, uma para mover, durações fixas */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 160ms;
+  --dur-ui: 240ms;
+  --dur-sheet: 420ms;
 }
 
 /* ---------- 2. RESET / BASE ---------- */
@@ -94,7 +102,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.05em; line-height: 1.1; }
 .lb {
   display: block; width: 100%; opacity: 0;
   transform: translateY(-46px) scale(.9);
-  animation: lbDrop .5s cubic-bezier(.3, 1.5, .5, 1) forwards;
+  animation: lbDrop .45s var(--ease-out) forwards;
 }
 /* a montagem acontece de baixo para cima */
 .lb--bottom  { height: 16px; border-radius: 6px 6px 22px 22px; background: #e2a955; animation-delay: .1s; order: 5; }
@@ -181,16 +189,16 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.05em; line-height: 1.1; }
 .hero h1 { max-width: 760px; margin: 0 auto; font-size: clamp(27px, 7.4vw, 54px); letter-spacing: -.05em; line-height: 1.04; text-wrap: balance; }
 .hero__sub { max-width: 520px; margin: 16px auto 0; font-size: 16px; color: var(--muted); }
 #heroTitle { display: block; }
-#heroTitle.swap { animation: swap .5s cubic-bezier(.3, 1.4, .5, 1); }
+#heroTitle.swap { animation: swap .42s var(--ease-out); }
 @keyframes swap { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
 .hero__sub strong { display: block; margin-bottom: 2px; font-weight: 600; color: var(--ink); }
 .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
 
 /* entrada do hero: uma única sequência ao abrir a página */
 .js .hero [data-in] { opacity: 0; transform: translateY(16px); }
-.is-ready .hero [data-in] { animation: rise .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0s) forwards; }
+.is-ready .hero [data-in] { animation: rise .6s var(--ease-out) var(--d, 0s) forwards; }
 .js .hero__cards { opacity: 0; transform: translateY(24px); }
-.is-ready .hero__cards { animation: rise .9s cubic-bezier(.2, .8, .2, 1) forwards; }
+.is-ready .hero__cards { animation: rise .7s var(--ease-out) forwards; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
 /* ---------- 7. TILE (imagem do produto) ---------- */
@@ -275,10 +283,10 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.05em; line-height: 1.1; }
 .pcard {
   display: flex; justify-content: space-between; gap: 12px;
   padding: 8px 8px 8px 20px; background: var(--white); border-radius: var(--r-card); box-shadow: var(--shadow-card);
-  transition: translate .25s ease, box-shadow .25s ease, scale .15s ease;
+  transition: translate var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out), scale var(--dur-press) var(--ease-out);
 }
-.pcard:hover { translate: 0 -2px; box-shadow: var(--shadow-lg); }
-.pcard:active { scale: .985; }
+@media (hover: hover) and (pointer: fine) { .pcard:hover { translate: 0 -2px; box-shadow: var(--shadow-lg); } }
+.pcard:active { scale: .97; }
 .pcard__info { flex: 1; min-width: 0; padding: 10px 0; display: flex; flex-direction: column; align-items: flex-start; }
 .pcard__info h3 { font-size: 16px; letter-spacing: -.04em; }
 .pcard__desc { margin: 4px 0 10px; font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -298,7 +306,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.05em; line-height: 1.1; }
 .stepper {
   display: inline-flex; align-items: center; background: var(--white); border-radius: var(--r-pill);
   box-shadow: var(--shadow-lg); padding: 3px; height: var(--ctrl-h);
-  animation: pop .25s cubic-bezier(.3, 1.6, .5, 1);
+  animation: pop .22s var(--ease-out);
 }
 .stepper button {
   width: 29px; height: 29px; border-radius: 50%; display: grid; place-items: center;
@@ -330,7 +338,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.05em; line-height: 1.1; }
   background: var(--accent); color: var(--accent-ink); border-radius: var(--r-pill); text-align: left;
   box-shadow: var(--shadow-accent);
   transform: translate(-50%, 160%);
-  transition: transform .5s cubic-bezier(.2, .9, .3, 1.15);
+  transition: transform .42s var(--ease-out);
 }
 .cartbar.is-visible { transform: translate(-50%, 0); }
 .cartbar.bump { animation: bump .45s ease; }
@@ -358,7 +366,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.05em; line-height: 1.1; }
   display: flex; flex-direction: column;
   background: var(--canvas); border-radius: var(--r-card) var(--r-card) 0 0;
   transform: translate(-50%, 105%);
-  transition: transform .45s cubic-bezier(.2, .9, .25, 1);
+  transition: transform .42s var(--ease-out);
 }
 .sheet.is-open { transform: translate(-50%, 0); }
 .sheet__head { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px; }
@@ -368,12 +376,16 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.05em; line-height: 1.1; }
 
 .clist { display: grid; gap: 7.5px; }
 .citem { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; background: var(--white); border-radius: 24px; box-shadow: var(--shadow-sm); }
-.citem--new { animation: itemIn .4s cubic-bezier(.2, .9, .3, 1.2); }
+.citem--new { animation: itemIn .36s var(--ease-out); }
 @keyframes itemIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 .citem .tile { width: 56px; height: 56px; font-size: 28px; border-radius: 16px; flex: none; }
 .citem__info { flex: 1; min-width: 0; }
 .citem__info h4 { font-size: 14px; font-weight: 600; letter-spacing: -.03em; }
 .citem__info small { display: block; font-size: 12px; color: var(--muted); }
+.citem__info .citem__pr { font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.citem__info .citem__pr small { display: inline; font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.citem__info .citem__pr s { font-weight: 400; color: var(--muted); margin-right: 6px; }
+.citem__info .citem__pr .free-tag { display: inline-block; padding: 1px 8px; border-radius: var(--r-pill); background: var(--accent); }
 .citem__bonus { color: var(--ink) !important; font-weight: 500; }
 .citem .stepper { box-shadow: none; background: var(--canvas); animation: none; }
 .citem .stepper button { width: 25px; height: 25px; }
@@ -388,7 +400,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.05em; line-height: 1.1; }
 
 .freebar { margin: 16px 0; padding: 14px 16px; background: var(--white); border-radius: 20px; box-shadow: var(--shadow-sm); font-size: 14px; }
 .freebar__track { height: 8px; margin-top: 10px; border-radius: var(--r-pill); background: var(--canvas); overflow: hidden; }
-.freebar__track i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .6s cubic-bezier(.2, .9, .3, 1); }
+.freebar__track i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .5s var(--ease-out); }
 
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 16px; padding: 4px; background: var(--white); border-radius: var(--r-pill); box-shadow: var(--shadow-sm); }
 .seg__btn { height: 44px; border-radius: var(--r-pill); font-weight: 500; transition: background-color .25s ease, color .25s ease; }
@@ -422,7 +434,7 @@ textarea.input { height: auto; min-height: 72px; padding: 14px 20px; border-radi
   width: min(100% - 32px, 400px); padding: 32px 24px 24px; text-align: center;
   background: var(--white); border-radius: var(--r-card); box-shadow: var(--shadow-lg);
   opacity: 0; visibility: hidden; transform: translate(-50%, -46%) scale(.94);
-  transition: opacity .3s ease, transform .35s cubic-bezier(.2, .9, .3, 1.2), visibility .3s ease;
+  transition: opacity var(--dur-ui) ease, transform var(--dur-sheet) var(--ease-out), visibility var(--dur-ui) ease;
 }
 .modal.is-open { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
 .modal__emoji { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; background: var(--canvas); font-size: 36px; }
@@ -447,10 +459,10 @@ textarea.input { height: auto; min-height: 72px; padding: 14px 20px; border-radi
 }
 
 /* ---------- 18. ANIMAÇÃO AO SCROLL ---------- */
-.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease var(--d, 0ms), transform .6s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms); }
-.js .reveal.is-in { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(28px); filter: blur(4px); transition: opacity .55s var(--ease-out) var(--d, 0ms), transform .65s var(--ease-out) var(--d, 0ms), filter .55s var(--ease-out) var(--d, 0ms); }
+.js .reveal.is-in { opacity: 1; transform: none; filter: none; }
 .js .pcard.reveal {
-  transition: opacity .6s ease var(--d, 0ms), transform .6s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms),
+  transition: opacity .5s ease var(--d, 0ms), transform .5s var(--ease-out) var(--d, 0ms),
               translate .25s ease, box-shadow .25s ease, scale .15s ease;
 }
 
@@ -478,7 +490,7 @@ textarea.input { height: auto; min-height: 72px; padding: 14px 20px; border-radi
   display: flex; flex-direction: column; gap: 16px; padding: 20px;
   background: var(--white); border-radius: var(--r-card) 0 0 var(--r-card); box-shadow: var(--shadow-lg);
   transform: translateX(105%); visibility: hidden;
-  transition: transform .45s cubic-bezier(.2, .9, .25, 1), visibility 0s linear .45s;
+  transition: transform var(--dur-sheet) var(--ease-out), visibility 0s linear var(--dur-sheet);
 }
 .drawer.is-open { transform: none; visibility: visible; transition-delay: 0s; }
 .drawer__head { display: flex; align-items: center; justify-content: space-between; }
@@ -497,7 +509,7 @@ textarea.input { height: auto; min-height: 72px; padding: 14px 20px; border-radi
 .page {
   position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column;
   background: var(--canvas); transform: translateX(100%); visibility: hidden;
-  transition: transform .45s cubic-bezier(.2, .9, .25, 1), visibility 0s linear .45s;
+  transition: transform var(--dur-sheet) var(--ease-out), visibility 0s linear var(--dur-sheet);
 }
 .page.is-open { transform: none; visibility: visible; transition-delay: 0s; }
 .page__head, .page__body, .page__foot { width: min(100% - 32px, 560px); margin-inline: auto; }
@@ -643,7 +655,7 @@ textarea.input { height: auto; min-height: 72px; padding: 14px 20px; border-radi
 .ped-atual h3 { font-size: 22px; letter-spacing: -.04em; }
 .ped-atual p { margin-top: 4px; font-size: 14px; color: var(--muted); }
 .ped-bar { height: 8px; border-radius: var(--r-pill); background: var(--canvas); overflow: hidden; }
-.ped-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .6s cubic-bezier(.2, .9, .3, 1); }
+.ped-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .5s var(--ease-out); }
 .ped-bar-info { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
 .ped-final .ped-bar i { background: var(--ink); }
 .ped-cancel .ped-ico { background: #fbe3e3; }
@@ -915,7 +927,7 @@ a.track-sc { text-decoration: none; color: inherit; }
 .d-row .d-nome i { font-style: normal; font-weight: 600; font-size: 14px; }
 .d-row .gctl { flex: none; width: 112px; }
 .d-row .gctl .add { width: 100%; height: 36px; }
-@media (prefers-reduced-motion: no-preference) { .drink-opts.fx-anim > * { animation: fxIn .4s cubic-bezier(.22,.8,.24,1) both; } }
+@media (prefers-reduced-motion: no-preference) { .drink-opts.fx-anim > * { animation: fxIn .36s var(--ease-out) both; } }
 @keyframes fxIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* ícone da seção: círculo preto, ícone branco (visível) */
@@ -1262,7 +1274,7 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
 /* títulos da hero dentro de um card com foto; fonte mais grossa; 3px menor */
 .hero h1 { font-size: calc(clamp(27px, 7.4vw, 54px) - 3px) !important; font-weight: 900 !important; }
 .hcard { position: relative; overflow: hidden; border-radius: 24px; background: #1b1b1b; margin: 0 auto; max-width: 760px; }
-.htrack { display: flex; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.htrack { display: flex; transition: transform .5s var(--ease-out); }
 .hslide { flex: 0 0 100%; min-height: 150px; display: grid; place-items: center; padding: 30px 22px 34px; background: #1b1b1b center / cover no-repeat; position: relative; }
 .hslide::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .6)); }
 .hslide span { position: relative; display: block; color: #fff; }
@@ -1683,11 +1695,11 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
 @keyframes olFlame { from { transform: scaleY(.6); opacity: .55; } to { transform: scaleY(1.3); opacity: 1; } }
 @keyframes olTrail { to { stroke-dashoffset: -10; } }
 .ava-card { margin-top: 12px; padding: 16px; border-radius: 20px; background: var(--white); box-shadow: var(--shadow-sm); }
-.ava-card h3 { margin: 0 0 12px; font-size: 16px; text-align: center; color: #000; }
+.ava-card h3 { margin: 0 0 12px; font-size: 16px; text-align: center; color: #fff; }
 .ava-row { display: flex; justify-content: space-between; gap: 6px; }
 .ava-btn { flex: 1; max-width: 56px; aspect-ratio: 1; padding: 6px; border: 0; border-radius: 50%; background: #f1f1f2; color: #000; display: grid; place-items: center; transition: transform .15s; }
 .ava-btn:active { transform: scale(.9); }
-.ava-btn .ava-face { width: 100%; height: 100%; }
+.ava-btn .ava-face { width: 118%; height: 118%; margin: -9%; }
 .ava-motivo { margin-top: 12px; }
 .ava-motivo[hidden] { display: none !important; }
 .ava-motivo p { margin: 0 0 6px; font-size: 14px; color: #000; }
@@ -1714,6 +1726,65 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
 .rep-total { display: flex; justify-content: space-between; font-weight: 700; margin: 12px 0 4px; }
 .track-shortcuts > .track-sc { flex: 1 1 0 !important; width: auto !important; max-width: none !important; min-width: 0; aspect-ratio: 1 / 1; align-content: center; padding: 6px 2px !important; font-size: 10px !important; gap: 4px !important; border-radius: 16px !important; }
 .track-shortcuts > .track-sc svg.ico { width: 20px !important; height: 20px !important; }
+/* acessibilidade: movimento reduzido = menos animação, sem deslocamento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .fcard { animation: none !important; }
+}
+/* ===== HERO E CARDS (camada nova: para reverter, apague este bloco) ===== */
+.hero__cards { overflow: visible; }
+.hero h1 { font-size: clamp(30px, 8.4vw, 58px); font-weight: 800; letter-spacing: -.055em; line-height: 1.02; }
+.hero__sub { font-size: 16px; line-height: 1.45; }
+.fcard { border-radius: 22px; padding: 8px 8px 12px; }
+.fcard .tile { border-radius: 16px; }
+.pcard { border-radius: 22px; padding: 10px 10px 10px 18px; gap: 14px; }
+.pcard__info h3 { font-size: 17px; font-weight: 650; letter-spacing: -.035em; }
+.pcard__desc { font-size: 14px; line-height: 1.4; }
+.pcard .tile { border-radius: 16px; }
+/* ===== FIM HERO E CARDS ===== */
+/* palco dos 3 cards: mais altura e abas mais abaixo, para os 3 cards aparecerem inteiros */
+.hero .hero__cards { height: 240px !important; margin-bottom: 0 !important; }
+.hero .hero__cta { margin-top: 4px !important; }
+/* ===== BOTÕES DO HERO E BORDA DOS CARDS (camada nova) ===== */
+/* cards flutuantes: borda da cor do fundo do tema, para recortar um card sobre o outro */
+.fcard { border: 4.2px solid var(--canvas); }
+/* nome com no máximo 2 linhas e altura fixa: os 3 cards ficam do mesmo tamanho */
+.fcard b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.4em; line-height: 1.2; }
+.fcard small { min-height: 1.3em; }
+/* botões do hero: dois botões iguais lado a lado, centralizados */
+.hero .hero__cta {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  width: 100%; max-width: 360px; margin: 14px auto 0 !important;
+}
+.hero .hero__cta .btn {
+  width: 100%; height: 52px; padding: 0 12px; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-pill); font-size: 16px; font-weight: 700; letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.hero .hero__cta .btn--light { background: transparent; border: 2px solid currentColor; box-shadow: none; }
+.hero .hero__cta .btn--primary { box-shadow: none; }
+/* ===== FIM BOTÕES DO HERO E BORDA DOS CARDS ===== */
+/* seção de 1 coluna: sem o card de fundo por fora (os produtos já são cards) */
+.sec-card:has(.fotos-list--1) { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+/* sem texto no painel, não aparece texto no carrossel */
+/* fotos da aba Ads: sem o véu escuro e com 15% menos exposição */
+.hslide--ads::before { display: none; }
+.hslide--ads { filter: brightness(.85); }
+/* carrossel em 16:9: o card pai tem a altura da foto, sem faixa embaixo */
+.hcard { height: auto !important; min-height: 0 !important; background: none !important; }
+/* carrossel inteiro em 16:9: o card tem a proporção e os slides e o trilho ocupam tudo, com as bolinhas por dentro */
+.hcard { height: auto !important; min-height: 0 !important; padding: 0 !important; }
+.hcard .htrack { height: auto !important; align-items: flex-start !important; aspect-ratio: auto !important; }
+.hcard .hslide { width: 100%; height: auto !important; aspect-ratio: 16 / 9 !important; min-height: 0 !important; }
+/* bolinhas dentro da foto, embaixo; cantos de baixo arredondados como os de cima */
+.hcard { border-radius: 24px !important; overflow: hidden !important; }
+.hcard .htrack { border-radius: inherit; overflow: visible; }
+.hcard .hslide { border-radius: inherit; }
+.hcard .hdots { position: absolute !important; top: auto !important; left: 0 !important; right: 0 !important; bottom: 12px !important; margin: 0 !important; z-index: 4; }
+/* carrossel em 16:9 */
+.hcard .htrack { height: auto !important; align-items: flex-start; }
+.hcard .hslide { width: 100%; aspect-ratio: 16 / 9 !important; height: auto !important; min-height: 0 !important; overflow: hidden; }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -2124,7 +2195,7 @@ const ICON = {
 const ico = (name, cls = 'ico') =>
   `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name] || ((ICONES.find(x => x.id === name) || {}).p) || ''}</svg>`;
 /* Criar site (botão pequeno do rodapé). Deixe url vazia para esconder o botão. */
-const ICONES = [{"id": "hamburguer", "nome": "Hambúrguer", "aba": "Lanches", "p": "<path d=\"M3 11c0-4 4-7 9-7s9 3 9 7z\"/><path d=\"M8 7.6h.01M12 6.6h.01M16 7.6h.01\"/><path d=\"M3 13.5q2.25-1.5 4.5 0t4.5 0 4.5 0 4.5 0\"/><path d=\"M3 15.5h18v2.5H3z\"/><path d=\"M3 18.5h18v1.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>"}, {"id": "hotdog", "nome": "Hot-dog", "aba": "Lanches", "p": "<rect x=\"2\" y=\"8.5\" width=\"20\" height=\"5\" rx=\"2.5\"/><path d=\"M2.5 13.5h19v.5a3.5 3.5 0 0 1-3.5 3.5H6a3.5 3.5 0 0 1-3.5-3.5z\"/><path d=\"M2.5 11.5v-1a2 2 0 0 1 2-2\"/>"}, {"id": "pizza", "nome": "Pizza", "aba": "Lanches", "p": "<path d=\"M3 5.5h18L12 21z\"/><path d=\"M3 5.5q9-3 18 0\"/><circle cx=\"9.5\" cy=\"9.5\" r=\"1\"/><circle cx=\"14\" cy=\"11\" r=\"1\"/><circle cx=\"11.5\" cy=\"15\" r=\"1\"/>"}, {"id": "sanduiche", "nome": "Sanduíche", "aba": "Lanches", "p": "<path d=\"M3.5 18.5h17L12 5.5z\"/><path d=\"M7 14.5q2.5-1.5 5 0t5 0\"/>"}, {"id": "taco", "nome": "Taco", "aba": "Lanches", "p": "<path d=\"M2.5 17a9.5 9.5 0 0 1 19 0z\"/><path d=\"M5.5 14.5q1.5-1.8 3 0t3 0 3 0 3 0\"/>"}, {"id": "wrap", "nome": "Wrap", "aba": "Lanches", "p": "<ellipse cx=\"7\" cy=\"12\" rx=\"2.5\" ry=\"6\"/><path d=\"M7 6h10a2.5 6 0 0 1 0 12H7\"/><path d=\"M12 9.5h4M12 14.5h4\"/>"}, {"id": "batata", "nome": "Batata frita", "aba": "Lanches", "p": "<path d=\"M5 10h14l-1.5 11h-11z\"/><path d=\"M8 10V4.5M12 10V2.5M16 10V4.5\"/>"}, {"id": "frango", "nome": "Frango", "aba": "Lanches", "p": "<ellipse cx=\"8.5\" cy=\"8.5\" rx=\"6\" ry=\"4.6\" transform=\"rotate(-45 8.5 8.5)\"/><path d=\"M12 12l6.5 6.5\"/><circle cx=\"19.5\" cy=\"18.5\" r=\"1.9\"/><circle cx=\"17.6\" cy=\"20.7\" r=\"1.9\"/>"}, {"id": "churrasco", "nome": "Churrasco", "aba": "Lanches", "p": "<path d=\"M2.5 12h19\"/><rect x=\"4.5\" y=\"8\" width=\"4\" height=\"8\" rx=\"1.5\"/><rect x=\"10\" y=\"8\" width=\"4\" height=\"8\" rx=\"1.5\"/><rect x=\"15.5\" y=\"8\" width=\"4\" height=\"8\" rx=\"1.5\"/>"}, {"id": "combo", "nome": "Combo", "aba": "Lanches", "p": "<path d=\"M6 13a6 6 0 0 1 12 0\"/><path d=\"M3 13h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z\"/><path d=\"M9 4.5l.5 2.5M15 4.5l-.5 2.5\"/>"}, {"id": "prato", "nome": "Prato", "aba": "Pratos", "p": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/>"}, {"id": "talher", "nome": "Talheres", "aba": "Pratos", "p": "<path d=\"M7 3v6a2 2 0 0 0 2 2v10M5 3v4M9 3v4\"/><path d=\"M17 21V3c-2 1-3 3-3 6s1 4 3 4\"/>"}, {"id": "sopa", "nome": "Sopa", "aba": "Pratos", "p": "<path d=\"M3 11h18a9 7 0 0 1-18 0z\"/><path d=\"M8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2\"/>"}, {"id": "panela", "nome": "Panela", "aba": "Pratos", "p": "<circle cx=\"10\" cy=\"13\" r=\"6\"/><path d=\"M16 13h5\"/>"}, {"id": "peixe", "nome": "Peixe", "aba": "Pratos", "p": "<path d=\"M3 12c3-5 9-6 13-2l4-3v10l-4-3c-4 4-10 3-13-2z\"/><path d=\"M8 11h.01\"/>"}, {"id": "massa", "nome": "Massa", "aba": "Pratos", "p": "<path d=\"M4 10c4 4 12 4 16 0\"/><path d=\"M5 14c4 4 10 4 14 0\"/><path d=\"M8 18c2 1 6 1 8 0\"/>"}, {"id": "salada", "nome": "Salada", "aba": "Pratos", "p": "<path d=\"M5 19C5 10 10 5 19 5c0 9-5 14-14 14z\"/><path d=\"M5 19l8-8\"/>"}, {"id": "arroz", "nome": "Arroz", "aba": "Pratos", "p": "<path d=\"M4 12h16a8 7 0 0 1-16 0z\"/><path d=\"M9 9c0-1 1-2 1-3M14 9c0-1 1-2 1-3\"/>"}, {"id": "vegetariano", "nome": "Vegetariano", "aba": "Pratos", "p": "<path d=\"M12 21V11\"/><path d=\"M12 11C12 6 9 4 5 4c0 5 3 7 7 7zM12 13c0-4 3-6 7-6 0 4-3 6-7 6z\"/>"}, {"id": "bowl", "nome": "Bowl", "aba": "Pratos", "p": "<path d=\"M3 11h18a9 8 0 0 1-18 0z\"/><path d=\"M8 11l2-5M16 11l-2-5\"/>"}, {"id": "refri", "nome": "Refrigerante", "aba": "Bebidas", "p": "<path d=\"M6 7h12l-1.5 13h-9z\"/><path d=\"M6 7l1-3h10l1 3\"/><path d=\"M12 7V3\"/>"}, {"id": "chopp", "nome": "Chopp", "aba": "Bebidas", "p": "<path d=\"M5 4h11v16H5z\"/><path d=\"M16 8h2a2 2 0 0 1 0 4h-2\"/><path d=\"M5 9h11\"/>"}, {"id": "cafe", "nome": "Café", "aba": "Bebidas", "p": "<path d=\"M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M17 11h1.5a2.5 2.5 0 0 1 0 5H17\"/><path d=\"M8 3c0 1 1 1 1 2M12 3c0 1 1 1 1 2\"/>"}, {"id": "suco", "nome": "Suco", "aba": "Bebidas", "p": "<path d=\"M6 8h12l-2 13H8z\"/><path d=\"M12 8l3-5h3\"/>"}, {"id": "garrafa", "nome": "Garrafa", "aba": "Bebidas", "p": "<path d=\"M9 3h6v3l2 3v12H7V9l2-3z\"/><path d=\"M9 11h6\"/>"}, {"id": "cerveja", "nome": "Cerveja", "aba": "Bebidas", "p": "<path d=\"M4 8h12v12H4z\"/><path d=\"M16 11h2a2 2 0 0 1 0 4h-2\"/><path d=\"M7 4v4M11 4v4\"/>"}, {"id": "drink", "nome": "Drinks", "aba": "Bebidas", "p": "<path d=\"M4 4h16l-8 9z\"/><path d=\"M12 13v7M8 20h8\"/><path d=\"M15 4l3-2\"/>"}, {"id": "agua", "nome": "Água", "aba": "Bebidas", "p": "<path d=\"M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z\"/>"}, {"id": "milkshake", "nome": "Milk-shake", "aba": "Bebidas", "p": "<path d=\"M7 9h10l-1.5 12h-7z\"/><path d=\"M7 9l1-5h8l1 5\"/>"}, {"id": "cha", "nome": "Chá", "aba": "Bebidas", "p": "<path d=\"M4 10h14v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M18 12h1a2 2 0 0 1 0 4h-1\"/>"}, {"id": "bolo", "nome": "Bolo", "aba": "Sobremesas", "p": "<rect x=\"4\" y=\"13\" width=\"16\" height=\"6\" rx=\"1\"/><path d=\"M4 13a8 3 0 0 1 16 0\"/><path d=\"M12 10V7\"/>"}, {"id": "sorvete", "nome": "Sorvete", "aba": "Sobremesas", "p": "<path d=\"M7 11a5 5 0 0 1 10 0z\"/><path d=\"M8 11l4 10 4-10\"/>"}, {"id": "cupcake", "nome": "Cupcake", "aba": "Sobremesas", "p": "<path d=\"M5 12h14l-2 8H7z\"/><path d=\"M5 12a7 5 0 0 1 14 0\"/>"}, {"id": "donut", "nome": "Donut", "aba": "Sobremesas", "p": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M9 7h.01M15 9h.01M14 16h.01M9 15h.01\"/>"}, {"id": "pudim", "nome": "Pudim", "aba": "Sobremesas", "p": "<path d=\"M5 11h14l-2 9H7z\"/><path d=\"M8 11c0-3 2-5 4-5s4 2 4 5\"/>"}, {"id": "torta", "nome": "Torta", "aba": "Sobremesas", "p": "<path d=\"M4 16L14 6l6 2-2 8z\"/>"}, {"id": "picole", "nome": "Picolé", "aba": "Sobremesas", "p": "<rect x=\"8\" y=\"3\" width=\"8\" height=\"10\" rx=\"4\"/><path d=\"M10 13v8l2-1 2 1v-8\"/>"}, {"id": "chocolate", "nome": "Chocolate", "aba": "Sobremesas", "p": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M4 9.5h16M4 14.5h16M9.5 4v16\"/>"}, {"id": "cookie", "nome": "Biscoito", "aba": "Sobremesas", "p": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M9 10h.01M14 9h.01M13 14.5h.01\"/>"}, {"id": "brigadeiro", "nome": "Brigadeiro", "aba": "Sobremesas", "p": "<circle cx=\"12\" cy=\"12\" r=\"7\"/><path d=\"M9 9h.01M14 11h.01M11 15h.01\"/>"}];
+const ICONES = [{"id": "hamburguer", "nome": "Hambúrguer", "aba": "Lanches", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M37 8l2.5-3M39.5 11.5l3.5-1.5\" /> <path d=\"M11 21c-.5-7 5.5-11.5 13-12 7.5-.5 13 3.5 13 10.5-8 1-17 1.5-26 1.5Z\" /> <circle cx=\"19\" cy=\"14\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"24\" cy=\"12.5\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"29\" cy=\"14.5\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\" /> <path d=\"M8.5 24c2.5-2 4.5 1.5 7 0s4.5-1.8 7 0 4.5 1.5 7 0 4.5-1.5 7 0c1.8 1 2.8 2.2 1 3.5-2 1.2-26 2-29 0-1.8-1.2-1.2-2.5 0-3.5Z\" /> <path d=\"M11 29.5c6 1.5 19 1 26-1\" /> <path d=\"M11 33c1 4 5.5 6 13 5.5s12-2.5 12.5-6.5c-8 1.5-17.5 2-25.5 1Z\" /></g>"}, {"id": "hotdog", "nome": "Hot-dog", "aba": "Lanches", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 14l-3-3M7 19l-3.5-1\" /> <g transform=\"rotate(-18 24 24)\"> <path d=\"M10 19.5c0-3.5 6-5.5 14-5.5s14 2 14 5.5\" /> <rect x=\"6\" y=\"19.5\" width=\"36\" height=\"8\" rx=\"4\" /> <path d=\"M10.5 23.5c2-1.8 4 1.8 6 0s4-1.8 6 0 4 1.8 6 0 4-1.8 6 0\" /> <path d=\"M10 27.5c0 4 6 6 14 6s14-2 14-6\" /> </g></g>"}, {"id": "pizza", "nome": "Pizza", "aba": "Lanches", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M13 18l-4-3M10 23l-4.5-1\" /> <path d=\"M29 10c4.5 2.5 8 7 9.5 12\" /> <path d=\"M26 12.5c4.5 2.5 7.5 6.5 9 11.5\" /> <path d=\"M26 12.5L9.5 32.5c2.5 1 4 3 4.5 5 1-3 3-3.5 4.5-1.5s3.5 2 4.5-.5 2.5-3.5 4.5-2 3-1 3.5-3c1-2 2.5-3 4-3.5\" /> <circle cx=\"20\" cy=\"24\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"28\" cy=\"24.5\" r=\"2.5\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"22.5\" cy=\"30.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\" /></g>"}, {"id": "sanduiche", "nome": "Sanduíche", "aba": "Lanches", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M36 12l3-2.5M38 16.5l3.5-.5\" /> <path d=\"M22 13V8.5\" /> <circle cx=\"22\" cy=\"7.5\" r=\"2\" fill=\"currentColor\" stroke=\"none\" /> <path d=\"M7 24.5L22 13l18 9-33 2.5Z\" /> <path d=\"M8 28.5c2.5-1.8 4.5 1.2 7-.4s4.5-1.5 7 .2 4.5 1.2 7-.4 4.5-1.2 7 .4\" /> <path d=\"M14 29.5l4.5 4 4.5-4\" /> <path d=\"M8 24.5v13l31-2.5v-13\" /> <path d=\"M8 33.5l31-2.5\" /></g>"}, {"id": "taco", "nome": "Taco", "aba": "Lanches", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 13l-2.5-3M38 13l2.5-3\" /> <path d=\"M8 34c0-9.5 7.2-16 16-16s16 6.5 16 16c-10.5 2-21.5 2-32 0Z\" /> <path d=\"M11 23.5c1.8-3.5 4.5-4.5 7-2.5 2-3 5.5-3 7.5 0 2.2-2.5 5.5-2 7.5 1 2-1 4 0 5 2\" /> <path d=\"M14.5 19.5c2-2.5 5.5-3.5 9.5-3.5s7.5 1 9.5 3.5\" /> <circle cx=\"17.5\" cy=\"27.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"24.5\" cy=\"25.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"31\" cy=\"28.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\" /></g>"}, {"id": "wrap", "nome": "Wrap", "aba": "Lanches", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M12 13l-3-2.5M38 14l3-1.5\" /> <g transform=\"rotate(26 24 24)\"> <path d=\"M17.5 14c1.5-2.8 4-3.2 6-1.5 1.8-2.2 4.8-2.2 6.5.2 1.8-.5 3.2 1 2.5 3\" /> <ellipse cx=\"24\" cy=\"16\" rx=\"8.5\" ry=\"3.2\" /> <path d=\"M15.5 16l1.5 20.5c0 2.5 3.2 4 7 4s7-1.5 7-4L32.5 16\" /> <path d=\"M16.5 22l14.5 5.5\" /> <path d=\"M31.5 21.5l-14 5\" /> </g></g>"}, {"id": "batata", "nome": "Batata frita", "aba": "Lanches", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M11 12l-3-2.5M38 11l3-2\" /> <path d=\"M13.5 20l-1-9.5 3.5-.5 1 10\" /> <path d=\"M18.5 19.5l.5-12.5 4 .2-.5 12.8\" /> <path d=\"M24.5 20l2-11.5 3.8.8-2 11.2\" /> <path d=\"M30 21l3.5-8 3.2 1.5-3.5 7.5\" /> <path d=\"M11.5 20l2 18.5 16.5 3.5 6-17.5c-8.5 1.5-17.5.5-24.5-4.5Z\" /> <circle cx=\"22.5\" cy=\"30.5\" r=\"4\" /></g>"}, {"id": "frango", "nome": "Frango", "aba": "Lanches", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M36 27l3.5 1M34 32l3 2\" /> <path d=\"M13 11c5-3 11.5-1 15 4.5 2.5 4 3 8.5 5 11.5l3.5 2a2.8 2.8 0 1 1-2.2 5l-.3.3a2.8 2.8 0 1 1-4.8-2.8l-1-4C25 25 20 26.5 15 24c-6-3-7.5-9.5-2-13Z\" /> <path d=\"M14.5 15.5c2-1.5 5-.8 6.8 1.2\" /></g>"}, {"id": "churrasco", "nome": "Churrasco", "aba": "Lanches", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M17 11c-1-1.6 1-3 0-4.5M24 10c-1-1.6 1-3 0-4.5M31 11c-1-1.6 1-3 0-4.5\" /> <path d=\"M12 19c3.5-4.5 10.5-6 18-4 6.5 1.8 10 5.5 9.5 10.5-.5 4.5-4.5 7-11 7-6 0-11 2-15.5 0-5.5-2.5-5-9-1-13.5Z\" /> <path d=\"M8.5 27.5c0 4.5 3.5 7.5 8 8.5 4.5 1 8.5-1 13.5-1 6 0 9.5-2.5 9.5-6.5\" /> <path d=\"M17 20l5 5M24 19l5 5M30.5 20l3.5 3.5\" /> <circle cx=\"14.5\" cy=\"25.5\" r=\"2.2\" /></g>"}, {"id": "combo", "nome": "Combo", "aba": "Lanches", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M36 12l3-2.5M38.5 16l3.5-.5\" /> <path d=\"M13.5 16.5l2.5-8 4.5-1\" /> <path d=\"M7.5 16.5h12l-2 21.5h-8l-2-21.5Z\" /> <path d=\"M6.5 16.5h14\" /> <path d=\"M11 24l4.5-2-3.5 4.5 4-1\" /> <path d=\"M21 27c0-4.2 4.2-7 9.5-7s9.5 2.8 9.5 7H21Z\" /> <circle cx=\"27\" cy=\"23\" r=\"1\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"33\" cy=\"23\" r=\"1\" fill=\"currentColor\" stroke=\"none\" /> <path d=\"M20 30.5c2-1.5 4 1 6 0s4-1 6 0 4 1 6 0\" /> <path d=\"M21.5 34h18v1.5c0 1.8-1.8 3-4 3h-10c-2.2 0-4-1.2-4-3V34Z\" /></g>"}, {"id": "prato", "nome": "Prato", "aba": "Pratos", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M36 11l3-2.5M38.5 15.5l3.5-.5\" /> <ellipse cx=\"24\" cy=\"25\" rx=\"16.5\" ry=\"12.5\" transform=\"rotate(-8 24 25)\" /> <ellipse cx=\"24\" cy=\"25\" rx=\"10\" ry=\"7.2\" transform=\"rotate(-8 24 25)\" /> <path d=\"M18.5 21c2.5-1.5 6.5-1.8 9.5-.5\" /></g>"}, {"id": "talher", "nome": "Talheres", "aba": "Pratos", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 12l-2.5-3M38 12l2.5-3\" /> <path d=\"M14 9v9.5a4.5 4.5 0 0 0 9 0V9\" /> <path d=\"M18.5 9v29\" /> <path d=\"M31.5 38V9c3.5 2 5 6.5 5 11.5 0 4-1.5 7-5 8.5\" /></g>"}, {"id": "sopa", "nome": "Sopa", "aba": "Pratos", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M17 13c-1-1.8 1-3.2 0-5M24 12c-1-1.8 1-3.2 0-5M31 13c-1-1.8 1-3.2 0-5\" /> <path d=\"M28 21.5l8.5-7\" /> <path d=\"M7.5 21.5h33c0 9-7.4 15.5-16.5 15.5S7.5 30.5 7.5 21.5Z\" /> <path d=\"M14 26c3 1.5 7 1.5 10 0\" /> <path d=\"M16 37.5h16\" /></g>"}, {"id": "panela", "nome": "Panela", "aba": "Pratos", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M19 11c-.8-1.5.8-2.8 0-4.2M28 11c-.8-1.5.8-2.8 0-4.2\" /> <path d=\"M21.5 15.5V13h5v2.5\" /> <path d=\"M10 19c0-2.2 6.3-3.8 14-3.8s14 1.6 14 3.8H10Z\" /> <path d=\"M6 23h4M38 23h4\" /> <path d=\"M11 19v16.5a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3V19\" /></g>"}, {"id": "peixe", "nome": "Peixe", "aba": "Pratos", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M12 13l-2.5-3M16 9l-1-3.5\" /> <path d=\"M7 25c6.5-9 17-10.5 25.5-3.5L41 15v19l-8.5-6C24 35 13.5 33.5 7 25Z\" /> <path d=\"M20 17.5c1.5-2.5 4.2-4 6.8-3.5\" /> <path d=\"M16.5 19.5c1.5 3 1.5 7.5 0 10.5\" /> <circle cx=\"12.5\" cy=\"23.5\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\" /></g>"}, {"id": "massa", "nome": "Massa", "aba": "Pratos", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 13l-2.5-3\" /> <g transform=\"rotate(-24 27 14)\"> <path d=\"M27 3v9\" /> <path d=\"M23.5 12h7v4a3.5 3.5 0 0 1-7 0v-4Z\" /> <path d=\"M23.5 16v5.5M27 16.5v5.5M30.5 16v5.5\" /> </g> <ellipse cx=\"22.5\" cy=\"18.5\" rx=\"6.5\" ry=\"3.2\" /> <path d=\"M18.5 21.5c-.5 3.5-.5 6.5 0 9.5\" /> <path d=\"M22.5 21.7v9.3\" /> <path d=\"M26.5 21.2c.5 3.5.5 6.5 0 9.8\" /> <path d=\"M10.5 32.5c1.5-4.5 6.5-6.5 13.5-6.5s12 2 13.5 6.5\" /> <path d=\"M15 30.5c2-1.5 4.5-1.5 6.5 0s4.5 1.5 6.5 0\" /> <path d=\"M7 32.5h34c0 5-7.6 8.5-17 8.5S7 37.5 7 32.5Z\" /></g>"}, {"id": "salada", "nome": "Salada", "aba": "Pratos", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 13l-2.5-3M38 13l2.5-3\" /> <path d=\"M12 26c-3-4-2-9.5 1.5-11.5 2.5-1.5 5.5-.5 7 2\" /> <path d=\"M16.5 26l-2-6.5\" /> <path d=\"M19.5 17.5c0-4.5 3.5-7.5 7-7.5s6.5 3 5.5 7.5\" /> <path d=\"M25 26V14.5M25 19.5l3-2.5\" /> <path d=\"M29.5 18.5a4.5 4.5 0 0 1 7.5 4.5\" /> <circle cx=\"15.5\" cy=\"19\" r=\"3\" /> <circle cx=\"15.5\" cy=\"19\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\" /> <path d=\"M8 26h32c0 8-7.2 13.5-16 13.5S8 34 8 26Z\" /> <path d=\"M16.5 39.5h15\" /></g>"}, {"id": "arroz", "nome": "Arroz", "aba": "Pratos", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M18 11c-1.2-1.8 1.2-3.2 0-5M24 10c-1.2-1.8 1.2-3.2 0-5M30 11c-1.2-1.8 1.2-3.2 0-5\" /> <path d=\"M10 25.5c0-6 4.8-11 9.5-11.5 1.5-1.2 3.2-1.8 4.5-1.8s3 .6 4.5 1.8c4.7.5 9.5 5.5 9.5 11.5\" /> <path d=\"M17.5 20l2-1\" /> <path d=\"M24 17.5h2.2\" /> <path d=\"M29 21l1.8 1.2\" /> <path d=\"M20.5 23l1.8.8\" /> <path d=\"M7.5 25.5h33c0 8.5-7.4 14.5-16.5 14.5S7.5 34 7.5 25.5Z\" /> <path d=\"M17.5 40.5l-1 2h15l-1-2\" /></g>"}, {"id": "vegetariano", "nome": "Vegetariano", "aba": "Pratos", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M11 13l-2.5-3M37 11l2.5-3\" /> <path d=\"M24 40V18\" /> <path d=\"M24 27c-8 0-13.5-5-13.5-13.5C18.5 13.5 24 18.5 24 27Z\" /> <path d=\"M24 22.5c8 0 13.5-5 13.5-13.5C29.5 9 24 14 24 22.5Z\" /> <path d=\"M16.5 20l3.8 3M31.5 15.5l-3.8 3\" /></g>"}, {"id": "bowl", "nome": "Bowl", "aba": "Pratos", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 15l-3-2.5\" /> <path d=\"M31.5 18.5l9.5-11.5\" /> <path d=\"M35 20l8-9.5\" /> <path d=\"M11.5 22c.8-3.8 4-6 8-5.2 2.2-2.2 6-2.2 8.2 0 3.8-.8 6.8 1.5 7.5 5.2\" /> <circle cx=\"24\" cy=\"20.5\" r=\"2.5\" /> <path d=\"M15.5 21.5l2-1.8\" /> <ellipse cx=\"23.5\" cy=\"23\" rx=\"16.5\" ry=\"5\" /> <path d=\"M7 23c0 9.5 7.4 16 16.5 16S40 32.5 40 23\" /> <path d=\"M17 38l-1 3h15l-1-3\" /></g>"}, {"id": "refri", "nome": "Refrigerante", "aba": "Bebidas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M35 16c2-1.5 4.2-1.5 3.5.5M36 21c2.5-.5 4.5 1 2 2.5\" /> <path d=\"M22.5 15.5l2.5-8.5 5-1.5\" /> <path d=\"M12.5 16c0-1.5 4.5-2.5 10-2.5s10 1 10 2.5l-1 2.5c-3 1.5-15 1.5-18 0l-1-2.5Z\" /> <path d=\"M14 19l2 20c3.5 1.5 9.5 1.5 13 0l2-20\" /> <path d=\"M17 26.5l8-3-6 5.5 7-1\" /></g>"}, {"id": "chopp", "nome": "Chopp", "aba": "Bebidas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 12l-2.5-3M35 10l2.5-3\" /> <path d=\"M12.5 18c-2.2 0-3.8-1.8-3-4 .8-1.8 2.8-2.6 4.5-1.8 1.2-2.6 4.5-3.6 7-2.2 2.6-1.4 5.8-.4 7 2.2 1.8-.8 3.8 0 4.5 1.8.8 2.2-.8 4-3 4\" /> <path d=\"M12.5 18v19a2.5 2.5 0 0 0 2.5 2.5h13a2.5 2.5 0 0 0 2.5-2.5V18\" /> <path d=\"M30.5 21.5h4.5a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4.5\" /> <path d=\"M18.5 23.5v10.5M24.5 23.5v10.5\" /></g>"}, {"id": "cafe", "nome": "Café", "aba": "Bebidas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M16.5 11.5c-1-1.6 1-3 0-4.5M23 10.5c-1-1.6 1-3 0-4.5M29.5 11.5c-1-1.6 1-3 0-4.5\" /> <path d=\"M10 17h22v9.5a9.5 9.5 0 0 1-9.5 9.5h-3A9.5 9.5 0 0 1 10 26.5V17Z\" /> <path d=\"M32 19.5h3.2a3.3 3.3 0 0 1 0 6.6H32\" /> <path d=\"M8 39.5h26\" /></g>"}, {"id": "suco", "nome": "Suco", "aba": "Bebidas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 13l-2.5-3\" /> <path d=\"M22.5 16.5l4.5-9.5 5-1.5\" /> <circle cx=\"33.5\" cy=\"16.5\" r=\"4.2\" /> <path d=\"M14.5 16.5h16l-2.2 23H16.7l-2.2-23Z\" /> <path d=\"M15.5 25c2.5-1.4 5-1.4 7.5 0s5 1.4 6.5 0\" /></g>"}, {"id": "garrafa", "nome": "Garrafa", "aba": "Bebidas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M35 16l4-2.5M36.5 21l4 .5\" /> <path d=\"M21 7l5 .8-.8 3.8-4.8-.8L21 7Z\" /> <path d=\"M20 11.5l-1.2 4.5-5.5 3.5-4.5 17c-.4 1.5.8 3 2.5 3.5l10 2.5c1.7.4 3.4-.5 3.8-2l4.5-17-3-5.8 1.2-4.5\" /> <rect x=\"14.5\" y=\"24\" width=\"8\" height=\"9\" rx=\"1\" transform=\"rotate(14 18.5 28.5)\" fill=\"currentColor\" stroke=\"none\" /></g>"}, {"id": "cerveja", "nome": "Cerveja", "aba": "Bebidas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M12 13l-2.5-3M36 13l2.5-3\" /> <path d=\"M19.5 7h9M21 7v7l-4.5 6.2V38a2.2 2.2 0 0 0 2.2 2.2h10.6a2.2 2.2 0 0 0 2.2-2.2V20.2L27 14V7\" /> <path d=\"M16.5 25h15M16.5 33h15\" /> <circle cx=\"24\" cy=\"29\" r=\"1.8\" fill=\"currentColor\" stroke=\"none\" /></g>"}, {"id": "drink", "nome": "Drinks", "aba": "Bebidas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 13l-2.5-3M37 11l3-2\" /> <path d=\"M10.5 15h27L24 29.5 10.5 15Z\" /> <path d=\"M24 29.5V40M17.5 40h13\" /> <path d=\"M24 21.5l8-11\" /> <circle cx=\"26.5\" cy=\"18\" r=\"2.2\" fill=\"currentColor\" stroke=\"none\" /> <path d=\"M35 11.5a4 4 0 0 1 3 6\" /></g>"}, {"id": "agua", "nome": "Água", "aba": "Bebidas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M34 15l3.5-2M36 20l4 .5\" /> <path d=\"M24 7.5S13 20 13 28a11 11 0 0 0 22 0C35 20 24 7.5 24 7.5Z\" /> <path d=\"M19 28.5a5.5 5.5 0 0 0 5 4.5\" /> <path d=\"M14.5 41.5h19\" /></g>"}, {"id": "milkshake", "nome": "Milk-shake", "aba": "Bebidas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M11 13l-2.5-3M37 12l3-2\" /> <path d=\"M26 15l3.5-8.5 4-1\" /> <circle cx=\"24\" cy=\"11.5\" r=\"2.2\" fill=\"currentColor\" stroke=\"none\" /> <path d=\"M14.5 21c0-4 4.2-6.5 9.5-6.5s9.5 2.5 9.5 6.5\" /> <path d=\"M13.5 21h21l-3 14.5h-15L13.5 21Z\" /> <path d=\"M24 35.5V41M18 41h12\" /></g>"}, {"id": "cha", "nome": "Chá", "aba": "Bebidas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M18 11c-.9-1.4.9-2.6 0-4M25.5 11c-.9-1.4.9-2.6 0-4\" /> <path d=\"M9.5 18.5h23v6.5a10.5 10.5 0 0 1-10.5 10.5h-2A10.5 10.5 0 0 1 9.5 25v-6.5Z\" /> <path d=\"M32.5 20h3a3 3 0 0 1 0 6h-3\" /> <path d=\"M17 18.5v6.5\" /> <rect x=\"14.5\" y=\"25\" width=\"5\" height=\"5\" rx=\"0.8\" fill=\"currentColor\" stroke=\"none\" /> <path d=\"M8 39h24\" /></g>"}, {"id": "bolo", "nome": "Bolo", "aba": "Sobremesas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M11 14l-2.5-3M37 14l2.5-3\" /> <path d=\"M24 10c1.2-1.5 1.2-3 0-4.2-1.2 1.2-1.2 2.7 0 4.2Z\" fill=\"currentColor\" stroke=\"none\" /> <path d=\"M24 10v5\" /> <path d=\"M11.5 20.5a3 3 0 0 1 3-3h19a3 3 0 0 1 3 3V37h-25V20.5Z\" /> <path d=\"M11.5 24.5c2.2 2.2 4.2 2.2 6.2 0s4-2.2 6.3 0 4.2 2.2 6.2 0 4-2.2 6.3 0\" /> <path d=\"M8 37h32\" /></g>"}, {"id": "sorvete", "nome": "Sorvete", "aba": "Sobremesas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M11 12l-2.5-3M37 12l2.5-3\" /> <circle cx=\"24\" cy=\"9.5\" r=\"2.2\" fill=\"currentColor\" stroke=\"none\" /> <path d=\"M16 18.5a8 8 0 0 1 16 0\" /> <path d=\"M14.5 23a4.5 4.5 0 0 1 4.5-4.5h10a4.5 4.5 0 0 1 0 9H19a4.5 4.5 0 0 1-4.5-4.5Z\" /> <path d=\"M16.5 27.5L24 41.5l7.5-14\" /> <path d=\"M19.5 31.5l6.5 3M27.5 30l-6 4.5\" /></g>"}, {"id": "cupcake", "nome": "Cupcake", "aba": "Sobremesas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M11 12l-2.5-3M37 12l2.5-3\" /> <circle cx=\"24\" cy=\"9.5\" r=\"2.2\" fill=\"currentColor\" stroke=\"none\" /> <path d=\"M13.5 24c-2.2 0-3.5-1.8-2.8-4 .7-2 2.8-2.8 4.8-2.2 1-3.2 4.5-5 8.5-5s7.5 1.8 8.5 5c2-.6 4.1.2 4.8 2.2.7 2.2-.6 4-2.8 4H13.5Z\" /> <path d=\"M13 24l3 15.5h16L35 24\" /> <path d=\"M19.5 24l1.2 15.5M28.5 24l-1.2 15.5\" /></g>"}, {"id": "donut", "nome": "Donut", "aba": "Sobremesas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M36 12l3-2.5M38.5 16l3.5-.5\" /> <ellipse cx=\"24\" cy=\"25\" rx=\"15.5\" ry=\"12\" transform=\"rotate(-6 24 25)\" /> <ellipse cx=\"24\" cy=\"24.5\" rx=\"5.2\" ry=\"3.8\" transform=\"rotate(-6 24 24.5)\" /> <path d=\"M9.5 22.5c2.5 2.5 5.5 2 7.5 0s4 1.5 6 0 4 1.5 6 0 5 2 8.5-.5\" /> <circle cx=\"17\" cy=\"17.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"24\" cy=\"16\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"30\" cy=\"17.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\" /></g>"}, {"id": "pudim", "nome": "Pudim", "aba": "Sobremesas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M12 13l-2.5-3M36 13l2.5-3\" /> <path d=\"M16 15.5h16l5 17.5H11l5-17.5Z\" /> <path d=\"M14.5 20.5c2 2.5 4.2 2.8 6 .8s3.8-2 5.5 0 3.8 2.2 6.5-.8\" /> <path d=\"M7 33h34c0 3.5-7.6 5.8-17 5.8S7 36.5 7 33Z\" /></g>"}, {"id": "torta", "nome": "Torta", "aba": "Sobremesas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 15l-2.5-3M37 12l3-2\" /> <path d=\"M9 24L32.5 13c3.5 2.2 6 5.8 6 11H9Z\" /> <path d=\"M9 24v13.5h29.5V24\" /> <path d=\"M9 30.8h29.5\" /> <circle cx=\"24\" cy=\"16.5\" r=\"2.2\" fill=\"currentColor\" stroke=\"none\" /></g>"}, {"id": "picole", "nome": "Picolé", "aba": "Sobremesas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M12 13l-2.5-3M36 13l2.5-3\" /> <path d=\"M16 17a8 8 0 0 1 16 0v12.5a2.2 2.2 0 0 1-2.2 2.2H18.2a2.2 2.2 0 0 1-2.2-2.2V17Z\" /> <path d=\"M16 21c2.5 1.8 5.2 1.8 8 0s5.5-1.8 8 0\" /> <path d=\"M21 31.7v6.8a3 3 0 0 0 6 0v-6.8\" /></g>"}, {"id": "chocolate", "nome": "Chocolate", "aba": "Sobremesas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M36 12l3-2.5M38 17l3.5-.5\" /> <path d=\"M13.5 8.5h21V25l-21 6V8.5Z\" /> <path d=\"M13.5 16.5h21M13.5 24h21M24 8.5v20\" /> <path d=\"M12.5 29l22.5-6.5v17H12.5V29Z\" /></g>"}, {"id": "cookie", "nome": "Biscoito", "aba": "Sobremesas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M10 14l-2.5-3M38 34l3 2\" /> <path d=\"M31.5 10a4.5 4.5 0 0 0 6.5 6.5A15.5 15.5 0 1 1 24 8.5c2.7 0 5.2.6 7.5 1.5Z\" /> <circle cx=\"19\" cy=\"18\" r=\"1.8\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"27\" cy=\"23\" r=\"2\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"18\" cy=\"28\" r=\"1.8\" fill=\"currentColor\" stroke=\"none\" /> <circle cx=\"26.5\" cy=\"32\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\" /></g>"}, {"id": "brigadeiro", "nome": "Brigadeiro", "aba": "Sobremesas", "p": "<g transform=\"translate(12 12) scale(0.75) translate(-24 -24)\"><path d=\"M11 13l-2.5-3M37 13l2.5-3\" /> <path d=\"M14.5 26a9.5 9.5 0 1 1 19 0\" /> <path d=\"M19.5 20l1.8 1.2M26.5 19.5l-1.5 1.5M23 23h2\" /> <path d=\"M12 26h24l-3 13.5H15L12 26Z\" /> <path d=\"M18 26l1.5 13.5M24 26v13.5M30 26l-1.5 13.5\" /></g>"}];
 const ICONES_ABAS = ["Lanches", "Pratos", "Bebidas", "Sobremesas"];
 const secIcone = id => { const i = ICONES.find(x => x.id === id); return i ? `<span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i.p}</svg></span>` : ''; };
 const CRIAR_SITE = { url: 'https://wa.me/5574988534600?text=' + encodeURIComponent('Oi! Quero criar um site de delivery igual ao do Burgue.Jua.'), texto: 'Criar meu site' };
@@ -2359,7 +2430,7 @@ function applyVisual() {
   aplicaModos();
   const V = CFG.site_visual || {}, c = V.cores || {}, r = document.documentElement.style;
   if (V.loader) { montaLoader(V.loader); try { localStorage.setItem('loader_tipo', V.loader); } catch (e) {} }
-  if (c.bg) { r.setProperty('--canvas', c.bg); $('meta[name="theme-color"]').content = c.bg; }
+  if (c.bg) { r.setProperty('--canvas', c.bg); $('meta[name="theme-color"]').content = c.bg; try { localStorage.setItem('bo_canvas', c.bg); } catch (e) {} }
   const cs = (k, v) => { if (v) r.setProperty(k, v); };
   cs('--muted', c.muted); cs('--c-round', c.btnRound); cs('--c-pill', c.btnPill);
   if (c.btnRound) r.setProperty('--c-round-ink', lumi(c.btnRound) > .5 ? '#171719' : '#ffffff');
@@ -2695,6 +2766,8 @@ function heroAtivo() {
   const cd = CFG.cdia, a = cd && Array.isArray(cd.cards) ? (cd.cards.find(c => c.id === cd.ativo) || cd.cards[0]) : null;
   return (a && a.hero) ? a.hero : ((CFG.titulos || {}).hero || {});
 }
+// fotos da aba Ads do painel: sem o quadrado lateral no carrossel
+const ADS_FOTOS = ['https://res.cloudinary.com/dwrq06fta/image/upload/v1795751817/file_00000000cfc8820ea8077e1c2f8e957d_tkzcfh.webp', 'https://res.cloudinary.com/dwrq06fta/image/upload/v1795754187/file_000000006fdc820ea23aad2efcbf772a_dganbq.webp'];
 function renderHero() {
   const T = heroAtivo();
   const todos = PRODS.filter(p => !isBump(p.cat));
@@ -2712,13 +2785,14 @@ function renderHero() {
       <b>${esc(p.nome)}</b><small>${brl(p.preco)}</small></div>`;
   }).join('');
   // títulos da hero: principal + extras, todos no mesmo card com foto; carrossel a cada 3s
-  const TITS = [{ t: T.t || 'Bem-vindo ao nosso cardápio', foto: T.foto || '', sub: T.sub || '' }].concat(Array.isArray(T.mais) ? T.mais : []).filter(x => x && x.t);
+  const TITS = [{ t: T.t || '', foto: T.foto || '', sub: T.sub || '' }].concat(Array.isArray(T.mais) ? T.mais : []).filter(x => x && (x.t || x.foto));
   // texto não centralizado: a foto do próprio título aparece no canto oposto
-  const slideHTML = x => `<div class="hslide"${x.foto ? ` style="background-image:url('${esc(x.foto)}')"` : ''}>${alH !== 'c' && x.foto ? `<div class="hside" style="background-image:url('${esc(x.foto)}')"></div>` : ''}<div class="hslide__in"><span>${hl(x.t)}</span>${x.sub ? `<small>${hl(x.sub)}</small>` : ''}</div></div>`;
+  const slideHTML = x => `<div class="hslide${ADS_FOTOS.includes(x.foto) ? ' hslide--ads' : ''}"${x.foto ? ` style="background-image:url('${esc(x.foto)}')"` : ''}>${alH !== 'c' && x.foto && !ADS_FOTOS.includes(x.foto) ? `<div class="hside" style="background-image:url('${esc(x.foto)}')"></div>` : ''}<div class="hslide__in"><span>${hl(x.t)}</span>${x.sub ? `<small>${hl(x.sub)}</small>` : ''}</div></div>`;
   // com 2+ títulos, o primeiro é repetido no fim para o carrossel voltar da direita para a esquerda
   const slides = TITS.map(slideHTML).join('') + (TITS.length > 1 ? slideHTML(TITS[0]) : '');
-  if (T.cardTitulo === false) {   // sem card: só o título principal
-    $('#heroTitle').innerHTML = `<span class="htxt">${hl(T.t || 'Bem-vindo ao nosso cardápio')}</span>`;
+  if (T.cardTitulo === false || T.cardsOn !== false) {   // com os cards da hero ativos (ou sem card): só o título, sem carrossel na frente dos cards
+    // com os cards ativos o título some (fica só o palco dos cards); sem cards, mostra o título simples
+    $('#heroTitle').innerHTML = T.cardsOn !== false ? '' : `<span class="htxt">${hl(T.t || '')}</span>`;
     clearInterval(heroTimer);
   } else
   $('#heroTitle').innerHTML = `<div class="hcard hcard--${alH}"><div class="htrack">${slides}</div>${TITS.length > 1 ? `<div class="hdots">${TITS.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}</div>`;
@@ -3177,14 +3251,14 @@ function renderCart() {
     const xBtn = `<button class="cx ripple${zeroSub ? ' cx--check' : ''}" type="button" ${xA} aria-label="Excluir item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
     return `<li class="citem${tipo}${zeroSub ? ' is-check' : ''}${Number(id) === lastAdded ? ' citem--new' : ''}">
       ${sub ? '' : `<div class="tile" style="--tile:${PAL[p.id % PAL.length]}">${mediaHTML(p)}</div>`}
-      <div class="citem__info"><h4>${esc(nomeItem(p))}</h4>${zeroSub && p.preco > 0 ? `<small>${brl(p.preco)}</small>` : (sub || zeroSub ? '' : `<small>${brl(p.preco)} cada</small>`)}</div>
+      <div class="citem__info"><h4>${esc(nomeItem(p))}</h4>${zeroSub ? (p.preco > 0 ? `<small>${brl(p.preco)}</small>` : '') : (sub ? '' : `<small class="citem__pr">${soma}</small>`)}</div>
       ${zeroSub ? xBtn : ''}
       ${zeroSub ? '' : `<div class="stepper">
         <button class="ripple" type="button" ${dA} aria-label="Remover um">−</button>
         <span>${q}</span>
         <button class="ripple" type="button" ${iA} aria-label="Adicionar mais um">+</button>
       </div>`}
-      ${zeroSub ? '' : `<strong class="citem__sum">${soma}</strong>`}
+      ${sub && !zeroSub ? `<strong class="citem__sum">${soma}</strong>` : ''}
     </li>`;
   };
   // itens de um mesmo prato (o próprio prato + opções das subcategorias) ficam num card só
@@ -3196,7 +3270,7 @@ function renderCart() {
     grupos.get(g.id).itens.push(e);
   });
   // ordem: prato principal primeiro, depois as subcategorias na ordem do painel (proteína, salada, lata)
-  const obsHTML = (g, n) => g ? `<li class="${n % 2 === 0 ? 'cobs cobs--full' : 'cobs'}"><span>Observação</span><textarea data-obs="${g.id}" rows="2" placeholder="Ex.: sem cebola, molho à parte">${esc(OBS[g.id] || '')}</textarea></li>` : '';
+  const obsHTML = (g, n) => g ? `<li class="${n % 2 === 1 ? 'cobs cobs--full' : 'cobs'}"><span>Observação</span><textarea data-obs="${g.id}" rows="2" placeholder="Ex.: sem cebola, molho à parte">${esc(OBS[g.id] || '')}</textarea></li>` : '';
   const ordemCarrinho = entries => entries.slice().sort((a, b) => {
     const pa = BYID[a[0]], pb = BYID[b[0]];
     const ma = pa.cat.cfg.exibicao === 'prato' ? 0 : 1, mb = pb.cat.cfg.exibicao === 'prato' ? 0 : 1;
@@ -4189,8 +4263,6 @@ async function finalizar() {
   // mínimo só dos pratos que têm itens na sacola (não usa o último prato aberto)
   const pend = pratoPendente();
   if (pend) { buzz(30); return toast(`Escolha pelo menos ${pend.fm.min} em ${pend.fm.nome}`); }
-  if (DRINKS().length && !drinksSeen && !hasDrink()) return openDrinks('sheet');
-
   const v = id => ($('#' + id)?.value || '').trim();
   if (!v('fNome')) return invalid('#fNome', 'Diga seu nome para continuarmos');
   if (v('fWpp').replace(/\D/g, '').length < 10) return invalid('#fWpp', 'Informe seu WhatsApp com DDD');
@@ -4227,6 +4299,8 @@ async function finalizar() {
         p_itens: Object.entries(cartAll()).map(([id, q]) => ({ id: Number(id), q }))
       });
       ref = server.ref;
+      // grava o WhatsApp do cliente numa coluna própria (o painel usa para reconhecer o cliente e dar o prêmio)
+      rpc('pedido_set_wpp', { p_loja: LOJA.id, p_ref: String(ref), p_wpp: d.wpp }).catch(() => {});
     } catch (e) {
       if (e.code) {                                   // recusado pelo servidor: não envia
         toast(MSG_ERR[e.code] || 'Não consegui enviar o pedido. Tente de novo.');
@@ -4495,7 +4569,7 @@ function bindEvents() {
     }
     if (hit('#repPedir')) { repetirPedido(); return; }
     if (hit('[data-open-cart]')) { if (count() && DRINKS().length && !hasDrink()) openDrinks('bar'); else openSheet(); return; }
-    if (hit('[data-grade-cart]')) { if (!fechaPrato()) return; closeGrade(); openSheet(); return; }
+    if (hit('[data-grade-cart]')) { if (!fechaPrato()) return; closeGrade(); if (count() && DRINKS().length && !hasDrink()) openDrinks('bar'); else openSheet(); return; }
     if ((el = hit('[data-xdel]'))) { change(Number(el.dataset.xdel), -999); return; }
     if ((el = hit('[data-lxdel]'))) { const [i, id] = el.dataset.lxdel.split(':').map(Number); loteChange(i, id, -999); return; }
     if ((el = hit('[data-edit-prato]'))) { const li = el.dataset.editLi; editarPrato(Number(el.dataset.editPrato), li ? Number(li) : null); closeSheet(); return; }
