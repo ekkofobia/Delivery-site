@@ -2021,6 +2021,10 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
 .pills { align-items: stretch !important; }
 .pills .pill { height: auto !important; min-height: 0 !important; max-height: 68px !important; aspect-ratio: auto !important; padding-top: 1px !important; padding-bottom: 3px !important; font-size: 10.5px !important; line-height: 1.1 !important; white-space: normal !important; overflow-wrap: break-word !important; }
 @media (min-width: 400px) { .pills .pill { max-height: 61px !important; } .pills .pill i { width: 20px !important; height: 20px !important; } .pills .pill i svg { width: 13px !important; height: 13px !important; } }
+/* oferta na hero (altura 134px): foto 102px e contador por cima da foto, sem cortar embaixo */
+.hslide--of .hof__side { width: 102px !important; position: relative; }
+.hslide--of .hof__media { width: 100%; aspect-ratio: 1 / 1; }
+.hslide--of .oferta-ctl.hof-ctl { position: absolute; left: 6px; right: 6px; bottom: 6px; width: auto; margin: 0; }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
