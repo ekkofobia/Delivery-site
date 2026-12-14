@@ -2041,7 +2041,16 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
 .hslide--of .hof__media img { width: 100%; height: 100%; object-fit: cover; }
 .hslide--of .oferta-ctl.hof-ctl { position: static; width: 100%; margin: 0; }
 /* só no app instalado (PWA): abas e tudo abaixo descem 12px para o carrossel 16:9 não ser coberto */
-@media (display-mode: standalone) { .stick-nav { margin-top: 26px !important; } }
+@media (display-mode: standalone) { .stick-nav { margin-top: 34px !important; } }
+/* títulos das seções: alinhamento (esquerda, centro, direita) e linhas laterais (painel > Títulos) */
+.sec-al { display: flex !important; align-items: center; width: 100%; }
+.sec-al::before, .sec-al::after { content: ''; flex: 1 1 auto; height: 2px; border-radius: 2px; background: currentColor; opacity: .35; display: none; }
+.sec-al--c { justify-content: center; text-align: center; }
+.sec-al--r { justify-content: flex-end; }
+.sec-al--linhas.sec-al--l::after { display: block; margin-left: 12px; }
+.sec-al--linhas.sec-al--r::before { display: block; margin-right: 12px; }
+.sec-al--linhas.sec-al--c::before { display: block; margin-right: 12px; }
+.sec-al--linhas.sec-al--c::after { display: block; margin-left: 12px; }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -2464,6 +2473,9 @@ const brl = n => Number(n || 0).toLocaleString('pt-BR', { style: 'currency', cur
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hl = s => esc(s).replace(/\/([^\/]+)\//g, '<span class="free">$1</span>').replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/@([^@]+)@/g, '<span class="yuyu">$1</span>').replace(/\r?\n+/g, '<br>');   // quebra de linha: uma por Enter, sem quebra dupla; /texto/ amarelo, *texto* negrito, @texto@ fonte Yuyu Short
+/* títulos das seções: texto vindo do painel (Títulos) + alinhamento e linhas laterais */
+const secNome = nome => { const o = ((CFG.titulos || {}).nomes || {})[nome]; return o && o.t ? hl(o.t) : esc(nome); };
+const secAlCls = () => { const T = CFG.titulos || {}; const al = ['c', 'r'].includes(T.secAl) ? T.secAl : 'l'; return 'sec-al--' + al + (T.secLinhas ? ' sec-al--linhas' : ''); };
 const brandHTML = n => esc(n || 'Cardápio').split('.').join('<span>.</span>');
 const nomeEmLinhas = n => {   // 3+ palavras: "Marmita da" / "Silvana"; 1-2 palavras: uma por linha
   const ws = String(n || 'Cardápio').trim().split(/\s+/);
@@ -2899,7 +2911,7 @@ function gradeSecHTML(s, idx) {
     : `<div class="grade ${cols} grade--feed">${s.itens.map(gcellFotoHTML).join('')}${
         (s.subs || []).map(b => `<h3 class="sub-h grade-sub">${esc(b.nome)}</h3>` + b.itens.map(gcellFotoHTML).join('')).join('')}</div>`;
   return `<section class="cat" id="sec-${idx}" data-cat="${idx}">
-      <h2 class="cat__title reveal">${secIcone(s.icone)}${esc(s.nome)}</h2>
+      <h2 class="cat__title reveal sec-al ${secAlCls()}">${secIcone(s.icone)}${secNome(s.nome)}</h2>
       <div class="sec-card">${miolo}</div>
     </section>`;
 }
@@ -2936,7 +2948,7 @@ function secHTML(s, idx) {
   if (s.estilo === 'grade' || s.estilo === 'fotos' || s.estilo === 'colunas3' || s.estilo === 'colunas1') return gradeSecHTML(s, idx);
   if (s.estilo === 'pratos') {
     return `<section class="cat" id="sec-${idx}" data-cat="${idx}">
-      <h2 class="cat__title reveal">${secIcone(s.icone)}${esc(s.nome)}${ico('chev')}</h2>
+      <h2 class="cat__title reveal sec-al ${secAlCls()}">${secIcone(s.icone)}${secNome(s.nome)}${ico('chev')}</h2>
       <div class="cat__list">${s.itens.map(pratoHTML).join('')}</div></section>`;
   }
   const chevron = ico('chev');
@@ -2945,7 +2957,7 @@ function secHTML(s, idx) {
     // 2 ou mais subcategorias: o card abre sozinho (as subcategorias seguem fechadas)
     const multi = s.subs.length >= 2;
     let h = `<section class="cat" id="sec-${idx}" data-cat="${idx}">
-      <div class="minacc${multi ? ' is-open' : ''}"><button class="minacc__head" type="button" aria-expanded="${multi}"><h2>${esc(s.nome)}</h2><span class="mrow__chev">${chevron}</span></button>
+      <div class="minacc${multi ? ' is-open' : ''}"><button class="minacc__head" type="button" aria-expanded="${multi}"><h2 class="sec-al ${secAlCls()}">${secNome(s.nome)}</h2><span class="mrow__chev">${chevron}</span></button>
       <div class="minacc__body"><div>${s.subs.length <= 1 && s.itens.length ? `<div class="minacc-box">${s.itens.map(minRowHTML).join('')}</div>` : s.itens.map(minRowHTML).join('')}`;
     // 1 só subcategoria minimizada: a caixa dela (com ícone e grade) já vem aberta; 1 toque no card mostra os itens
     if (s.subs.length === 1 && s.subs[0].exibicao === 'min') h += subBlockHTML(s.subs[0], true);
@@ -2953,7 +2965,7 @@ function secHTML(s, idx) {
     return h + '</div></div></div></section>';
   }
   let html = `<section class="cat" id="sec-${idx}" data-cat="${idx}">
-      <h2 class="cat__title reveal">${secIcone(s.icone)}${esc(s.nome)}${chevron}</h2>
+      <h2 class="cat__title reveal sec-al ${secAlCls()}">${secIcone(s.icone)}${secNome(s.nome)}${chevron}</h2>
       <div class="cat__list">${s.itens.map((p, i) => itemHTML(p, i)).join('')}</div>`;
   html += subBlocksHTML(s.subs);
   return html + '</section>';
