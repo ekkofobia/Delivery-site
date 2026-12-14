@@ -2027,8 +2027,18 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
 .hslide--of .hof__media { width: 100%; aspect-ratio: 1 / 1; }
 .hslide--of .oferta-ctl.hof-ctl { position: static; width: 100%; margin: 0; }
 .hslide--of { padding-bottom: 26px !important; }
-/* o slide da oferta cresce com o conteúdo (sem a proporção 16:9 que cortava a parte de baixo) */
-.hcard .hslide--of { aspect-ratio: auto !important; height: auto !important; }
+/* carrossel inteiro em 16:9: card, trilho e slides ocupam a mesma caixa (sem faixa transparente embaixo); bolinhas dentro do card */
+.hcard { aspect-ratio: 16 / 9 !important; height: auto !important; min-height: 0 !important; }
+.hcard .htrack { height: 100% !important; min-height: 0 !important; aspect-ratio: auto !important; align-items: stretch !important; }
+.hcard .hslide { height: 100% !important; min-height: 0 !important; aspect-ratio: auto !important; }
+.hslide .hside { background-color: transparent !important; }
+/* oferta: foto quadrada e contador embaixo dela; tamanho pela largura da tela (cabe no card 16:9) */
+.hcard .hslide--of { padding: 10px 22px 14px !important; justify-content: center; }
+.hslide--of .hof { align-items: center; }
+.hslide--of .hof__side { width: clamp(80px, 28vw, 120px) !important; height: auto !important; gap: 8px; }
+.hslide--of .hof__media { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1 !important; background: transparent !important; }
+.hslide--of .hof__media img { width: 100%; height: 100%; object-fit: cover; }
+.hslide--of .oferta-ctl.hof-ctl { position: static; width: 100%; margin: 0; }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
