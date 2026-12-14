@@ -2236,8 +2236,8 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
   <div class="overlay overlay--top" id="ovModal"></div>
   <section class="modal" id="mApp" role="dialog" aria-modal="true" aria-labelledby="appTitle">
     <div class="modal__emoji"><svg class="sv" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sv-bounce"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/></g><path d="M5 19.5h14"/></svg></div>
-    <h2 id="appTitle">Não é possível instalar</h2>
-    <p>Não é possível instalar o app.</p>
+    <h2 id="appTitle">Instalar o app</h2>
+    <p>No Chrome, toque nos três pontinhos (⋮) e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>
     <div class="modal__actions"><button class="btn btn--primary btn--block ripple" type="button" id="appOk">Entendi</button></div>
   </section>
 
@@ -5499,6 +5499,10 @@ function fechaDone() {
 
 let deferredInstall = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+/* esconde o botão de baixar quando o app já está instalado (abrindo pelo ícone) */
+const escondeBtnApp = () => { const b = document.getElementById('btnApp'); if (b) b.style.display = 'none'; };
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) escondeBtnApp();
+addEventListener('appinstalled', () => { deferredInstall = null; escondeBtnApp(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ===== 12b. PÁGINA DE GRADE DE FOTOS (fotos pequenas, 4 colunas) ===== */
