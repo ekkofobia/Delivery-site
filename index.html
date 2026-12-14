@@ -3041,10 +3041,10 @@ function renderHero() {
   const TITS = [{ t: T.t || '', foto: T.foto || '', sub: T.sub || '' }].concat(Array.isArray(T.mais) ? T.mais : []).filter(x => x && (x.t || x.foto));
   // texto não centralizado: a foto do próprio título aparece no canto oposto
   // oferta relâmpago: um slide a mais no fim do carrossel (preenchido por renderOferta)
-  const ofP = PRODS.some(x => x.oferta && !isBump(x.cat));
-  if (ofP) TITS.push({ of: true });
-  const OFERTA_SLIDE = `<div class="hslide hslide--of"><div class="hof"><div class="hof__txt"><div class="hof__top"><span class="badge" id="ofertaBadge"></span></div><h2 id="ofertaNome"></h2><div class="price"><strong id="offerPrice"></strong><s id="offerOld"></s></div></div><div class="hof__side"><div class="hof__media" id="ofertaMedia"></div><div class="oferta-ctl" id="ofertaCtl"></div></div></div></div>`;
-  const slideHTML = x => x.of ? OFERTA_SLIDE : `<div class="hslide${ADS_FOTOS.includes(x.foto) ? ' hslide--ads' : ''}"${x.foto ? ` style="background-image:url('${esc(x.foto)}')"` : ''}>${alH !== 'c' && x.foto && !ADS_FOTOS.includes(x.foto) ? `<div class="hside" style="background-image:url('${esc(x.foto)}')"></div>` : ''}<div class="hslide__in"><span>${hl(x.t)}</span>${x.sub ? `<small>${hl(x.sub)}</small>` : ''}</div></div>`;
+  // oferta relâmpago: um slide por produto em oferta, no fim do carrossel (preenchidos por renderOferta)
+  PRODS.filter(x => x.oferta && !isBump(x.cat)).sort((x, y) => y.ofEm - x.ofEm).forEach(p => TITS.push({ of: true, id: p.id }));
+  const OFERTA_SLIDE = x => `<div class="hslide hslide--of" data-of="${x.id}"><div class="hof"><div class="hof__txt"><div class="hof__top"><span class="badge hof-badge"></span></div><h2 class="hof-nome"></h2><div class="price"><strong class="hof-preco"></strong><s class="hof-antes"></s></div></div><div class="hof__side"><div class="hof__media hof-media"></div><div class="oferta-ctl hof-ctl"></div></div></div></div>`;
+  const slideHTML = x => x.of ? OFERTA_SLIDE(x) : `<div class="hslide${ADS_FOTOS.includes(x.foto) ? ' hslide--ads' : ''}"${x.foto ? ` style="background-image:url('${esc(x.foto)}')"` : ''}>${alH !== 'c' && x.foto && !ADS_FOTOS.includes(x.foto) ? `<div class="hside" style="background-image:url('${esc(x.foto)}')"></div>` : ''}<div class="hslide__in"><span>${hl(x.t)}</span>${x.sub ? `<small>${hl(x.sub)}</small>` : ''}</div></div>`;
   // com 2+ títulos, o primeiro é repetido no fim para o carrossel voltar da direita para a esquerda
   const slides = TITS.map(slideHTML).join('') + (TITS.length > 1 ? slideHTML(TITS[0]) : '');   // o clone é sempre um título (a oferta fica por último)
   if (T.cardTitulo === false || T.cardsOn !== false) {   // com os cards da hero ativos (ou sem card): só o título, sem carrossel na frente dos cards
@@ -3110,15 +3110,17 @@ setInterval(() => document.querySelectorAll('[data-ofim]').forEach(el => {
 }), 1000);
 function renderOferta() {
   agendaOfertaFim();
-  // só a última oferta marcada aparece; ela fica dentro do carrossel da hero
-  const p = PRODS.filter(x => x.oferta && !isBump(x.cat)).sort((x, y) => y.ofEm - x.ofEm)[0];
-  if (!p || !$('#ofertaNome')) return;
-  $('#ofertaBadge').innerHTML = `${ico('bolt')} Oferta · <b class="hof__tempo" id="ofertaTempo" role="timer" aria-label="Tempo restante da oferta">00:00:00</b>`;   // uma pílula só: rótulo + cronômetro
-  $('#ofertaNome').textContent = p.nome;
-  $('#offerPrice').textContent = brl(p.preco);
-  $('#offerOld').textContent = p.antes ? brl(p.antes) : '';
-  ofertaId = p.id; syncOferta();
-  $('#ofertaMedia').innerHTML = `<div class="tile tile--lg" style="--tile:${PAL[p.id % PAL.length]}" data-ico="plate">${mediaHTML(p)}</div>`;
+  // cada oferta tem o seu slide no carrossel
+  document.querySelectorAll('.hslide--of[data-of]').forEach(sl => {
+    const p = PRODS.find(x => x.id === Number(sl.dataset.of));
+    if (!p) return;
+    sl.querySelector('.hof-badge').innerHTML = `${ico('bolt')} Oferta · <b class="hof__tempo hof-tempo" role="timer" aria-label="Tempo restante da oferta">00:00:00</b>`;   // uma pílula só: rótulo + cronômetro
+    sl.querySelector('.hof-nome').textContent = p.nome;
+    sl.querySelector('.hof-preco').textContent = brl(p.preco);
+    sl.querySelector('.hof-antes').textContent = p.antes ? brl(p.antes) : '';
+    sl.querySelector('.hof-media').innerHTML = `<div class="tile tile--lg" style="--tile:${PAL[p.id % PAL.length]}" data-ico="plate">${mediaHTML(p)}</div>`;
+    syncOferta(sl, p.id);
+  });
 }
 
 function renderInfo() {
@@ -3300,7 +3302,7 @@ function addToCart(id, sourceEl) {
 
 const combinarEntrega = () => !!((CFG.entrega || {}).combinar);   // frete a combinar: lista de bairros continua, sem preço
 const precoBairro = t => combinarEntrega() ? 'Frete a combinar' : (Number(t) > 0 ? brl(t) : 'Grátis');
-const bairrosLista = () => Array.isArray(CFG.bairros) ? CFG.bairros : null;
+const bairrosLista = () => Array.isArray(CFG.bairros) ? CFG.bairros.filter(b => !b[2]) : null;   // bairro pausado (b[2]) não aparece no checkout
 const taxaDoBairro = nome => {
   const L = bairrosLista();
   if (!L || combinarEntrega()) return null;
@@ -3503,7 +3505,7 @@ function renderCart() {
   document.body.classList.toggle('has-cart', n > 0);
   $('#cartbar').classList.toggle('is-visible', n > 0);
   $('#barCount').textContent = n;
-  syncOferta();
+  document.querySelectorAll('.hslide--of[data-of]').forEach(sl => syncOferta(sl, Number(sl.dataset.of)));   // o carrinho muda o contador de cada oferta
   $('#drawerCount').textContent = n;
   $('#drawerCount').hidden = n === 0;
   $('#barTotal').textContent = brl(c.sub);
@@ -3638,17 +3640,17 @@ function updateDrinksHeader() {
 }
 let ofertaId = null;
 /* "Aproveitar oferta" (amarelo) enquanto não está na sacola; depois vira contador */
-function syncOferta() {
-  const ctl = $('#ofertaCtl');
-  if (!ctl || !ofertaId) return;
-  const pr = pratoDoItem(ofertaId);
+function syncOferta(sl, id) {
+  const ctl = sl.querySelector('.hof-ctl');
+  if (!ctl || !id) return;
+  const pr = pratoDoItem(id);
   if (pr) {   // oferta que é prato (tem opções dentro): abre a página do prato em vez de contador
-    ctl.className = 'oferta-ctl'; ctl.removeAttribute('data-ctrl'); ctl.dataset.q = '';
+    ctl.className = 'oferta-ctl hof-ctl'; ctl.removeAttribute('data-ctrl'); ctl.dataset.q = '';
     ctl.innerHTML = `<button class="btn btn--primary btn--sm ripple" type="button" data-prato="${pr.id}">Escolher</button>`;
     return;
   }
   // contador (− n +) sempre: o + adiciona e o − tira
-  ctl.className = 'gctl oferta-ctl'; ctl.dataset.ctrl = ofertaId; ctl.dataset.q = '-1'; ctl.innerHTML = '';
+  ctl.className = 'gctl oferta-ctl hof-ctl'; ctl.dataset.ctrl = id; ctl.dataset.q = '-1'; ctl.innerHTML = '';
   syncControls();
 }
 function openDrinks(from = 'sheet') {
@@ -4694,20 +4696,21 @@ function startTimer() {
   let end = 0;
   try { end = +sessionStorage.getItem(key) || 0; } catch { /* ignora */ }
   const tick = () => {
-    // oferta com prazo (painel): o cronômetro mostra o tempo que falta para ela acabar
-    const top = PRODS.filter(x => x.oferta && !isBump(x.cat)).sort((x, y) => y.ofEm - x.ofEm)[0];
-    let alvo = top && top.ofAte ? top.ofAte : null;
-    if (!alvo) {  // sem prazo definido: contagem padrão de 20 min por sessão
+    // cada oferta conta até o prazo dela (painel); sem prazo, contagem padrão de 20 min por sessão
+    const sessao = () => {
       if (end - Date.now() <= 0) {
         end = Date.now() + OFERTA_MIN * 60000;
         try { sessionStorage.setItem(key, end); } catch { /* ignora */ }
       }
-      alvo = end;
-    }
-    const left = Math.max(0, Math.round((alvo - Date.now()) / 1000));
-    const d = Math.floor(left / 86400), hh = String(Math.floor(left % 86400 / 3600)).padStart(2, '0'), mm = String(Math.floor(left % 3600 / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
-    const tEl = document.getElementById('ofertaTempo');
-    if (tEl) tEl.textContent = (d ? d + 'd ' : '') + hh + ':' + mm + ':' + ss;
+      return end;
+    };
+    document.querySelectorAll('.hof-tempo').forEach(el => {
+      const p = PRODS.find(x => x.id === Number(el.closest('.hslide--of')?.dataset.of));
+      const alvo = p && p.ofAte ? p.ofAte : sessao();
+      const left = Math.max(0, Math.round((alvo - Date.now()) / 1000));
+      const d = Math.floor(left / 86400), hh = String(Math.floor(left % 86400 / 3600)).padStart(2, '0'), mm = String(Math.floor(left % 3600 / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
+      el.textContent = (d ? d + 'd ' : '') + hh + ':' + mm + ':' + ss;
+    });
   };
   tick();
   setInterval(tick, 1000);
@@ -5699,3 +5702,4 @@ document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
 </html>
+
