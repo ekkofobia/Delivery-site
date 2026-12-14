@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cardápio</title>
   <meta name="description" content="Peça pelo site e finalize pelo WhatsApp.">
-  <meta name="theme-color" content="#f2f4f5">
+  <meta name="theme-color" content="#0f1a38">
+  <script>try{var __tc=localStorage.getItem('bo_canvas');if(__tc)document.querySelector('meta[name="theme-color"]').content=__tc;}catch(e){}</script>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -28,7 +29,7 @@
 
 /* ---------- 1. TOKENS ---------- */
 :root {
-  --canvas: #f2f4f5;
+  --canvas: #0f1a38;
   --white: #ffffff;
   --ink: #000000;
   --border: #ebebeb;
@@ -2644,6 +2645,27 @@ async function rpc(fn, body) {
   return j;
 }
 
+async function buscaCardapio() {
+  const q = `loja_id=eq.${LOJA.id}`;
+  return Promise.all([
+    get(`categorias?select=id,nome,ordem&${q}`),
+    get(`produtos?select=id,categoria_id,nome,preco,descricao,pausado,preco_antes,selo,brinde,oferta,oferta_ate,oferta_em,foto,so_em&${q}`),
+    get(`site_config?select=key,value&${q}`)
+  ]);
+}
+/* atualização ao vivo: o painel avisa pelo canal "cardapio" e o site busca de novo (sem recarregar a página) */
+let cardapioT = null;
+function agendaAtualizaCardapio() { clearTimeout(cardapioT); cardapioT = setTimeout(atualizaCardapio, 500); }
+async function atualizaCardapio() {
+  if (!REMOTO || !LOJA || !LOJA.id) return;
+  if (document.querySelector('.modal.is-open, .sheet.is-open, .overlay.is-open')) { cardapioT = setTimeout(atualizaCardapio, 3000); return; }
+  try {
+    const [cats, prods, cfgs] = await buscaCardapio();
+    CFG = {}; cfgs.forEach(r => { CFG[r.key] = r.value; });
+    montaDados(cats, prods);
+    applyVisual(); renderTitulosTudo(); renderCart(); atualizaLoja(); observeReveals();
+  } catch (e) { /* o próximo aviso tenta de novo */ }
+}
 async function carregarDados() {
   if (!REMOTO) return demo();
   slugAtual = slugDaPagina();
@@ -2652,12 +2674,7 @@ async function carregarDados() {
   const L = lojas[0];
   if (!L) throw new Error('Loja não encontrada');
   LOJA = { id: L.id, nome: L.nome, whatsapp: L.whatsapp };
-  const q = `loja_id=eq.${L.id}`;
-  const [cats, prods, cfgs] = await Promise.all([
-    get(`categorias?select=id,nome,ordem&${q}`),
-    get(`produtos?select=id,categoria_id,nome,preco,descricao,pausado,preco_antes,selo,brinde,oferta,oferta_ate,oferta_em,foto,so_em&${q}`),
-    get(`site_config?select=key,value&${q}`)
-  ]);
+  const [cats, prods, cfgs] = await buscaCardapio();
   CFG = {};
   cfgs.forEach(r => { CFG[r.key] = r.value; });
   montaDados(cats, prods);
@@ -5296,12 +5313,14 @@ function rtConecta() {
   rtWs.onopen = () => {
     rtRetry = 0; rtJoined.clear();
     clearInterval(rtHb); rtHb = setInterval(() => rtSend('phoenix', 'heartbeat', {}), 25000);
+    rtSend('realtime:cardapio', 'phx_join', { config: { broadcast: { self: false }, presence: { key: '' }, postgres_changes: [], private: false } });
     pedidos.filter(p => !FINAIS.includes((p.st || {}).status)).forEach(p => rtJoin(p.ref));
     sincronizaPedidos();                       // estado atual ao (re)conectar
   };
   rtWs.onmessage = e => {
     let m; try { m = JSON.parse(e.data); } catch { return; }
     if (m.event === 'broadcast' && m.payload && m.payload.event === 'status') rtRecebe(m.topic, m.payload.payload);
+    if (m.event === 'broadcast' && m.topic === 'realtime:cardapio' && m.payload && m.payload.event === 'mudou') agendaAtualizaCardapio();
   };
   rtWs.onclose = () => {
     clearInterval(rtHb); rtWs = null; rtJoined.clear();
