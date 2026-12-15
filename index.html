@@ -2683,6 +2683,10 @@ async function carregarDados() {
 /* ===== ANIMAÇÃO DO LOADING: peças empilhadas de baixo para cima (mesmo efeito para todos os tipos) ===== */
 let loaderAtual = null;
 const LOADERS = {"hamburguer": {"vb": "0 0 96 102", "c": ["<g transform=\"translate(0,86)\"><path d=\"M0 0 H96 V10 Q96 16 88 16 H8 Q0 16 0 10 Z\" fill=\"#e2a955\"/></g>", "<g transform=\"translate(0,63)\"><rect x=\"0\" y=\"0\" width=\"96\" height=\"20\" rx=\"10\" fill=\"#5b3a29\"/></g>", "<g transform=\"translate(0,52)\"><rect x=\"-4\" y=\"0\" width=\"104\" height=\"8\" rx=\"3\" fill=\"#f4b942\"/></g>", "<g transform=\"translate(0,39)\"><path d=\"M-2 0 Q5 -6 12 0 T26 0 T40 0 T54 0 T68 0 T82 0 T98 0 V10 H-2 Z\" fill=\"#a3b88c\"/></g>", "<g transform=\"translate(0,0)\"><path d=\"M0 36 C0 12 20 0 48 0 C76 0 96 12 96 36 Z\" fill=\"#e8b56a\"/></g>"]}, "pizza": {"vb": "0 0 96 96", "c": ["<ellipse cx=\"48\" cy=\"84\" rx=\"46\" ry=\"9\" fill=\"#e7e9ee\"/>", "<ellipse cx=\"48\" cy=\"72\" rx=\"42\" ry=\"12\" fill=\"#d9974a\"/>", "<ellipse cx=\"48\" cy=\"68\" rx=\"36\" ry=\"9\" fill=\"#f4c95d\"/>", "<circle cx=\"32\" cy=\"66\" r=\"6\" fill=\"#c0392b\"/><circle cx=\"52\" cy=\"62\" r=\"5.5\" fill=\"#c0392b\"/><circle cx=\"66\" cy=\"70\" r=\"6\" fill=\"#c0392b\"/>"]}, "hotdog": {"vb": "0 0 96 96", "c": ["<rect x=\"0\" y=\"62\" width=\"96\" height=\"16\" rx=\"8\" fill=\"#e0a458\"/>", "<rect x=\"-2\" y=\"48\" width=\"100\" height=\"18\" rx=\"9\" fill=\"#b5472d\"/>", "<path d=\"M4 58 L12 52 L20 58 L28 52 L36 58 L44 52 L52 58 L60 52 L68 58 L76 52 L84 58 L92 52\" fill=\"none\" stroke=\"#f2c230\" stroke-width=\"4\" stroke-linejoin=\"round\"/>", "<rect x=\"0\" y=\"34\" width=\"96\" height=\"16\" rx=\"8\" fill=\"#e0a458\"/>"]}, "bolo": {"vb": "0 0 96 96", "c": ["<ellipse cx=\"48\" cy=\"88\" rx=\"44\" ry=\"6\" fill=\"#e7e9ee\"/>", "<rect x=\"8\" y=\"64\" width=\"80\" height=\"22\" rx=\"4\" fill=\"#b86b3c\"/>", "<rect x=\"8\" y=\"56\" width=\"80\" height=\"9\" rx=\"4.5\" fill=\"#fff3e0\"/>", "<rect x=\"20\" y=\"36\" width=\"56\" height=\"22\" rx=\"4\" fill=\"#c98a52\"/>", "<rect x=\"20\" y=\"29\" width=\"56\" height=\"10\" rx=\"5\" fill=\"#fff3e0\"/>", "<rect x=\"32\" y=\"12\" width=\"32\" height=\"20\" rx=\"4\" fill=\"#b86b3c\"/>", "<rect x=\"32\" y=\"6\" width=\"32\" height=\"9\" rx=\"4.5\" fill=\"#fff3e0\"/>", "<circle cx=\"48\" cy=\"5\" r=\"4.5\" fill=\"#d62e2e\"/>"]}, "prato": {"vb": "0 0 96 96", "c": ["<ellipse cx=\"48\" cy=\"84\" rx=\"46\" ry=\"8\" fill=\"#e7e9ee\"/>", "<path d=\"M8 82 C8 40 26 22 48 22 C70 22 88 40 88 82 Z\" fill=\"#c9ced6\"/>", "<path d=\"M22 66 C24 52 32 42 42 38\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".7\"/>", "<circle cx=\"48\" cy=\"18\" r=\"6\" fill=\"#9aa3b0\"/>"]}, "sorvete": {"vb": "0 0 96 96", "c": ["<path d=\"M26 52 H70 L48 94 Z\" fill=\"#d9a35f\"/><path d=\"M34 60 L52 84 M62 60 L44 84\" stroke=\"#b07a3c\" stroke-width=\"2\" fill=\"none\"/>", "<ellipse cx=\"48\" cy=\"48\" rx=\"28\" ry=\"14\" fill=\"#f2b8c6\"/>", "<circle cx=\"48\" cy=\"32\" r=\"20\" fill=\"#a7e0c4\"/>", "<circle cx=\"48\" cy=\"10\" r=\"5\" fill=\"#d62e2e\"/>"]}};
+const LOGO_EXTRA = {
+  bar: { vb: '0 0 96 96', c: ['<ellipse cx="48" cy="90" rx="30" ry="4" fill="#e7e9ee"/>', '<path d="M26 34H64V80Q64 86 58 86H32Q26 86 26 80Z" fill="#f2c14e"/>', '<path d="M64 42Q80 42 80 56Q80 70 64 70" fill="none" stroke="#f2c14e" stroke-width="7" stroke-linecap="round"/>', '<path d="M24 36Q24 22 36 22Q40 14 48 18Q56 14 60 22Q68 22 66 36Z" fill="#fff3d6"/>', '<circle cx="38" cy="54" r="2.6" fill="#fff3d6" opacity=".8"/><circle cx="50" cy="64" r="2" fill="#fff3d6" opacity=".8"/><circle cx="42" cy="74" r="2.4" fill="#fff3d6" opacity=".8"/>'] },
+  petiscaria: { vb: '0 0 96 96', c: ['<ellipse cx="48" cy="62" rx="42" ry="24" fill="#a86b3c"/>', '<ellipse cx="48" cy="60" rx="37" ry="20" fill="#c48a55"/>', '<line x1="22" y1="74" x2="74" y2="44" stroke="#5b3a29" stroke-width="3" stroke-linecap="round"/>', '<rect x="28" y="52" width="13" height="13" rx="3" fill="#c0392b"/><rect x="44" y="44" width="13" height="13" rx="3" fill="#8e2a1e"/><rect x="58" y="56" width="13" height="13" rx="3" fill="#c0392b"/>', '<path d="M64 14H88Q88 34 76 34Q64 34 64 14Z" fill="#7fa35a"/><rect x="62" y="12" width="28" height="4" rx="2" fill="#5f7d43"/>'] }
+};
 function montaLoader(tipo) {
   const L = LOADERS[tipo] || LOADERS.hamburguer;
   if (loaderAtual === tipo) return;
@@ -2737,6 +2741,16 @@ function applyVisual() {
     r.setProperty('--accent-soft', `color-mix(in srgb, ${c.accent} 22%, transparent)`);
     r.setProperty('--accent-ink', lumi(c.accent) > .5 ? '#000000' : '#ffffff');
     r.setProperty('--shadow-accent', `0 4px 24px color-mix(in srgb, ${c.accent} 45%, transparent)`);
+  }
+  /* ícone do cabeçalho: o escolhido no painel (padrão = hambúrguer original) */
+  const topIco = document.querySelector('.top-ico');
+  if (topIco) {
+    if (!window.__topOrig) window.__topOrig = { html: topIco.innerHTML, vb: topIco.getAttribute('viewBox') };
+    const lg = V.logo || 'hamburguer';
+    const art = (lg !== 'hamburguer' && lg !== 'sem') ? (LOADERS[lg] ? { vb: LOADERS[lg].vb, c: LOADERS[lg].c.join('') } : LOGO_EXTRA[lg]) : null;
+    topIco.style.display = lg === 'sem' ? 'none' : '';
+    if (art) { topIco.setAttribute('viewBox', art.vb); topIco.innerHTML = art.c; }
+    else { topIco.innerHTML = window.__topOrig.html; topIco.setAttribute('viewBox', window.__topOrig.vb); }
   }
   const nome = V.nome || LOJA.nome || 'Cardápio';
   document.title = nome + ' | Cardápio';
