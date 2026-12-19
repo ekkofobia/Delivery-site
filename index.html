@@ -2052,6 +2052,71 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
 .sec-al--linhas.sec-al--r::before { display: block; margin-right: 12px; }
 .sec-al--linhas.sec-al--c::before { display: block; margin-right: 12px; }
 .sec-al--linhas.sec-al--c::after { display: block; margin-left: 12px; }
+.sec-al.sec-vazio::before, .sec-al.sec-vazio::after { display: none !important; }
+.sec-al.sec-vazio { min-height: 0; }
+/* carrossel de itens: deslize na horizontal; proporção vem do painel (--carr-ar) */
+.carr{margin:14px 0}
+.carr__track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carr__track::-webkit-scrollbar{display:none}
+.carr__slide{position:relative;flex:0 0 min(86%,520px);aspect-ratio:var(--carr-ar,16 / 9);border:0;padding:0;margin:0;border-radius:16px;overflow:hidden;background:#e9e6e1;scroll-snap-align:start;cursor:pointer;text-align:left;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.carr__slide:active{transform:scale(.98)}
+.carr__slide img{width:100%;height:100%;object-fit:cover;display:block}
+.carr__cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+.carr__cap b{font-size:15px;line-height:1.2}
+.carr__cap i{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.carr__slide{transition:none}}
+.cupom-box{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(231,84,128,.12);border:1px dashed #e75480;font-size:14px;line-height:1.35}
+.cupom-box small{display:block;margin-top:2px;opacity:.85}
+.cupom-box__cron b{font-variant-numeric:tabular-nums}
+.cupom-box__x{border:0;background:none;font:inherit;font-size:16px;cursor:pointer;padding:4px 6px;color:inherit}
+.cupom-head{display:flex;margin-left:auto;margin-right:10px;min-width:0;max-width:62%}
+.cupom-head[hidden]{display:none}
+.cupom-head__chip{display:flex;align-items:center;gap:6px;min-width:0;padding:5px 5px 5px 12px;border-radius:999px;background:rgba(231,84,128,.16);border:1px dashed #e75480;font-size:13px;line-height:1.2}
+.cupom-head__chip > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cupom-head__chip small{display:block;font-size:11px;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+.cupom-head__chip b{font-variant-numeric:tabular-nums}
+.cupom-head__chip .cupom-box__x{padding:2px 6px;flex:0 0 auto}
+.sum__cupom{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#c2185b;padding-top:4px}
+.sum__cupom[hidden]{display:none}
+.pcard.is-cupom{position:relative;overflow:hidden}
+.pcard.is-cupom::after{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%);animation:cupomShine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes cupomShine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion: reduce){.pcard.is-cupom::after{display:none}}
+.sparkle{position:absolute;top:-6px;right:-6px;width:20px;height:20px;color:#ffd54a;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,213,74,.9));animation:estrela 1.4s ease-in-out infinite}
+.sparkle[hidden]{display:none}
+.sparkle svg{width:100%;height:100%;fill:currentColor;display:block}
+.chat-dot.chat-star{position:absolute;top:-8px;right:-8px;width:22px;height:22px;padding:0;border:0;background:none;box-shadow:none;color:#ffd54a;filter:drop-shadow(0 0 4px rgba(255,213,74,.9));animation:estrela 1.4s ease-in-out infinite}
+.chat-dot.chat-star[hidden]{display:none}
+.chat-dot.chat-star svg{width:100%;height:100%;fill:currentColor;display:block}
+.track-shortcuts > .track-sc--chat .chat-dot.chat-star{width:20px;height:20px;border:0;top:-8px;right:-8px}
+@keyframes estrela{0%,100%{transform:scale(.8) rotate(0deg);opacity:.55}50%{transform:scale(1.15) rotate(18deg);opacity:1}}
+@media (prefers-reduced-motion: reduce){.sparkle,.chat-dot.chat-star{animation:none}}
+.track-map-off{height:100%;min-height:220px;display:grid;place-content:center;gap:6px;text-align:center;padding:20px;background:#fff;color:#444;font-size:15px;line-height:1.4}
+.track-map-off p{margin:0}
+.sum__cupom, .sum__cupom dt, .sum__cupom dd, .sum__cupom b{color:#fff !important}
+.chat-aviso{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:400;width:calc(min(92vw,420px) * .75);box-sizing:border-box;padding:12px 14px;overflow:hidden;position:fixed;border-radius:16px;background:rgba(24,14,14,.94);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35);display:grid;gap:2px;text-align:left;font-size:14px;line-height:1.3;touch-action:pan-y;user-select:none;opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-160%);transition:transform .32s cubic-bezier(.23,1,.32,1),opacity .32s ease}
+.chat-aviso[hidden]{display:none}
+.chat-aviso.is-in{opacity:1;transform:translate(calc(-50% + var(--dx,0px)),0)}
+.chat-aviso.is-out{opacity:0}
+.chat-aviso b{font-size:16px;font-weight:700;line-height:1.25}
+.chat-aviso span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-aviso.is-jogo{width:calc(min(92vw,420px) * .75 * .4);padding:8px 10px;font-size:10px;border-radius:12px}
+.chat-aviso.is-jogo b{font-size:11px}
+@media (prefers-reduced-motion: reduce){.chat-aviso{transition:opacity .2s ease}}
+.chat-aviso span{font-size:14px;line-height:1.3}
+.chat-aviso .av-txt{display:grid;gap:2px;min-width:0}
+.chat-aviso.is-st{display:flex;align-items:center;gap:12px}
+.chat-aviso.is-st .av-txt b{font-size:15px;font-weight:700}
+.chat-aviso.is-st .av-txt span{font-size:12px;opacity:.9}
+.chat-aviso .av-ico{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7)}
+.chat-aviso .av-svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat-aviso.av-azul{background:#e3e6fb;color:#2f3bbf}
+.chat-aviso.av-verde{background:#d6f5e8;color:#1f7a4d}
+.chat-aviso.av-amarelo{background:#fff1b8;color:#8a6200}
+.chat-aviso.av-rosa{background:#fde3f0;color:#c21f78}
+.chat-aviso .av-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#e75480;transform-origin:left center;animation:avBar linear forwards}
+@keyframes avBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion: reduce){.chat-aviso .av-bar{animation:none;transform:scaleX(0)}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -2162,6 +2227,7 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
   <section class="sheet sheet--full" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <header class="sheet__head">
       <h2 id="sheetTitle">Sua sacola</h2>
+      <div class="cupom-head" id="cupomHead" hidden></div>
       <button class="icon-btn icon-btn--sm ripple" type="button" data-close-cart aria-label="Fechar sacola">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -2244,6 +2310,7 @@ body:has(#mBairro.is-open) #ovModal { backdrop-filter: blur(8px); -webkit-backdr
         <dl class="sum">
           <div><dt>Subtotal</dt><dd id="sumSub">R$ 0,00</dd></div>
           <div><dt>Entrega</dt><dd id="sumFee">R$ 0,00</dd></div>
+          <div class="sum__cupom" id="sumCupom" hidden><dt>Cupom: <b id="sumCupomNome"></b></dt><dd>Economizou <b id="sumEcon"></b></dd></div>
           <div class="sum__total"><dt>Total</dt><dd id="sumTotal">R$ 0,00</dd></div>
         </dl>
       </div>
@@ -2465,7 +2532,12 @@ const ico = (name, cls = 'ico') =>
 const ICONES = [{"id": "hamburguer", "nome": "Hambúrguer", "aba": "Lanches", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path fill-rule=\"evenodd\" d=\"M24 7C13.5 7 7 12.2 6.5 18.5h35C41 12.2 34.5 7 24 7Zm-6.5 5.5a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm6.5-1.5a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm6.5 1.5a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM14 15.5a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm20 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z\" />\n  <path d=\"M5.5 21.2c2.2-1.8 4.4 1.2 6.5 0s4.2-1.5 6.2 0 4 1.2 5.8 0 4-1.5 5.8 0 4 1.2 6.2 0 4-1.5 6.5 0c1.4 1 1 3-.8 3.2-2.2.3-4.2-1.2-6.2 0s-4 1.5-6 0-3.8-1.2-5.5 0-3.8 1.5-5.8 0-4-1.2-6.2 0-4.5 1.2-6.5 0c-1.8-.8-1.8-2.2 0-3.2Z\" />\n  <path d=\"M6.5 27.5h35a2.5 2.5 0 0 1 0 5h-35a2.5 2.5 0 0 1 0-5Z\" />\n  <path d=\"M8 35h32v1.5c0 2.5-2.5 4.5-6 4.5H14c-3.5 0-6-2-6-4.5V35Z\" /></g>"}, {"id": "hotdog", "nome": "Hot-dog", "aba": "Lanches", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><g transform=\"rotate(-18 24 24)\">\n    <path d=\"M9 17.5c0-3.8 6-6.5 15-6.5s15 2.7 15 6.5H9Z\" />\n    <path fill-rule=\"evenodd\" d=\"M6.5 19.8h35a3.7 3.7 0 0 1 0 7.4h-35a3.7 3.7 0 0 1 0-7.4Zm3.8 4.7c1.6-1.4 2.8-1.4 4.4 0 1.4 1.2 3 1.2 4.4 0 1.6-1.4 2.8-1.4 4.4 0 1.4 1.2 3 1.2 4.4 0 1.6-1.4 2.8-1.4 4.4 0 1.4 1.2 3 1.2 4.4 0 .6-.5.7-1.4.2-2-.5-.6-1.4-.7-2-.2-.5.5-1.2.5-1.7 0-1.6-1.4-4.2-1.4-5.8 0-.5.5-1.2.5-1.7 0-1.6-1.4-4.2-1.4-5.8 0-.5.5-1.2.5-1.7 0-1.6-1.4-4.2-1.4-5.8 0-.6.5-.7 1.4-.2 2 .5.6 1.4.7 2 .2Z\" />\n    <path d=\"M9 29.5h30c0 4-6 6.5-15 6.5s-15-2.5-15-6.5Z\" />\n  </g></g>"}, {"id": "pizza", "nome": "Pizza", "aba": "Lanches", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M26 7.5c5.5 2.5 10.2 7.2 12.8 12.8l-3.2 2.4C33 17.8 29 13.8 23.6 10.7L26 7.5Z\" />\n  <path fill-rule=\"evenodd\" d=\"M22.2 12.8L7.5 39.5l26.7-14.7c-2.5-4.8-6.8-9.2-12-12ZM19 25.5a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Zm6.5 1.5a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Zm-9 5.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z\" /></g>"}, {"id": "sanduiche", "nome": "Sanduíche", "aba": "Lanches", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M23.5 9L7 19.5c-1.2.8-.6 2.5.8 2.5h31.4c1.4 0 2-1.7.8-2.5L23.5 9Z\" />\n  <path d=\"M6.5 24.5c2.2-1.5 4.2 1.2 6.5 0s4.2-1.5 6.5 0 4.2 1.2 6.5 0 4.2-1.5 6.5 0 4.2 1.2 6.5 0 3.5-1 4.5.2c.8.9.2 2.3-1 2.3H6.5c-1.2 0-1.8-1.4-1-2.3.5-.6.8-.4 1-.2Z\" />\n  <path d=\"M16 29.5l5 5 5-5H16Z\" />\n  <path d=\"M7 29.5h7l7 6.5 7-6.5h13v6.5c0 1.7-1.3 3-3 3H10c-1.7 0-3-1.3-3-3v-6.5Z\" /></g>"}, {"id": "taco", "nome": "Taco", "aba": "Lanches", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M10.5 22c1.5-3 4.2-4.2 6.5-2.5 1.8-3 5.2-3 7 0 1.8-3 5.2-3 7 0 2.3-1.7 5-.5 6.5 2.5-9-2-18-2-27 0Z\" />\n  <path fill-rule=\"evenodd\" d=\"M6 34.5c0-9.5 7.5-15.5 18-15.5s18 6 18 15.5c0 1.7-1.3 3-3 3H9c-1.7 0-3-1.3-3-3Zm10.5-6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm7.5 3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm7.5-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z\" /></g>"}, {"id": "wrap", "nome": "Wrap", "aba": "Lanches", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><g transform=\"rotate(32 24 24)\">\n    <path d=\"M17.5 13c1.5-2.8 4-3 5.8-1.2 1.8-2 4.5-2 6 0 1.8-.5 3.5 1 2.8 3.2-4.8-1.5-9.8-1.5-14.6-2Z\" />\n    <path fill-rule=\"evenodd\" d=\"M16 16.5c5.2 2 10.8 2 16 0l-1.5 20.5c-.2 2.5-3 4-6.5 4s-6.3-1.5-6.5-4L16 16.5Zm3.5 7.2 10.2 3.8-.6 2.1-10.2-3.8.6-2.1Zm9.8 6.5-9.5 3.6.6 2.1 9.5-3.6-.6-2.1Z\" />\n  </g></g>"}, {"id": "batata", "nome": "Batata frita", "aba": "Lanches", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M13 18l-1-9.5 3.8-.5 1 10H13ZM18.5 18l.5-12.5 4 .2-.5 12.3h-4ZM24.5 18l2-11.5 3.8.8-2 10.7h-3.8ZM30 18.5l3.5-8 3.2 1.5-3.2 7-3.5-.5Z\" />\n  <path fill-rule=\"evenodd\" d=\"M10.5 20c8.5 3 18.5 3 27 0l-3 21H13.5l-3-21Zm13.5 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z\" /></g>"}, {"id": "frango", "nome": "Frango", "aba": "Lanches", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path fill-rule=\"evenodd\" d=\"M10.5 12.5c5.2-4.2 13-2.5 17 3.8 2.2 3.5 2.8 7 4.2 9.5l3.8 2.2a3.2 3.2 0 1 1-2.6 5.6 3.2 3.2 0 1 1-5.4-3.2l-.8-3.8c-3.5-1.2-8.8.2-13.5-2.5-5.8-3.2-7.2-8.2-2.7-11.6Zm4.2 4.5a1.5 1.5 0 0 1 2.1-.2c1.2 1 2.8 1.2 4.2.5a1.5 1.5 0 0 1 1.4 2.6c-2.3 1.2-5 .9-7.2-.8a1.5 1.5 0 0 1-.5-2.1Z\" /></g>"}, {"id": "churrasco", "nome": "Churrasco", "aba": "Lanches", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M17 12c-1.2-2 1.2-3.5 0-5.5h2.5c1.2 2-1.2 3.5 0 5.5H17ZM23.5 11c-1.2-2 1.2-3.5 0-5.5H26c1.2 2-1.2 3.5 0 5.5h-2.5ZM30 12c-1.2-2 1.2-3.5 0-5.5h2.5c1.2 2-1.2 3.5 0 5.5H30Z\" />\n  <path fill-rule=\"evenodd\" d=\"M10.5 19.5c4-4.8 11.5-6.2 19-4.2 6.8 1.8 10.5 5.5 10 10.8-.4 4.5-4 7-9.5 7.5-5.5.5-10 2.5-14.5 1.5-6-1.4-8.5-9.5-5-15.6Zm4.5 6.8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm6.2-5.3 4.8 4.8-1.8 1.8-4.8-4.8 1.8-1.8Zm6.5-.5 4.2 4.2-1.8 1.8-4.2-4.2 1.8-1.8Z\" />\n  <path d=\"M8.5 32.5c1.2 4 4.5 6.5 9.5 7.2 4.5.6 8-1.2 12.5-1.2 5.2 0 8.5-2 9-5.5-1 2.2-4.2 3.5-8.8 3.5-4.8 0-9.2 1.8-13.5 1-4-.7-7-2.2-8.7-5Z\" /></g>"}, {"id": "combo", "nome": "Combo", "aba": "Lanches", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M14 14.5l2.5-7 4-1.2.6 2.2-3 .9-1.8 5.1H14Z\" />\n  <path d=\"M7.5 16h13l-.6 2.5H8.1L7.5 16Z\" />\n  <path fill-rule=\"evenodd\" d=\"M8.5 20h11l-1.8 19H10.3L8.5 20Zm5.5 10.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z\" />\n  <path d=\"M22.5 26.5c0-4.2 4-7 9-7s9 2.8 9 7h-18Z\" />\n  <path d=\"M22 29h19a1.5 1.5 0 0 1 0 3H22a1.5 1.5 0 0 1 0-3Z\" />\n  <path d=\"M23 34.5h17v1.5c0 1.7-1.5 3-3.5 3h-10c-2 0-3.5-1.3-3.5-3v-1.5Z\" /></g>"}, {"id": "prato", "nome": "Prato", "aba": "Pratos", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path fill-rule=\"evenodd\" d=\"M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36Zm0 5a13 13 0 1 0 0 26 13 13 0 0 0 0-26Z\" />\n  <path fill-rule=\"evenodd\" d=\"M24 13.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm-5.5 6a7.5 7.5 0 0 1 8-2.2 1.2 1.2 0 1 1-.8 2.2 5 5 0 0 0-5.4 1.5 1.2 1.2 0 1 1-1.8-1.5Z\" /></g>"}, {"id": "talher", "nome": "Talheres", "aba": "Pratos", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M12.5 7h2v9h1.8V7h2v9h1.8V7h2v10c0 2.5-1.5 4.2-3.8 4.8V41h-2.5V21.8c-2.3-.6-3.3-2.3-3.3-4.8V7Z\" />\n  <path d=\"M31.5 7c3.8 1.5 5.5 6 5.5 12 0 3.2-1 6-2.8 7.5V41h-3V7h.3Z\" /></g>"}, {"id": "sopa", "nome": "Sopa", "aba": "Pratos", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M17 13c-1.2-2 1.2-3.5 0-5.5h2.4c1.2 2-1.2 3.5 0 5.5H17ZM23 12c-1.2-2 1.2-3.5 0-5.5h2.4c1.2 2-1.2 3.5 0 5.5H23ZM29 13c-1.2-2 1.2-3.5 0-5.5h2.4c1.2 2-1.2 3.5 0 5.5H29Z\" />\n  <path fill-rule=\"evenodd\" d=\"M24 15.5c-9.5 0-17 2.2-17 4.8 0 7.5 7 14 17 14s17-6.5 17-14c0-2.6-7.5-4.8-17-4.8Zm0 2.5c7.5 0 13.5 1.2 13.5 2.5S31.5 23 24 23s-13.5-1.2-13.5-2.5S16.5 18 24 18Zm-5 3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm6 .8a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z\" />\n  <path d=\"M15 36.5h18c0 2-3.5 3.5-9 3.5s-9-1.5-9-3.5Z\" /></g>"}, {"id": "panela", "nome": "Panela", "aba": "Pratos", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M18.5 11.5c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8h-2.2ZM27.5 11.5c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8h-2.2Z\" />\n  <path d=\"M21 13.5h6v2.2h-6v-2.2Z\" />\n  <path d=\"M9.5 19c0-2 6.5-3.2 14.5-3.2s14.5 1.2 14.5 3.2H9.5Z\" />\n  <path d=\"M5.5 22h4v3.2h-4V22ZM38.5 22h4v3.2h-4V22Z\" />\n  <path fill-rule=\"evenodd\" d=\"M10.5 21.5h27V36a4 4 0 0 1-4 4h-19a4 4 0 0 1-4-4V21.5Zm4.5 4.2v9h2.2v-9H15Zm4.5 0v9h2.2v-9h-2.2Z\" /></g>"}, {"id": "peixe", "nome": "Peixe", "aba": "Pratos", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path fill-rule=\"evenodd\" d=\"M6.5 24.5C13 15 24 13.5 32.5 20.5L41 14v21l-8.5-6.5C24 35.5 13 34 6.5 24.5Zm6-1.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm5-4.7c2 3.8 2 9.2 0 13h2.4c1.8-4 1.8-9 0-13h-2.4Zm5 2c1.2 2.8 1.2 6.2 0 9h2.2c1.2-3 1.2-6 0-9h-2.2Z\" /></g>"}, {"id": "massa", "nome": "Massa", "aba": "Pratos", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M16.5 12c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8h-2.2ZM22.8 11c-1-1.8 1-3 0-4.8H25c1 1.8-1 3 0 4.8h-2.2ZM29.2 12c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8h-2.2Z\" />\n  <path fill-rule=\"evenodd\" d=\"M10 26.5c0-7.5 6.2-12.5 14-12.5s14 5 14 12.5H10Zm4.5-2.2c1.8-4.2 5.2-6.5 9.5-6.5s7.7 2.3 9.5 6.5h-2.6c-1.5-2.8-4-4.2-6.9-4.2s-5.4 1.4-6.9 4.2h-2.6Zm4.8 0c1-1.8 2.6-2.8 4.7-2.8s3.7 1 4.7 2.8h-9.4Z\" />\n  <path d=\"M6.5 29h35c0 4.2-5 9-11 9.8H17.5C11.5 38 6.5 33.2 6.5 29Z\" /></g>"}, {"id": "salada", "nome": "Salada", "aba": "Pratos", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path fill-rule=\"evenodd\" d=\"M15.5 22.5c-4-1.5-6-5.5-4-9 2.5-4 8-3.5 10.5.5 1.5-4.5 6.5-6 10-3 3 2.5 3.5 7 1.5 10.5-1.5-2-4-2.5-6-1.2-2.5-1.5-5.5-1-7.5 1.2-1.5-.8-3-.5-4.5 1Zm4.5-6.5 2 4.5h2l-2-4.5h-2Z\" />\n  <circle cx=\"33.5\" cy=\"18.5\" r=\"4\" />\n  <path d=\"M7 24.5h34c0 7.5-6 13-13.5 14.2H20.5C13 37.5 7 32 7 24.5Z\" />\n  <path d=\"M16 40h16v2H16v-2Z\" /></g>"}, {"id": "arroz", "nome": "Arroz", "aba": "Pratos", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M17 11.5c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8H17ZM23 10.5c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8H23ZM29 11.5c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8H29Z\" />\n  <path fill-rule=\"evenodd\" d=\"M9.5 24c0-5.8 4.8-10.5 9.5-11 1.5-1.2 3.2-1.8 5-1.8s3.5.6 5 1.8c4.7.5 9.5 5.2 9.5 11h-29Zm7-5.5 2.5-1 .8 1.8-2.5 1-.8-1.8Zm6-2.5h2.8v2h-2.8v-2Zm6.5 3.2 2.2 1.4-1.1 1.7-2.2-1.4 1.1-1.7Z\" />\n  <path d=\"M7 26.5h34c0 7.5-6 13-13.5 14.2H20.5C13 39.5 7 34 7 26.5Z\" />\n  <path d=\"M16.5 41.5h15v2h-15v-2Z\" /></g>"}, {"id": "vegetariano", "nome": "Vegetariano", "aba": "Pratos", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M22.5 24h3v17h-3V24Z\" />\n  <path fill-rule=\"evenodd\" d=\"M23.5 26.5C14.5 26.5 9 21 9 12c9 0 14.5 5.5 14.5 14.5Zm-8-9.5 4 4-1.6 1.6-4-4 1.6-1.6Z\" />\n  <path fill-rule=\"evenodd\" d=\"M24.5 22.5C33.5 22.5 39 17 39 8c-9 0-14.5 5.5-14.5 14.5Zm8-9.5-4 4 1.6 1.6 4-4-1.6-1.6Z\" /></g>"}, {"id": "bowl", "nome": "Bowl", "aba": "Pratos", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M29 19l8-11 2.2 1.6-7.2 9.8L29 19ZM33.5 20l8-8 1.8 1.8-6.8 6.8-3-.6Z\" />\n  <path d=\"M10.5 20.5c1-3.5 4-5.5 7.5-4.8 2-2.2 5.5-2.2 7.5 0 3.5-.7 6.5 1.3 7.5 4.8h-22.5Z\" />\n  <path d=\"M7 22.5h34c0 8.5-6.2 15-14 16.2h-6C13.2 37.5 7 31 7 22.5Z\" />\n  <path d=\"M16 40h16v2.2H16V40Z\" /></g>"}, {"id": "refri", "nome": "Refrigerante", "aba": "Bebidas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M22.5 13l2.2-6.8 5.8-1.7.8 2.4-4.5 1.3-1.6 4.8h-2.7Z\" />\n  <path d=\"M11.5 14.5h25v3.5h-25v-3.5Z\" />\n  <path fill-rule=\"evenodd\" d=\"M13.5 19.8h21L32 41H16l-2.5-21.2Zm3 5.7h15v4.5h-15v-4.5Z\" /></g>"}, {"id": "chopp", "nome": "Chopp", "aba": "Bebidas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M12.5 16.5c-2.5 0-4-2-3-4.5.8-1.8 2.8-2.6 4.5-1.8 1.4-2.5 4.5-3.2 6.8-1.8 2.4-1.4 5.5-.7 6.8 1.8 1.8-.8 3.8 0 4.5 1.8 1 2.5-.5 4.5-3 4.5h-16.6Z\" />\n  <path fill-rule=\"evenodd\" d=\"M11.5 18.5h20v19a3 3 0 0 1-3 3h-14a3 3 0 0 1-3-3v-19Zm4.5 4.5v12h2.5V23H16Zm5 0v12h2.5V23H21Zm5 0v12h2.5V23H26Z\" />\n  <path d=\"M31.5 21h4.5a3.5 3.5 0 0 1 3.5 3.5v7A3.5 3.5 0 0 1 36 35h-4.5v-3H36v-8h-4.5v-3Z\" /></g>"}, {"id": "cafe", "nome": "Café", "aba": "Bebidas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M16 12.5c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8H16ZM22 11.5c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8H22ZM28 12.5c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8H28Z\" />\n  <path d=\"M9.5 16h23v10a10 10 0 0 1-10 10h-3a10 10 0 0 1-10-10V16Z\" />\n  <path d=\"M32.5 18.5h3a3.5 3.5 0 0 1 0 7h-3v-2.5h2.8a1 1 0 0 0 0-2h-2.8v-2.5Z\" />\n  <path d=\"M7.5 38.5h27c0 2-4 3.5-13.5 3.5S7.5 40.5 7.5 38.5Z\" /></g>"}, {"id": "suco", "nome": "Suco", "aba": "Bebidas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M22.5 14l4.5-8.5 5-1.5.7 2.2-4 1.2-3.5 6.6h-2.7Z\" />\n  <path fill-rule=\"evenodd\" d=\"M34 11a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z\" />\n  <path fill-rule=\"evenodd\" d=\"M13.5 16h17l-2.5 25H16l-2.5-25Zm3 4.5 1.8 16h7.4l1.8-16h-11Z\" />\n  <path d=\"M18.2 26.5c2.2-1.2 4.2 1 6.5 0 1.8-.8 3.2-.5 4.3.2l-.9 9.3h-8.8l-1.1-9.5Z\" /></g>"}, {"id": "garrafa", "nome": "Garrafa", "aba": "Bebidas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M20.5 6h7v3.2h-7V6Z\" />\n  <path fill-rule=\"evenodd\" d=\"M21 10.5h6v4.2l4.5 4.8V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3V19.5l4.5-4.8v-4.2ZM19 23h10v10H19V23Z\" /></g>"}, {"id": "cerveja", "nome": "Cerveja", "aba": "Bebidas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M20.5 6h7v2.8h-7V6Z\" />\n  <path fill-rule=\"evenodd\" d=\"M21.5 10h5v5.5l4 5.5v18a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3V21l4-5.5V10Zm-1.5 13h8v10h-8V23Z\" /></g>"}, {"id": "drink", "nome": "Drinks", "aba": "Bebidas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M24 20l8-11 2 1.5-7 9.5h-3Z\" />\n  <path fill-rule=\"evenodd\" d=\"M9.5 14h29L25.5 29v10.5H31V42H17v-2.5h5.5V29L9.5 14Zm14 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z\" /></g>"}, {"id": "agua", "nome": "Água", "aba": "Bebidas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path fill-rule=\"evenodd\" d=\"M24 6.5S12.5 19.5 12.5 28a11.5 11.5 0 0 0 23 0C35.5 19.5 24 6.5 24 6.5Zm-6 21a6.5 6.5 0 0 0 5.5 6 1.3 1.3 0 1 1-.4 2.6 9 9 0 0 1-7.7-8.4 1.3 1.3 0 1 1 2.6-.2Z\" /></g>"}, {"id": "milkshake", "nome": "Milk-shake", "aba": "Bebidas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M25.5 13.5l3-7.5 4.5-1.2.6 2.2-3.4.9-2.2 5.6h-2.5Z\" />\n  <circle cx=\"24\" cy=\"9.5\" r=\"2.6\" />\n  <path d=\"M13 20c0-4.2 4.8-7 11-7s11 2.8 11 7H13Z\" />\n  <path fill-rule=\"evenodd\" d=\"M12.5 22h23l-3 14.5H15.5l-3-14.5Zm10 14.5h3v3h4.5V42H18v-2.5h4.5v-3Z\" /></g>"}, {"id": "cha", "nome": "Chá", "aba": "Bebidas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M18 12.5c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8H18ZM25.5 12.5c-1-1.8 1-3 0-4.8h2.2c1 1.8-1 3 0 4.8h-2.2Z\" />\n  <path fill-rule=\"evenodd\" d=\"M9 17h23v7a10.5 10.5 0 0 1-10.5 10.5h-2A10.5 10.5 0 0 1 9 24v-7Zm6.5 0v5.5H14v5h5v-5h-1.5V17h-2Z\" />\n  <path d=\"M32 19.5h3a3.5 3.5 0 0 1 0 7h-3V24h2.8a1 1 0 0 0 0-2H32v-2.5Z\" />\n  <path d=\"M8 37.5h24v2.5H8v-2.5Z\" /></g>"}, {"id": "bolo", "nome": "Bolo", "aba": "Sobremesas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M24 5.5c1.5 1.8 1.5 3.5 0 5-1.5-1.5-1.5-3.2 0-5Z\" />\n  <path d=\"M22.8 11.5h2.4V15h-2.4v-3.5Z\" />\n  <path d=\"M11 20.5a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v3c-1.8 1.5-3.5 1.5-5.2 0s-3.5-1.5-5.2 0-3.5 1.5-5.2 0-3.5-1.5-5.2 0-3.5 1.5-5.2 0v-3Z\" />\n  <path d=\"M11 25.8c1.8 1.5 3.5 1.5 5.2 0s3.5-1.5 5.2 0 3.5 1.5 5.2 0 3.5-1.5 5.2 0 3.5 1.5 5.2 0V36H11V25.8Z\" />\n  <path d=\"M7.5 38.5h33v2.5h-33v-2.5Z\" /></g>"}, {"id": "sorvete", "nome": "Sorvete", "aba": "Sobremesas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M24 7c2.2 2 1 4.5-1.5 5.5-2.5 1-4.5 2.5-4.5 4.5h13c0-2.5-2-4-4.5-4.8-2-.6-1.5-2.8-2.5-5.2Z\" />\n  <path d=\"M15.5 19c-2 0-3 1.5-2 3.2.8 1.3 2.2 1.8 4 1.8h13c1.8 0 3.2-.5 4-1.8 1-1.7 0-3.2-2-3.2h-17Z\" />\n  <path d=\"M14.5 26h19v3h-19v-3Z\" />\n  <path d=\"M16.5 31h15l-2.5 11h-10l-2.5-11Z\" /></g>"}, {"id": "cupcake", "nome": "Cupcake", "aba": "Sobremesas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><circle cx=\"24\" cy=\"8.5\" r=\"2.5\" />\n  <path d=\"M13 24c-2.5 0-4-2-3-4.2.8-1.8 2.8-2.6 4.8-2 1-3.2 4.5-5.2 9.2-5.2s8.2 2 9.2 5.2c2-.6 4 .2 4.8 2 1 2.2-.5 4.2-3 4.2H13Z\" />\n  <path fill-rule=\"evenodd\" d=\"M12.5 26h23l-3 15h-17l-3-15Zm5.5 3 1.2 9h2l-1.2-9h-2Zm10 0-1.2 9h2l1.2-9h-2Z\" /></g>"}, {"id": "donut", "nome": "Donut", "aba": "Sobremesas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path fill-rule=\"evenodd\" d=\"M24 7a17 17 0 1 0 0 34 17 17 0 0 0 0-34Zm0 11.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM16.5 15l2.2 1.5-1.2 1.8-2.2-1.5 1.2-1.8Zm7.5-3.5h2.5v2.2H24v-2.2Zm6.5 3 2.2 1.5-1.2 1.8-2.2-1.5 1.2-1.8ZM10.2 26.5c2 2.2 4.5 2 6.5.2 1.8-1.5 3.8 1.5 5.8.2 2-1.5 4 1.5 6 .2 2-1.5 4.5 1.8 6.8-.5.8-.8 1.8 0 1.4 1.2A13.5 13.5 0 0 1 24 37.5a13.5 13.5 0 0 1-14-10c-.3-1 .5-1.8 1.2-1Z\" /></g>"}, {"id": "pudim", "nome": "Pudim", "aba": "Sobremesas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M16 14h16l1.5 5.5c-2 2-4 2-5.8.2-1.8-1.8-3.8-1.8-5.6 0s-3.8 1.8-6.1-.2L16 14Z\" />\n  <path d=\"M13 21.5c2.2 2 4.2 2 6 .2 1.8-1.8 3.8-1.8 5.6 0s3.8 1.8 6-.2c.5 0 1.5 0 2.5-.5l3.4 11.5H11.5l3.4-11.5c.8.5 1.5.5 1.9.5Z\" />\n  <path d=\"M7.5 35h33c0 3-7.4 5-16.5 5S7.5 38 7.5 35Z\" /></g>"}, {"id": "torta", "nome": "Torta", "aba": "Sobremesas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M8.5 23L32 11.5c3.5 2 6 5.5 6.5 11.5H8.5Z\" />\n  <circle cx=\"24\" cy=\"14\" r=\"2.5\" />\n  <path d=\"M8.5 25.5h30v5h-30v-5Z\" />\n  <path d=\"M8.5 32.5h30v5.5h-30v-5.5Z\" /></g>"}, {"id": "picole", "nome": "Picolé", "aba": "Sobremesas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path fill-rule=\"evenodd\" d=\"M15.5 14.5a8.5 8.5 0 0 1 17 0v15a2.5 2.5 0 0 1-2.5 2.5H18a2.5 2.5 0 0 1-2.5-2.5v-15Zm3.5 0v12h2.5v-12H19Zm6 0v12h2.5v-12H25Z\" />\n  <path d=\"M21 34h6v6.5a3 3 0 0 1-6 0V34Z\" /></g>"}, {"id": "chocolate", "nome": "Chocolate", "aba": "Sobremesas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path d=\"M13 7h9.5v6H13V7ZM25.5 7H35v6h-9.5V7ZM13 15.5h9.5v6H13v-6ZM25.5 15.5H35v5l-9.5 1.5v-6.5Z\" />\n  <path d=\"M12 26l24-4.5V40H12V26Z\" /></g>"}, {"id": "cookie", "nome": "Biscoito", "aba": "Sobremesas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path fill-rule=\"evenodd\" d=\"M24 8c1.5 0 3 .2 4.3.7a4.5 4.5 0 0 0 5.5 5.5 4.5 4.5 0 0 0 5.5 5.5c.5 1.3.7 2.8.7 4.3a16 16 0 1 1-16-16Zm-5.5 10.5a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Zm8.5 5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm-9 5.5a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Zm8.5 3.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z\" /></g>"}, {"id": "brigadeiro", "nome": "Brigadeiro", "aba": "Sobremesas", "p": "<g fill=\"currentColor\" stroke=\"none\" transform=\"scale(0.5)\"><path fill-rule=\"evenodd\" d=\"M14 25a10 10 0 1 1 20 0H14Zm5-5.5 2.2 1.2-1 1.8-2.2-1.2 1-1.8Zm6.5-.5 2 1.5-1.2 1.6-2-1.5 1.2-1.6ZM22 22.5h2.5v2H22v-2Z\" />\n  <path fill-rule=\"evenodd\" d=\"M11.5 27.5h25L33 41H15l-3.5-13.5Zm6 2.5 1.5 8.5h2L19.5 30h-2Zm6 0v8.5h2V30h-2Zm6 0-1.5 8.5h2L31.5 30h-2Z\" /></g>"}];
 const ICONES_ABAS = ["Lanches", "Pratos", "Bebidas", "Sobremesas"];
 const secIcone = id => { const i = ICONES.find(x => x.id === id); return i ? `<span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i.p}</svg></span>` : ''; };
-const CRIAR_SITE = { url: 'https://wa.me/5574988534600?text=' + encodeURIComponent('Oi! Quero criar um site de delivery igual ao do Burgue.Jua.'), texto: 'Criar meu site' };
+const CRIAR_SITE = { texto: 'Criar meu site' };
+function criarSiteUrl() {
+  const n = String(((CFG.site_visual || {}).nome) || LOJA.nome || '').trim();
+  const txt = n ? 'Oi! Quero criar um site de delivery igual ao do ' + n + '.' : 'Oi! Quero criar um site de delivery.';
+  return 'https://wa.me/5574988534600?text=' + encodeURIComponent(txt);
+}
 
 /* ===== 2. HELPERS ===== */
 const $ = (s, c = document) => c.querySelector(s);
@@ -2475,7 +2547,8 @@ const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hl = s => esc(s).replace(/\/([^\/]+)\//g, '<span class="free">$1</span>').replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/@([^@]+)@/g, '<span class="yuyu">$1</span>').replace(/\r?\n+/g, '<br>');   // quebra de linha: uma por Enter, sem quebra dupla; /texto/ amarelo, *texto* negrito, @texto@ fonte Yuyu Short
 /* títulos das seções: texto vindo do painel (Títulos) + alinhamento e linhas laterais */
-const secNome = nome => { const o = ((CFG.titulos || {}).nomes || {})[nome]; return o && o.t ? hl(o.t) : esc(nome); };
+const secNome = nome => { const o = ((CFG.titulos || {}).nomes || {})[nome]; const t = o && o.t ? o.t : nome; return String(t || '').trim() ? (o && o.t ? hl(o.t) : esc(nome)) : ''; };
+const secVazioCls = nome => (String(secNome(nome)).trim() ? '' : ' sec-vazio');
 const secAlCls = () => { const T = CFG.titulos || {}; const al = ['c', 'r'].includes(T.secAl) ? T.secAl : 'l'; return 'sec-al--' + al + (T.secLinhas ? ' sec-al--linhas' : ''); };
 const brandHTML = n => esc(n || 'Cardápio').split('.').join('<span>.</span>');
 const nomeEmLinhas = n => {   // 3+ palavras: "Marmita da" / "Silvana"; 1-2 palavras: uma por linha
@@ -2515,6 +2588,7 @@ let CFG = {};                       // site, site_visual, titulos, entrega, bair
 let MARCA_FECHADA = false;          // categoria "__loja_fechada" (fechamento manual pelo painel)
 let FECHADA = false;
 let cart = {};                      // { idProduto: quantidade }
+let CART_OK = false;                // só guarda o carrinho depois de carregar o cardápio
 let mode = 'entrega', pay = 'Pix', troco = null;
 let lastAdded = null, drinksSeen = false, drinksFrom = 'sheet';
 
@@ -2574,18 +2648,39 @@ function cupomAplicaPrecos() {
     p.preco = v != null && v !== '' ? Number(v) : p.precoBase;
   });
 }
+/* cupom de % tem validade (fim, data e hora local) e valor mínimo; só um cupom por pedido */
+const cupomVencido = c => !!(c && c.tipo === 'pct' && c.fim && Date.parse(c.fim) <= Date.now());
+function cupomPct(bruto) {
+  const c = CUPOM_ATIVO;
+  if (!c || c.tipo !== 'pct' || cupomVencido(c) || !(bruto > 0)) return null;
+  if (bruto < (Number(c.minimo) || 0)) return { codigo: c.codigo, pct: c.pct, valor: 0, falta: (Number(c.minimo) || 0) - bruto };
+  return { codigo: c.codigo, pct: c.pct, valor: Math.round(bruto * c.pct) / 100, falta: 0 };
+}
+function cupomSai(motivo) {
+  CUPOM_ATIVO = null;
+  try { sessionStorage.removeItem('cupomAtivo'); } catch (e) {}
+  cupomAplicaPrecos();
+  renderMenu(); renderCart();
+  if (motivo) toast(motivo);
+}
 function cupomReaplica() {
   const lista = Array.isArray(CFG.cupons) ? CFG.cupons : [];
   if (!CUPOM_ATIVO) {
     let k = null; try { k = sessionStorage.getItem('cupomAtivo'); } catch (e) {}
     if (k) CUPOM_ATIVO = lista.find(x => x && x.codigo && norm(x.codigo) === norm(k)) || null;
   }
+  if (cupomVencido(CUPOM_ATIVO)) { CUPOM_ATIVO = null; try { sessionStorage.removeItem('cupomAtivo'); } catch (e) {} }
   cupomAplicaPrecos();
 }
 function cupomAplica(texto) {
   const lista = Array.isArray(CFG.cupons) ? CFG.cupons : [];
   const c = lista.find(x => x && x.codigo && norm(x.codigo) === norm(String(texto).trim()));
   if (!c) return false;
+  if (cupomVencido(c)) { toast('Este cupom venceu.'); return true; }
+  if (CUPOM_ATIVO) {
+    toast(CUPOM_ATIVO.codigo === c.codigo ? 'Este cupom já está aplicado.' : 'Já existe um cupom aplicado (' + CUPOM_ATIVO.codigo + '). Cupons não se somam.');
+    return true;
+  }
   CUPOM_ATIVO = c;
   try { sessionStorage.setItem('cupomAtivo', c.codigo); } catch (e) {}
   cupomAplicaPrecos();
@@ -2593,6 +2688,34 @@ function cupomAplica(texto) {
   toast('Cupom ' + c.codigo + ' aplicado!');
   return true;
 }
+/* cronômetro do cupom: atualiza a cada segundo e tira o cupom quando vence */
+const cupomFmtRest = ms => {
+  const t = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+  const p = n => String(n).padStart(2, '0');
+  return (d ? d + 'd ' : '') + p(h) + ':' + p(m) + ':' + p(s);
+};
+function cupomTick() {
+  const c = CUPOM_ATIVO;
+  if (!c || c.tipo !== 'pct' || !c.fim) return;
+  const ms = Date.parse(c.fim) - Date.now();
+  if (ms <= 0) { cupomSai('O cupom ' + c.codigo + ' venceu.'); return; }
+  const el = document.getElementById('cupomCron'); if (el) el.textContent = cupomFmtRest(ms);
+}
+setInterval(cupomTick, 1000);
+/* chip do cupom no cabeçalho da sacola, ao lado do X */
+function cupomBoxRender(pc) {
+  const box = document.getElementById('cupomHead'); if (!box) return;
+  if (!CUPOM_ATIVO) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  const x = `<button type="button" class="cupom-box__x" data-cupom-sai aria-label="Remover cupom">✕</button>`;
+  let linha2 = '';
+  if (CUPOM_ATIVO.tipo === 'pct') {
+    linha2 = pc && pc.falta > 0 ? `Falta ${brl(pc.falta)}` : `${CUPOM_ATIVO.pct}% off`;
+    if (CUPOM_ATIVO.fim) linha2 += ` · vence <b id="cupomCron">${cupomFmtRest(Date.parse(CUPOM_ATIVO.fim) - Date.now())}</b>`;
+  }
+  box.innerHTML = `<div class="cupom-head__chip"><span>Cupom <b>${esc(CUPOM_ATIVO.codigo)}</b> aplicado${linha2 ? `<small>${linha2}</small>` : ''}</span>${x}</div>`;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-cupom-sai]')) cupomSai('Cupom removido.'); });
 
 function demo() {
   LOJA = { id: null, nome: 'Burgue.Jua', whatsapp: '5574999999999' };
@@ -2819,7 +2942,7 @@ function cardHTML(p, i, noReveal) {
     p.oferta && `<span class="badge" data-ofim="${p.ofAte}">${ico('bolt')} <span class="ofc">${p.ofAte ? 'Oferta · ' + ofFmt(p.ofAte - Date.now()) : 'Oferta'}</span></span>`
   ].filter(Boolean).join(' ');
   return `
-    <article class="pcard${noReveal ? '' : ' reveal'}" style="--d:${(i % 4) * 60}ms" data-id="${p.id}" data-search="${esc(norm(p.nome + ' ' + desc))}">
+    <article class="pcard${noReveal ? '' : ' reveal'}${p.precoBase !== undefined && p.preco !== p.precoBase ? ' is-cupom' : ''}" style="--d:${(i % 4) * 60}ms" data-id="${p.id}" data-search="${esc(norm(p.nome + ' ' + desc))}">
       <div class="pcard__info">
         ${badges}
         <h3>${esc(nomeItem(p))}</h3>
@@ -2942,7 +3065,7 @@ function gradeSecHTML(s, idx) {
     : `<div class="grade ${cols} grade--feed">${s.itens.map(gcellFotoHTML).join('')}${
         (s.subs || []).map(b => `<h3 class="sub-h grade-sub">${esc(b.nome)}</h3>` + b.itens.map(gcellFotoHTML).join('')).join('')}</div>`;
   return `<section class="cat" id="sec-${idx}" data-cat="${idx}">
-      <h2 class="cat__title reveal sec-al ${secAlCls()}">${secIcone(s.icone)}${secNome(s.nome)}</h2>
+      <h2 class="cat__title reveal sec-al ${secAlCls()}${secVazioCls(s.nome)}">${secIcone(s.icone)}${secNome(s.nome)}</h2>
       <div class="sec-card">${miolo}</div>
     </section>`;
 }
@@ -2979,7 +3102,7 @@ function secHTML(s, idx) {
   if (s.estilo === 'grade' || s.estilo === 'fotos' || s.estilo === 'colunas3' || s.estilo === 'colunas1') return gradeSecHTML(s, idx);
   if (s.estilo === 'pratos') {
     return `<section class="cat" id="sec-${idx}" data-cat="${idx}">
-      <h2 class="cat__title reveal sec-al ${secAlCls()}">${secIcone(s.icone)}${secNome(s.nome)}${ico('chev')}</h2>
+      <h2 class="cat__title reveal sec-al ${secAlCls()}${secVazioCls(s.nome)}">${secIcone(s.icone)}${secNome(s.nome)}${ico('chev')}</h2>
       <div class="cat__list">${s.itens.map(pratoHTML).join('')}</div></section>`;
   }
   const chevron = ico('chev');
@@ -2988,7 +3111,7 @@ function secHTML(s, idx) {
     // 2 ou mais subcategorias: o card abre sozinho (as subcategorias seguem fechadas)
     const multi = s.subs.length >= 2;
     let h = `<section class="cat" id="sec-${idx}" data-cat="${idx}">
-      <div class="minacc${multi ? ' is-open' : ''}"><button class="minacc__head" type="button" aria-expanded="${multi}"><h2 class="sec-al ${secAlCls()}">${secNome(s.nome)}</h2><span class="mrow__chev">${chevron}</span></button>
+      <div class="minacc${multi ? ' is-open' : ''}"><button class="minacc__head" type="button" aria-expanded="${multi}"><h2 class="sec-al ${secAlCls()}${secVazioCls(s.nome)}">${secNome(s.nome)}</h2><span class="mrow__chev">${chevron}</span></button>
       <div class="minacc__body"><div>${s.subs.length <= 1 && s.itens.length ? `<div class="minacc-box">${s.itens.map(minRowHTML).join('')}</div>` : s.itens.map(minRowHTML).join('')}`;
     // 1 só subcategoria minimizada: a caixa dela (com ícone e grade) já vem aberta; 1 toque no card mostra os itens
     if (s.subs.length === 1 && s.subs[0].exibicao === 'min') h += subBlockHTML(s.subs[0], true);
@@ -2996,7 +3119,7 @@ function secHTML(s, idx) {
     return h + '</div></div></div></section>';
   }
   let html = `<section class="cat" id="sec-${idx}" data-cat="${idx}">
-      <h2 class="cat__title reveal sec-al ${secAlCls()}">${secIcone(s.icone)}${secNome(s.nome)}${chevron}</h2>
+      <h2 class="cat__title reveal sec-al ${secAlCls()}${secVazioCls(s.nome)}">${secIcone(s.icone)}${secNome(s.nome)}${chevron}</h2>
       <div class="cat__list">${s.itens.map((p, i) => itemHTML(p, i)).join('')}</div>`;
   html += subBlocksHTML(s.subs);
   return html + '</section>';
@@ -3036,7 +3159,7 @@ function renderMenu() {
   GRADES = montaGrades();
   renderRodape();
   $('#menu').innerHTML = SECS.length
-    ? SECS.map((x, i) => custTitulosHTML(x.nome, 'before', i === 0) + secHTML(x, i).replace('<section class="cat"', x.largura === 'half' ? '<section class="cat is-half"' : '<section class="cat"') + custTitulosHTML(x.nome, 'after', i === 0)).join('') + '<p class="empty" id="emptySearch" hidden>Nenhum item encontrado. Tente outra palavra.</p>'
+    ? SECS.map((x, i) => custTitulosHTML(x.nome, 'before', i === 0) + secHTML(x, i).replace('<section class="cat"', x.largura === 'half' ? '<section class="cat is-half"' : '<section class="cat"') + custTitulosHTML(x.nome, 'after', i === 0) + carrHTML(cr => cr.cat === x.nome)).join('') + carrHTML(cr => !SECS.some(x => x.nome === cr.cat)) + '<p class="empty" id="emptySearch" hidden>Nenhum item encontrado. Tente outra palavra.</p>'
     : '<p class="empty">Cardápio em breve.</p>';
   requestAnimationFrame(() => ajustaGnames($('#menu')));
   requestAnimationFrame(() => observeReveals());   // cards redesenhados (ex.: fim da oferta) precisam voltar a aparecer
@@ -3200,7 +3323,7 @@ function renderInfo() {
   $('#footer').innerHTML =
     `<p><strong>${((CFG.titulos || {}).rodape || {}).t ? hl(CFG.titulos.rodape.t) : brandHTML(nome)}</strong></p>` +
     (insta ? `<p class="footer__row">${ico('insta')} @${esc(insta)}</p>` : '') +
-    (CRIAR_SITE.url ? `<a class="btn btn--light btn--sm criar-site" href="${esc(CRIAR_SITE.url)}" target="_blank" rel="noopener">${ico('plus')} ${esc(CRIAR_SITE.texto)}</a>` : '');
+    (criarSiteUrl() ? `<a class="btn btn--light btn--sm criar-site" href="${esc(criarSiteUrl())}" target="_blank" rel="noopener">${ico('plus')} ${esc(CRIAR_SITE.texto)}</a>` : '');
 
   const card = (ic, t, body) => `<section class="dcard"><header class="dcard__h"><i>${ico(ic)}</i><h4>${t}</h4></header>${body}</section>`;
   $('#drawerInfo').innerHTML =
@@ -3209,7 +3332,7 @@ function renderInfo() {
     (S.endereco ? card('pin', 'Como chegar', `<p>${esc(S.endereco)}</p><a class="dlink dlink--map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.endereco)}" target="_blank" rel="noopener">${ico('pin')}Abrir no mapa</a>`) : '') +
     (F.length ? card('chat', 'Perguntas frequentes', F.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')) : '') +
     (insta ? `<a class="dinsta" href="https://instagram.com/${esc(insta)}" target="_blank" rel="noopener">${ico('insta')} @${esc(insta)}</a>` : '') +
-    (CRIAR_SITE.url ? `<a class="btn btn--light btn--sm criar-site" href="${esc(CRIAR_SITE.url)}" target="_blank" rel="noopener">${ico('plus')} ${esc(CRIAR_SITE.texto)}</a>` : '');
+    (criarSiteUrl() ? `<a class="btn btn--light btn--sm criar-site" href="${esc(criarSiteUrl())}" target="_blank" rel="noopener">${ico('plus')} ${esc(CRIAR_SITE.texto)}</a>` : '');
 }
 
 function renderTitulosTudo() {
@@ -3297,6 +3420,15 @@ function custTitulosHTML(nome, pos, primeiro) {
     return `<div class="cust-title" style="text-align:${al}">${c.t ? `<h2 class="h-section">${hl(c.t)}</h2>` : ''}${c.s ? `<p class="subtitle">${hl(c.s)}</p>` : ''}</div>`;
   }).join('');
 }
+/* carrossel de itens (criado em Títulos no painel): fica entre as seções, na posição do título âncora */
+const CARR_AR = { '16:9': '16 / 9', '4:3': '4 / 3', '2:1': '2 / 1' };
+function carrHTML(filtro) {
+  return (((CFG.titulos || {}).carr) || []).filter(filtro).map(cr => {
+    const itens = (cr.ids || []).map(id => PRODS.find(p => p.id === Number(id))).filter(Boolean);
+    if (!itens.length) return '';
+    return `<div class="carr" style="--carr-ar:${CARR_AR[cr.ratio] || '16 / 9'}"><div class="carr__track">${itens.map(p => `<button class="carr__slide" type="button" data-add="${p.id}" aria-label="Adicionar ${esc(p.nome)}">${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy">` : ''}<span class="carr__cap"><b>${esc(p.nome)}</b><i>${brl(p.preco)}</i></span></button>`).join('')}</div></div>`;
+  }).join('');
+}
 function renderStatus() {
   const msg = (CFG.loja || {}).msg;
   const av = $('#lojaAviso');
@@ -3325,12 +3457,13 @@ const cartAll = () => { const m = { ...cart }; LOTES.forEach(l => Object.entries
 const count = () => Object.values(cartAll()).reduce((a, b) => a + b, 0);
 const hasDrink = () => Object.keys(cartAll()).some(id => BYID[id] && isBump(BYID[id].cat));
 const DRINKS = () => PRODS.filter(p => isBump(p.cat));
+const drinksPendentes = () => DRINKS().filter(p => !cart[p.id]);   // o que já foi para a sacola não volta na tela do order bump
 
 /* brindes: cada item marcado como brinde dá 1 item de Order Bump grátis */
 function calc() {
   let sobra = 0;
   Object.entries(cartAll()).forEach(([id, q]) => { if (BYID[id] && BYID[id].brinde) sobra += q; });
-  let sub = 0, desc = 0;
+  let sub = 0, desc = 0, econPreco = 0, subOrig = 0;
   const free = {};
   const all = cartAll();
   Object.keys(all).map(Number).sort((a, b) => a - b).forEach(id => {
@@ -3340,9 +3473,12 @@ function calc() {
     if (sobra > 0 && isBump(p.cat)) { f = Math.min(q, sobra); sobra -= f; }
     free[id] = f;
     sub += q * p.preco;
+    econPreco += q * Math.max(0, (p.precoBase ?? p.preco) - p.preco);
+    subOrig += q * (p.precoBase ?? p.preco);
     desc += f * p.preco;
   });
-  return { sub: sub - desc, free, brindeLeft: sobra };
+  const bruto = sub - desc, pc = cupomPct(bruto);
+  return { sub: bruto - (pc ? pc.valor : 0), bruto, cupom: pc && pc.valor > 0 ? pc : null, cupomInfo: pc, economia: econPreco + (pc && pc.valor > 0 ? pc.valor : 0), subOrig, free, brindeLeft: sobra };
 }
 
 function change(id, delta) {
@@ -3561,8 +3697,32 @@ function faltaMinimo(pid = PRATO_ID) {
   return null;
 }
 
+const CART_KEY = () => 'bo_cart:' + (LOJA.id || 'loja');
+function salvaCarrinho() {
+  if (!CART_OK) return;
+  try {
+    if (!Object.keys(cart).length && !LOTES.length) localStorage.removeItem(CART_KEY());
+    else localStorage.setItem(CART_KEY(), JSON.stringify({ cart, lotes: LOTES }));
+  } catch (e) {}
+}
+function restauraCarrinho() {
+  try {
+    const d = JSON.parse(localStorage.getItem(CART_KEY()) || 'null');
+    if (!d) return;
+    const existe = id => !!BYID[id];
+    const c = {};
+    Object.entries(d.cart || {}).forEach(([id, q]) => { if (existe(id) && +q > 0) c[id] = +q; });
+    const lotes = (Array.isArray(d.lotes) ? d.lotes : []).map(l => ({
+      nome: l.nome,
+      itens: Object.fromEntries(Object.entries(l.itens || {}).filter(([id, q]) => existe(id) && +q > 0).map(([id, q]) => [id, +q]))
+    })).filter(l => Object.keys(l.itens).length);
+    cart = c; LOTES = lotes;
+  } catch (e) {}
+}
 function renderCart() {
+  salvaCarrinho();
   const n = count(), c = calc(), f = frete(c.sub);
+  cupomBoxRender(c.cupomInfo);
   const tot = f.valor == null ? c.sub : c.sub + f.valor;
   const totTxt = f.valor == null ? brl(c.sub) + ' + entrega' : brl(tot);
 
@@ -3631,7 +3791,9 @@ function renderCart() {
     $('#freeFill').style.width = Math.min(100, (c.sub / g) * 100) + '%';
   }
 
-  $('#sumSub').textContent = brl(c.sub);
+  $('#sumSub').textContent = brl(c.subOrig ?? c.sub);
+  { const sc = document.getElementById('sumCupom'); const mostra = !!CUPOM_ATIVO && c.economia > 0.004;
+    if (sc) { sc.hidden = !mostra; if (mostra) { $('#sumCupomNome').textContent = CUPOM_ATIVO.codigo; $('#sumEcon').textContent = brl(c.economia); } } }
   $('#sumFee').textContent = f.txt;
   $('#sumTotal').textContent = totTxt;
   const goBtn = document.querySelector('.grade-bar__go');
@@ -3641,7 +3803,7 @@ function renderCart() {
   $$('[data-tog]').forEach(b => { const on = !!cart[b.dataset.tog]; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); b.closest('.mrow')?.classList.toggle('is-on', on); });
   updateDrinksHeader();
   $('#drinksGo').textContent = hasDrink() ? `Continuar (${brl(c.sub)})`
-    : (c.brindeLeft > 0 ? 'Continuar sem escolher o brinde' : 'Continuar sem bebida');
+    : (c.brindeLeft > 0 ? 'Continuar sem escolher o brinde' : 'Continuar sem');
   updateFinishBtn();
 }
 
@@ -3722,7 +3884,7 @@ function openDrinks(from = 'sheet') {
   document.body.classList.add('lock');
   // cada subcategoria do order bump aparece na exibição que o painel definiu (minimizado, card, checklist...)
   const grupos = new Map();
-  DRINKS().forEach(p => { if (!grupos.has(p.cat.id)) grupos.set(p.cat.id, { c: p.cat, itens: [] }); grupos.get(p.cat.id).itens.push(p); });
+  drinksPendentes().forEach(p => { if (!grupos.has(p.cat.id)) grupos.set(p.cat.id, { c: p.cat, itens: [] }); grupos.get(p.cat.id).itens.push(p); });
   $('#drinksList').innerHTML = [...grupos.values()].map(({ c, itens }) => `<div class="dl-item ${c.cfg.largura === 'half' ? 'is-half' : 'is-full'}">${c.cfg.exibicao === 'grade'
     ? `<div class="chk-card">${isSub(c) ? `<h3 class="sub-h">${esc(c.nome)}</h3>` : ''}<div class="prato-grade drink-grade">${itens.map(gcellBumpHTML).join('')}</div></div>`
     : subBlockHTML({ nome: isSub(c) ? c.nome : '', itens, exibicao: c.cfg.exibicao, icone: c.cfg.icone || '', max: c.cfg.max_escolha })}</div>`
@@ -4549,7 +4711,7 @@ function montaTexto(d, c, fr, server, ref) {
       totalTxt = semEsp(c.sub + fr.valor);
     }
   } else {
-    totalTxt = semEsp(server ? server.total : c.sub);
+    totalTxt = semEsp(server && !c.cupom ? server.total : c.sub);
   }
   const pix = (CFG.site || {}).pix;
   const LINHA = '━'.repeat(24);
@@ -4618,11 +4780,13 @@ async function finalizar() {
   store.set('cliente:' + (LOJA.id || 'demo'), { nome: v('fNome'), wpp: v('fWpp'), bairro: bairroVal(), rua: v('fRua'), num: v('fNum') });
 
   const c = calc(), fr = frete(c.sub);
+  const cupomObs = c.cupom ? `Cupom ${c.cupom.codigo} (${c.cupom.pct}%): -${brl(c.cupom.valor)}` : '';
   const d = {
     nome: v('fNome'), wpp: v('fWpp').replace(/\D/g, ''), tipo: mode === 'entrega' ? 'entrega' : 'retirada',
     bairro: mode === 'entrega' ? bairroVal() : '', rua: mode === 'entrega' ? v('fRua') : '', num: mode === 'entrega' ? v('fNum') : '',
     pag: pay, troco: pay === 'Dinheiro' ? (troco === 'sim' ? v('fTroco') : 'sem troco') : '', obs: (mode === 'mesa' ? `MESA ${v('fMesa')}. ` : '') + v('fObs') + Object.entries(OBS).filter(([k, t]) => t && t.trim()).map(([k, t]) => ` | ${(CATS.find(c => String(c.id) === k) || {}).nome || 'Prato'}: ${t.trim()}`).join('')
   };
+  if (cupomObs) d.obs = (d.obs ? d.obs + ' | ' : '') + cupomObs;
 
   const b = $('#btnFinish');
   b.disabled = true;
@@ -4789,7 +4953,7 @@ function pratoPendente() {
   for (const pid of ids) { const fm = faltaMinimo(pid); if (fm) return { id: pid, fm }; }
   return null;
 }
-function openSheet() {
+function openSheet(verLista) {
   const pend = pratoPendente();
   if (pend) {
     toast(`Escolha pelo menos ${pend.fm.min} em ${pend.fm.nome}`); buzz(30);
@@ -4797,6 +4961,7 @@ function openSheet() {
     return;
   }
   updateFinishBtn();
+  if (verLista === true) $('#pedidoAcc').open = true;   // lista do pedido aberta para o cliente conferir
   $('#ovCart').classList.add('is-open'); $('#sheet').classList.add('is-open'); document.body.classList.add('lock'); }
 function closeSheet() { $('#ovCart').classList.remove('is-open'); $('#sheet').classList.remove('is-open'); closeDrinks(); unlockIfIdle(); }
 function openMenu() { $('#ovMenu').classList.add('is-open'); $('#drawer').classList.add('is-open'); $('#menuBtn').setAttribute('aria-expanded', 'true'); document.body.classList.add('lock'); }
@@ -4899,7 +5064,8 @@ function bindEvents() {
     }
     if (hit('[data-open-menu]')) { openMenu(); return; }
     if (hit('#cartbar')) {
-      if (count() && DRINKS().length && !hasDrink()) openDrinks('bar'); else openSheet();
+      if (!hit('.cartbar__go')) { openSheet(true); return; }   // resto da barra: abre a sacola com a lista do pedido
+      if (count() && drinksPendentes().length) openDrinks('bar'); else openSheet();   // Prosseguir: vai ao checkout
       return;
     }
     if (hit('[data-open-track]')) { openTrack(); return; }
@@ -4913,14 +5079,14 @@ function bindEvents() {
       return;
     }
     if (hit('#repPedir')) { repetirPedido(); return; }
-    if (hit('[data-open-cart]')) { if (count() && DRINKS().length && !hasDrink()) openDrinks('bar'); else openSheet(); return; }
+    if (hit('[data-open-cart]')) { if (count() && drinksPendentes().length) openDrinks('bar'); else openSheet(); return; }
     if (hit('[data-grade-cart]')) {
       if (!PR_FALTA_OK && pratoFaltas().length) {
         $('#faltaPrMsg').textContent = 'Você ainda pode escolher ' + pratoFaltas().map(f => `mais ${f.falta} em ${f.nome}`).join(', ') + '.';
         openModal('mFaltaPr'); return;
       }
       PR_FALTA_OK = false;
-      if (!fechaPrato()) return; closeGrade(); if (count() && DRINKS().length && !hasDrink()) openDrinks('bar'); else openSheet(); return; }
+      if (!fechaPrato()) return; closeGrade(); if (count() && drinksPendentes().length) openDrinks('bar'); else openSheet(); return; }
     if ((el = hit('[data-xdel]'))) { change(Number(el.dataset.xdel), -999); return; }
     if ((el = hit('[data-lxdel]'))) { const [i, id] = el.dataset.lxdel.split(':').map(Number); loteChange(i, id, -999); return; }
     if ((el = hit('[data-edit-prato]'))) { const li = el.dataset.editLi; editarPrato(Number(el.dataset.editPrato), li ? Number(li) : null); closeSheet(); return; }
@@ -5086,6 +5252,9 @@ function trackInfo(p) {
 }
 const rotulo = p => trackInfo(p).step.t;
 
+/* estrela cintilante: aparece quando o status muda ou a loja manda mensagem; some ao entrar no pós-checkout (chat: ao abrir o chat por lá) */
+const ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>';
+function atualizaEstrelas() { atualizaDotChat(); }   // a estrela fica só no card do chat (pós-checkout)
 function renderTrackBtn() {
   const b = $('#btnTrack');
   b.hidden = !pedidos.length;
@@ -5104,7 +5273,7 @@ function renderTrackShortcuts() {
     `<button class="track-sc" type="button" data-track-act="menu">${svI(TRK.menu)}<span>Ver cardápio</span></button>` +
     `<button class="track-sc" type="button" data-track-act="repetir">${ico2('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>')}<span>Repetir último pedido</span></button>` +
     `<button class="track-sc" type="button" data-track-act="comprovante">${ico2('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>')}<span>Enviar comprovante Pix</span></button>` +
-    `<button class="track-sc track-sc--chat" type="button" data-chat-open>${svI(TRK.wa)}<span>Chat com a loja</span><i class="chat-dot" id="chatDotCli" hidden></i></button>`;
+    `<button class="track-sc track-sc--chat" type="button" data-chat-open>${svI(TRK.wa)}<span>Chat com a loja</span><i class="chat-dot chat-star" id="chatDotCli" hidden>${ESTRELA}</i></button>`;
   atualizaDotChat();
 }
 
@@ -5202,7 +5371,7 @@ function renderTrack() {
       <div class="comp-row">
         <details class="sanfona comp-sanf">
           <summary>Comprovante ${svI('<path d="M6 9l6 6 6-6"/>', 'ico chev')}</summary>
-          <pre>${esc(s.detalhes || 'Aparece aqui assim que o pedido for confirmado.')}</pre>
+          <pre>${esc((s.detalhes || 'Aparece aqui assim que o pedido for confirmado.').replace(/\n?\[SEM MOTOBOY\]/g, ''))}</pre>
         </details>
         <button class="comp-jogo" type="button" data-jogos-open aria-label="Jogar enquanto espera"><svg class="cj-ico" viewBox="0 0 88 56" fill="none" aria-hidden="true"><rect x="6" y="6" width="76" height="44" rx="22" stroke="currentColor" stroke-width="6.5"/><path d="M28.5 19.5V36.5M20 28H37" stroke="currentColor" stroke-width="6.2" stroke-linecap="round"/><circle cx="55.5" cy="24.5" r="3.7" fill="currentColor"/><circle cx="64.5" cy="31.5" r="3.7" fill="currentColor"/></svg><span class="cj-word" aria-hidden="true"><span class="cj-c" style="--i:0">J</span><span class="cj-c" style="--i:1">o</span><span class="cj-c" style="--i:2">g</span><span class="cj-c" style="--i:3">a</span><span class="cj-c" style="--i:4">r</span></span><span class="cj-glyphs" aria-hidden="true"><svg class="cj-g" style="left:9%;top:14%;--d:0s" viewBox="0 0 12 12"><path d="M6 1.5V10.5M1.5 6H10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="cj-g" style="left:82%;top:20%;--d:-1s" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="cj-g" style="left:14%;top:72%;--d:-2s" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="cj-g" style="left:80%;top:68%;--d:-.5s" viewBox="0 0 12 12"><path d="M6 1.5V10.5M1.5 6H10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
       </div>
@@ -5269,7 +5438,13 @@ async function geocodeEnd(q) {
 }
 async function initTrackMap(s) {
   const el = document.getElementById('trackMap');
-  if (!el || typeof L === 'undefined') return;
+  if (!el) return;
+  // "Só marcar pronto" no painel grava [SEM MOTOBOY] no pedido: mapa em branco com aviso
+  if (/\[SEM MOTOBOY\]/.test(s.detalhes || '')) {
+    el.innerHTML = '<div class="track-map-off"><p>Seu pedido já saiu para a entrega. Mapa indisponível no momento.</p></div>';
+    return;
+  }
+  if (typeof L === 'undefined') return;
   const m = /ENDERE[ÇC]O:?\*?\s*([^\n*]+)/i.exec(s.detalhes || '');
   const cliente = (s.end || (m ? m[1].trim() : '')).trim();
   const loja = (CFG.site || {}).endereco || '';
@@ -5280,8 +5455,8 @@ async function initTrackMap(s) {
   const [pc, pl] = await Promise.all([geocodeEnd(cliente), geocodeEnd(loja)]);
   if (document.getElementById('trackMap') !== el) return;   // a tela foi redesenhada enquanto buscava
   if (!pc || !pl) { el.innerHTML = '<p class="track-note" style="padding:16px">Não encontrei o endereço no mapa.</p>'; return; }
-  const map = L.map(el, { zoomControl: false, attributionControl: false }).setView([pc.lat, pc.lon], 14);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd' }).addTo(map);
+  const map = L.map(el, { zoomControl: false, attributionControl: true }).setView([pc.lat, pc.lon], 14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19 }).addTo(map);
   L.circleMarker([pl.lat, pl.lon], { radius: 7, color: '#000', weight: 2, fillColor: '#ffcc00', fillOpacity: 1 }).addTo(map);
   L.circleMarker([pc.lat, pc.lon], { radius: 7, color: '#000', weight: 2, fillColor: '#000', fillOpacity: 1 }).addTo(map);
   const key = pl.lat + ',' + pl.lon + ';' + pc.lat + ',' + pc.lon;
@@ -5348,7 +5523,7 @@ function rtRecebe(topic, st) {
   if (!p || !st) return;
   const antes = (p.st || {}).status;
   p.st = { ...(p.st || {}), ...st };
-  if (antes && antes !== st.status) toast(`Pedido #${codigo(p.ref)}: ${rotulo(p)}`);
+  if (antes && antes !== st.status) { toast(`Pedido #${codigo(p.ref)}: ${rotulo(p)}`); avisoStatusTopo(p); }
   gravaPedidos();
   renderTrackBtn();
   if (isTrackOpen()) renderTrack();
@@ -5436,6 +5611,7 @@ async function chatVerNovas() {
     CHAT_NOVO = true; atualizaDotChat();
     if (CHAT_AVISADO[p.ref] !== t) {
       CHAT_AVISADO[p.ref] = t;
+      avisoChatTopo(p.ref, ult.texto);
       toast('Nova mensagem da loja no pedido #' + codigo(p.ref));
       try {
         if ('Notification' in window && Notification.permission === 'granted') {
@@ -5445,6 +5621,80 @@ async function chatVerNovas() {
     }
   }
 }
+/* aviso no topo: 3 s (se estiver jogando, 40% do tamanho e 1 s). Barra rosa = contador. Arrastar para os lados fecha; tocar abre */
+function avisoMostra({ html, cls = '', acao, ref }) {
+  let el = document.getElementById('chatAviso');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'chatAviso'; el.hidden = true;
+    document.body.appendChild(el);
+  }
+  const jogando = $('#jogosSheet').classList.contains('is-open');
+  const dur = jogando ? 1000 : 3000;
+  el.className = 'chat-aviso ' + cls + (jogando ? ' is-jogo' : '');
+  el.innerHTML = html + `<i class="av-bar" style="animation-duration:${dur}ms"></i>`;
+  el.dataset.ref = ref;
+  el.dataset.acao = acao;
+  el.style.setProperty('--dx', '0px');
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('is-in'));
+  clearTimeout(el._t);
+  el._t = setTimeout(() => avisoFecha(el), dur);
+}
+function avisoChatTopo(ref, texto) {
+  const loja = ((CFG.site_visual || {}).nome) || LOJA.nome || 'Loja';
+  avisoMostra({ html: `<b>${esc(loja)}</b><span>${esc(texto)}</span>`, acao: 'chat', ref });
+}
+const AV_IC = {
+  analisando: { c: 'av-azul', ic: '<rect x="3" y="6" width="14" height="11" rx="2"/><path d="M3.5 7l6.5 5 6.5-5"/><path d="M18 17h3M19.5 15.5L21 17l-1.5 1.5"/>' },
+  aceito: { c: 'av-verde', ic: '<circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/>' },
+  preparando: { c: 'av-amarelo', ic: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>' },
+  pronto: { c: 'av-verde', ic: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>' },
+  saiu: { c: 'av-azul', ic: '<path d="M5 19L19 5"/><path d="M9 5h10v10"/>' },
+  entregue: { c: 'av-verde', ic: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>' },
+  cancelado: { c: 'av-rosa', ic: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>' }
+};
+function avisoStatusTopo(p) {
+  const st = trackInfo(p).step, ic = AV_IC[st.ic] || AV_IC.aceito;
+  avisoMostra({
+    html: `<span class="av-ico">${svI(ic.ic, 'av-svg')}</span><span class="av-txt"><b>${esc(st.t)}</b><span>${esc(st.d)}</span></span>`,
+    cls: 'is-st ' + ic.c, acao: 'track', ref: p.ref
+  });
+}
+function avisoFecha(el, lado = 0) {
+  if (!el) return;
+  clearTimeout(el._t);
+  el.classList.remove('is-in');
+  if (lado) el.style.setProperty('--dx', (lado * 420) + 'px');
+  el.classList.add('is-out');
+  setTimeout(() => { el.hidden = true; el.classList.remove('is-out'); }, 320);
+}
+(function avisoGestos() {
+  let x0 = null, dx = 0, moveu = false;
+  document.addEventListener('pointerdown', e => {
+    const el = e.target.closest && e.target.closest('#chatAviso'); if (!el) return;
+    x0 = e.clientX; dx = 0; moveu = false;
+    clearTimeout(el._t);
+    el.style.transition = 'none';
+  });
+  document.addEventListener('pointermove', e => {
+    const el = document.getElementById('chatAviso'); if (x0 === null || !el) return;
+    dx = e.clientX - x0; if (Math.abs(dx) > 6) moveu = true;
+    el.style.setProperty('--dx', dx + 'px');
+  });
+  const solta = e => {
+    const el = document.getElementById('chatAviso'); if (x0 === null || !el) return;
+    el.style.transition = '';
+    const ref = el.dataset.ref, d = dx;
+    x0 = null;
+    if (!moveu) { avisoFecha(el); if (el.dataset.acao === 'track') openTrack(ref); else { trackSel = ref; abreChat(); } return; }   // toque: abre o chat ou o pedido
+    if (Math.abs(d) > 60) { avisoFecha(el, d > 0 ? 1 : -1); return; }   // arrastou para o lado: remove
+    el.style.setProperty('--dx', '0px');                                  // arrastou pouco: volta
+    el._t = setTimeout(() => avisoFecha(el), 1500);
+  };
+  document.addEventListener('pointerup', solta);
+  document.addEventListener('pointercancel', solta);
+})();
 document.addEventListener('click', e => { if (e.target.closest('[data-chat-open]')) abreChat(); });
 document.addEventListener('click', e => {
   const jb = e.target.closest('[data-jogos-open]');
@@ -5545,7 +5795,7 @@ async function sincronizaPedidos() {
         if (!s) return;
         const antes = (p.st || {}).status;
         p.st = { ...s, end: p.end || '', detalhes: s.detalhes || p.det || '' };
-        if (antes && antes !== s.status) { toast(`Pedido #${codigo(p.ref)}: ${rotulo(p)}`); jogosAvisa(`Pedido #${codigo(p.ref)}: ${rotulo(p)}`); }
+        if (antes && antes !== s.status) { toast(`Pedido #${codigo(p.ref)}: ${rotulo(p)}`); jogosAvisa(`Pedido #${codigo(p.ref)}: ${rotulo(p)}`); avisoStatusTopo(p); }
       } catch { /* sem conexão: tenta de novo no próximo ciclo */ }
     }));
     gravaPedidos();
@@ -5723,6 +5973,7 @@ async function init() {
     $('#menu').innerHTML = '<p class="empty">Não consegui carregar o cardápio agora. Atualize a página.</p>';
   }
   applyVisual();
+  if (Object.keys(BYID).length) { restauraCarrinho(); CART_OK = true; }
   renderTitulosTudo();
   hydrate();
   lerPedidos();
